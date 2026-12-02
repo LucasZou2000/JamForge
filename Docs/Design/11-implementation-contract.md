@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §11 · [Documentation index](../README.md)
+> JamForge design doc · original plan §11 · [Documentation index](../Index.md)
 
 # 11. Implementation contract v1
 

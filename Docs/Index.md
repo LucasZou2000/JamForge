@@ -50,3 +50,4 @@ The implementation plan is split into the files below (English, verbatim content
 | `Docs/zh/` | Chinese translations, created only on request, mirroring the source path. |
 | `Docs/Chat.md` | Global external memory (dated English entries). |
 | `AGENTS.md` | Stable project rules only. |
+| `README.md` (root) | Repository description document for humans (may be Chinese); not the index. |

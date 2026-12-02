@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §10 · [Documentation index](../README.md)
+> JamForge design doc · original plan §10 · [Documentation index](../Index.md)
 
 # 10. Risks, decision points and release boundary
 

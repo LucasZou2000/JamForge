@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §2 · [Documentation index](../README.md)
+> JamForge design doc · original plan §2 · [Documentation index](../Index.md)
 
 # 2. Decisions and upstream evidence
 

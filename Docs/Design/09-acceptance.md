@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §9 · [Documentation index](../README.md)
+> JamForge design doc · original plan §9 · [Documentation index](../Index.md)
 
 # 9. Acceptance and evidence
 

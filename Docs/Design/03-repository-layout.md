@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §3 · [Documentation index](../README.md)
+> JamForge design doc · original plan §3 · [Documentation index](../Index.md)
 
 # 3. Physical layout and independence
 

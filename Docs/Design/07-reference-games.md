@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §7 · [Documentation index](../README.md)
+> JamForge design doc · original plan §7 · [Documentation index](../Index.md)
 
 # 7. Reference-game development route
 

@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §8 · [Documentation index](../README.md)
+> JamForge design doc · original plan §8 · [Documentation index](../Index.md)
 
 # 8. Executable work packages
 

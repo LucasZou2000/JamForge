@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §4 · [Documentation index](../README.md)
+> JamForge design doc · original plan §4 · [Documentation index](../Index.md)
 
 # 4. Studio design
 

@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §6 · [Documentation index](../README.md)
+> JamForge design doc · original plan §6 · [Documentation index](../Index.md)
 
 # 6. Asset production and inspection
 

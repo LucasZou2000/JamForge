@@ -6,12 +6,12 @@ This file contains stable project rules only. Session memory, progress and trans
 
 - Converse with the owner in Chinese.
 - Write all repository documentation in English Markdown; agents are the primary readers.
-- Human-facing documents such as README.md may be written in Chinese.
+- The root `README.md` is the repository description document (human-facing) and may be written in Chinese.
 - Chinese translations produced on request go under `Docs/zh/`, mirroring the source path.
 
 ## Documentation entry points
 
-- Start at the documentation index: [Docs/README.md](Docs/README.md).
+- Start at the documentation index: [Docs/Index.md](Docs/Index.md). The index is named Index, never README.md; that name is reserved for the repository description.
 - Canonical design documents: `Docs/Design/` (split from the technical plan). §N references keep the original plan numbering; the index maps them to files.
 - Original monolithic plan: `Docs/Technical/JamForge_Technical_Plan.md`, kept unchanged as the split source.
 - Archives: `Docs/Old/` — historical snapshots; do not edit.

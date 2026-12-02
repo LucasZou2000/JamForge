@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §1 · [Documentation index](../README.md)
+> JamForge design doc · original plan §1 · [Documentation index](../Index.md)
 
 # 1. Product contract and ownership
 

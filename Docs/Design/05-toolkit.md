@@ -1,4 +1,4 @@
-> JamForge design doc · original plan §5 · [Documentation index](../README.md)
+> JamForge design doc · original plan §5 · [Documentation index](../Index.md)
 
 # 5. Toolkit and game implementation
 
