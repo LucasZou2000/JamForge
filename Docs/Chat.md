@@ -1,0 +1,11 @@
+# JamForge — Global External Memory
+
+Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
+
+## 2026-12-03 — Repository bootstrap and documentation split
+
+- Owner: Lucas Zou. Remote: `git@github.com:LucasZou2000/JamForge.git`, branch `main`. Repository initialized and pushed; no product code exists yet.
+- Documentation policy set by the owner: AGENTS.md holds rules only; this file (`Docs/Chat.md`) is the global external memory; human-facing docs (e.g. README.md) may be Chinese; requested Chinese translations live in `Docs/zh/`; all future documentation is English Markdown; conversation with the owner stays Chinese.
+- The monolithic technical plan (`Docs/Technical/JamForge_Technical_Plan.md`, 2026-12-03, English, 673 lines) was archived verbatim to `Docs/Old/JamForge_Technical_Plan.md` and split into `Docs/Design/01…11` (one file per original top-level section, content verbatim, headings promoted one level). The index is `Docs/README.md`. §N references keep the original plan numbering and resolve via the index table.
+- Requirements baseline: `Docs/Old/JamForge_Astra_Handoff_Final.md` (Chinese handoff). Frozen scope: local single-user Studio (ordinary LLM API interviews → GDD.md) plus a repository-first, Agent-agnostic Three.js Toolkit; Minecraft is the owner-chosen first reference game; no Agent launcher, no MCP requirement, no cloud/multi-user features.
+- Implementation entry point: T0 → S1 + K1; §11 is the normative v1 contract; acceptance gates A0–A10 in §9. The plan claims no implemented product, provider qualification or playtest yet.
