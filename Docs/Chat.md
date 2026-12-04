@@ -2,6 +2,12 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-04 — Three.js asset-modeling skill candidate
+
+- Added an independent [threejs-asset-modeling candidate](../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) under `Gamedevelop/skills/`. Studied the indexed ExampleThreeJS corpus and rendered the Astra observatory, Sol 747, and Astra rain alley in the in-app browser.
+- The original [tide station example](../Gamedevelop/skills/threejs-asset-modeling/references/tide-station.md) demonstrates named placement modules, section and interior checks, transformed dock cameras, and controlled lighting and instancing comparisons across 16 captured frames. A second agent applied the skill to a ferry shelter and confirmed that a cutaway camera must clear the remaining structure and that printed marks need an explicit face.
+- A GPT-6.2 Astra high audit reproduced the initial build and rendering evidence. Its findings led to per-run capture directory reservations, two assembled interior poses at 1.62 m above clear floor, and a shipped expanded-mesh control in the capture job. Keep both sides of rendering comparisons runnable and measure eye poses from the intended walking surface.
+
 ## 2026-12-03 — Owner correction: index naming
 
 - The documentation index is `Docs/Index.md` (renamed from `Docs/README.md`). The root `README.md` is reserved for the repository description document (GitHub-facing, human-readable, may be Chinese). Never name the index README.md.

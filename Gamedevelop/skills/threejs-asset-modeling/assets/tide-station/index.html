@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tide station | Asset preview</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #aac5c7; color: #f3eee4; font: 14px/1.4 system-ui, sans-serif; }
+    main, canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    canvas { display: block; touch-action: none; }
+    .controls {
+      position: absolute; inset: auto 14px 14px; display: flex; align-items: center;
+      flex-wrap: wrap; gap: 8px 16px; width: fit-content; max-width: calc(100% - 28px);
+      background: #101c23ee; border: 1px solid #6c8b8a; padding: 10px 12px; border-radius: 8px;
+    }
+    label { display: flex; align-items: center; gap: 6px; }
+    select { font: inherit; color: inherit; background: #243942; border: 1px solid #6c8b8a; border-radius: 4px; padding: 4px; }
+    output { font-variant-numeric: tabular-nums; color: #c6d8d7; }
+    [data-preview-state="error"] canvas { display: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./node_modules/three/build/three.module.js",
+        "three/addons/": "./node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main data-preview-state="loading">
+    <canvas aria-label="Interactive 3D model of a coastal tide station"></canvas>
+    <div class="controls">
+      <label>View <select id="view">
+        <option value="hero">Three-quarter</option>
+        <option value="front">Front</option>
+        <option value="back">Rear</option>
+        <option value="side">Gauge side</option>
+        <option value="roof">Roof</option>
+        <option value="underside">Underside</option>
+        <option value="approach">Approach</option>
+        <option value="interior">Interior desk</option>
+        <option value="reverse">Interior to entry</option>
+        <option value="section">Section</option>
+        <option value="exploded">Exploded</option>
+        <option value="map">Map placement</option>
+        <option value="map-approach">Map approach</option>
+      </select></label>
+      <label>Light <select id="look">
+        <option value="day">Day</option>
+        <option value="clay">Neutral clay</option>
+        <option value="night">Night</option>
+      </select></label>
+      <label><input id="bloom" type="checkbox" checked> Bloom</label>
+      <output id="status" aria-live="polite">Loading scene…</output>
+    </div>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

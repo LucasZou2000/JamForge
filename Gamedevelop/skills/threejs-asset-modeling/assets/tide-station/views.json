@@ -1,0 +1,23 @@
+{
+  "url": "http://127.0.0.1:8427/?capture=1",
+  "readySelector": "[data-preview-ready='true']",
+  "viewport": { "width": 1280, "height": 720 },
+  "views": [
+    { "name": "hero", "query": { "view": "hero" }, "expect": { "view": "hero", "look": "day", "batching": "instanced", "shadowRefresh": true } },
+    { "name": "front", "query": { "view": "front" }, "expect": { "view": "front" } },
+    { "name": "rear", "query": { "view": "back" }, "expect": { "view": "back" } },
+    { "name": "gauge-side", "query": { "view": "side" }, "expect": { "view": "side" } },
+    { "name": "roof", "query": { "view": "roof" }, "expect": { "view": "roof" } },
+    { "name": "underside-clay", "query": { "view": "underside", "look": "clay" }, "expect": { "view": "underside", "look": "clay" } },
+    { "name": "approach", "query": { "view": "approach" }, "expect": { "view": "approach" } },
+    { "name": "interior", "query": { "view": "interior" }, "expect": { "view": "interior" } },
+    { "name": "interior-reverse", "query": { "view": "reverse" }, "expect": { "view": "reverse" } },
+    { "name": "section", "query": { "view": "section" }, "expect": { "view": "section" } },
+    { "name": "exploded", "query": { "view": "exploded" }, "expect": { "view": "exploded" } },
+    { "name": "map", "query": { "view": "map" }, "expect": { "view": "map" } },
+    { "name": "map-approach", "query": { "view": "map-approach" }, "expect": { "view": "map-approach" } },
+    { "name": "night-no-bloom", "query": { "view": "hero", "look": "night", "bloom": "off" }, "expect": { "view": "hero", "look": "night", "bloom": false, "shadowRefresh": true } },
+    { "name": "night-bloom", "query": { "view": "hero", "look": "night" }, "expect": { "view": "hero", "look": "night", "bloom": true, "shadowRefresh": true } },
+    { "name": "hero-expanded", "query": { "view": "hero", "batching": "expanded" }, "expect": { "view": "hero", "look": "day", "batching": "expanded", "shadowRefresh": true } }
+  ]
+}
