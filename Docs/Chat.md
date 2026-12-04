@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-04 — Modeling skill trials ready for assignment
+
+- The [trial index](../Gamedevelop/test/Index.md) defines ten reusable assets, nine compatible scene tiles, and a final map assembly. The owner will assign the runs. Paired skill comparisons use the same briefs, tools, and frozen inputs.
+
 ## 2026-12-04 — Three.js asset-modeling skill candidate
 
 - Added an independent [threejs-asset-modeling candidate](../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) under `Gamedevelop/skills/`. Studied the indexed ExampleThreeJS corpus and rendered the Astra observatory, Sol 747, and Astra rain alley in the in-app browser.
