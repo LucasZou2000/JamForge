@@ -2,6 +2,11 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-04 — Visual capabilities and multi-agent recovery
+
+- [Design §12](Design/12-visual-assets-and-case-library.md) records the agreed visual workflow. Keep the game-owned art brief, distinct production responsibilities, and portable Skills with a separate searchable case library. Grow the library from reproduced examples and observed trial gaps.
+- [Design §13](Design/13-multi-agent-work-and-recovery.md) defines the coordinator-owned work index and per-track checkpoints. Resume from the local record and verify the workspace and evidence. Use this memory file to point to active work across sessions.
+
 ## 2026-12-04 — Modeling skill trials ready for assignment
 
 - The [trial index](../Gamedevelop/test/Index.md) defines ten reusable assets, nine compatible scene tiles, and a final map assembly. The owner will assign the runs. Paired skill comparisons use the same briefs, tools, and frozen inputs.

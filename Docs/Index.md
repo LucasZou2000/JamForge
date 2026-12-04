@@ -4,7 +4,7 @@ Entry point for all project documentation. Stable agent rules live in [AGENTS.md
 
 ## Overview
 
-**Status:** ready for engineering handoff, 2026-12-03. The workspace contained the [requirements handoff](Old/JamForge_Astra_Handoff_Final.md) only. All directories, scripts, interfaces, fixtures and gates described in the design documents are deliverables to implement. No product build, provider qualification or playtest is claimed by the plan.
+**Baseline handoff (2026-12-03).** The original plan defines the v1 implementation deliverables, interfaces, and gates. Follow-up design sections guide capability growth and project collaboration.
 
 **Start here:** implement T0, then S1 and K1. The same engineer and Coding Agent can work through both tracks and consult the designer throughout. Ship the first usable interview and the first browser prototype before extracting a library. Task dependencies are in §8. Pass criteria are in §9. **For implementation, use §11 as the normative v1 contract.** For the initial Studio task use §§11.1–11.5 and the S1 row of §11.6. Start with full short-session context, safe local saves and the real interview check. S2 owns compact-context handling and extended recovery tests. For Toolkit use §§5–7 and §§11.7–11.8. Use §11.9 for decisions that depend on an observed result.
 
@@ -20,7 +20,7 @@ After the initial P0–P4 path, continue owner-selected reference-game developme
 
 ## Design documents
 
-The implementation plan is split into the files below (English, verbatim content). **§N references throughout the documents keep the original plan numbering**; resolve them with this table.
+Sections 1–11 follow the original plan numbering. Design supplements continue the sequence from §12. Use this table to resolve section references.
 
 | § | File | Covers |
 | --- | --- | --- |
@@ -35,6 +35,8 @@ The implementation plan is split into the files below (English, verbatim content
 | 9 | [09-acceptance.md](Design/09-acceptance.md) | Gates A0–A10, interview fixtures and human review rubric |
 | 10 | [10-risks.md](Design/10-risks.md) | Risks and bounded responses, handoff readiness, owner decisions at use time |
 | 11 | [11-implementation-contract.md](Design/11-implementation-contract.md) | Normative v1 contract: Studio types/routes/persistence (§§11.1–11.5), implementation sequence (§11.6), first-game fixtures (§11.7), first Skill/capture contract (§11.8), owner-reserved decisions (§11.9) |
+| 12 | [12-visual-assets-and-case-library.md](Design/12-visual-assets-and-case-library.md) | Art direction, modeling, animation, lighting and postprocessing, and portable Skills and cases |
+| 13 | [13-multi-agent-work-and-recovery.md](Design/13-multi-agent-work-and-recovery.md) | Local requirements, track ownership, checkpoints, and recovery after context compaction |
 
 ## Requirements baseline
 
@@ -44,7 +46,8 @@ The implementation plan is split into the files below (English, verbatim content
 
 | Path | Purpose |
 | --- | --- |
-| `Docs/Design/` | Canonical split design documents (English). Edit these when the design evolves. |
+| `Docs/Design/` | Canonical design documents and supplements (English). Edit these when the design evolves. |
+| `Docs/Work/` | Local work indexes and track checkpoints for [multi-agent work](Design/13-multi-agent-work-and-recovery.md). |
 | `Docs/Technical/` | Original monolithic technical plan, kept unchanged as the split source. |
 | `Docs/Old/` | Archives: requirements handoff and the pre-split plan snapshot (2026-12-03). Historical; do not edit. |
 | `Docs/zh/` | Chinese translations, created only on request, mirroring the source path. |
