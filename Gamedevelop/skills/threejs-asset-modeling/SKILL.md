@@ -15,7 +15,4 @@ Work from the asset brief, its reference images, and the consuming scene's axes,
 4. Link a visible symptom to a source change. For a dark gap, test neutral light and inspect adjacent surfaces at a grazing angle. For glare or sorting, hold the camera fixed and toggle the suspected effect. Rerender the affected view and an adjacent view after the edit. Record what the pixels actually show and identify any required view still awaiting a render.
 5. Tune the finished look from a readable light and material baseline. When diagnosing slowness, measure a representative interactive view and isolate geometry, shadows, drawing-buffer size, and postprocessing one change at a time. Read [Lighting and performance](references/lighting-and-performance.md).
 
-## Examples
-
-- For an editable building with a true doorway, viewable interior, separate roof, map placement, and day/clay/night modes, run the [tide station](references/tide-station.md). The example links to the source, camera fitter, and reproducible capture job.
-- When the JamForge sample corpus is available, choose a relevant precedent for curved cross-sections, subject-local camera poses, or night lighting. Use the [corpus notes](references/corpus-notes.md).
+The optional visual case library indexes assembled room cameras under `model-interior-sightlines` and obstructed inspection views under `model-cutaway-occlusion`.

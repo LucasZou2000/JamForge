@@ -18,10 +18,23 @@ Choose the subset relevant to the asset. Record scene landmarks and view directi
 
 1. Run the project's normal build/dev entry or serve its static modules over HTTP. For a local preview, bind a loopback listener and serve the directory needed for the project. Respect its chosen Three.js revision and keep its addons on the same revision. If listener binding or browser launch fails, recover with the local development and browser surfaces available in that environment. If the page loads blank, inspect the console, missing requests, and WebGL context before judging the artwork.
 2. Open the rendered URL in the available browser. In Codex with the in-app browser, use the available browser tool for navigation, the scene's view controls or drag/orbit, and screenshots. Look at the pixels with the visual tool. A DOM tree can establish control state, viewport and readiness. The screenshot establishes what the model looks like. Use a working headed browser when headless WebGL fails.
-3. For a repeatable preview, set a stable viewport, device scale, light, seed, and scene time. Fit the rendered subject while leaving ambient props and ground out of the single-asset bounds. Update transforms before measuring. For perspective, project the bounds corners using vertical and horizontal FOV, including each corner's camera depth. For elongated objects inspect the actual frame because an AABB can include large empty corners. Keep interior and game-camera views explicit. [Example camera fitter](../assets/tide-station/camera.js)
+3. For a repeatable preview, set a stable viewport, device scale, light, seed, and scene time. Fit the rendered subject while leaving ambient props and ground out of the single-asset bounds. Update transforms before measuring. For perspective, project the bounds corners using vertical and horizontal FOV, including each corner's camera depth. For elongated objects inspect the actual frame because an AABB can include large empty corners. Keep interior and game-camera views explicit.
 4. Expose a visible canvas or container with a ready attribute set after required assets, current pose, and a complete render. Reset it when switching pose. If the viewer interpolates cameras, wait for settling or expose deterministic capture poses. On-demand scenes can draw once after applying a view, then queue redraws on control and resize events. Keep screenshot automation outside the shipping game loop.
 5. Capture and inspect each selected view at full size or with targeted crops. Compare before/after at the same camera and exposure. Use a neutral material pass to expose the geometry, and toggle back for material, glass, and lighting checks. An instance color or a transparent pane can survive a naïve clay override, so verify the diagnostic really isolates shape.
 
-For a repeatable URL-driven sweep, [capture.mjs](../scripts/capture.mjs) reads a small [view job](../assets/tide-station/views.json), opens each URL in a fresh Chromium page, waits for the ready selector, verifies optional data attributes, and writes PNGs plus a JSON report. Run it from a package that can resolve Playwright. Pass a new or empty output directory per run. The script rejects occupied output paths and writes its report after every frame passes. Open the images and judge the surfaces.
+For a repeatable URL-driven sweep, give each pose an independent query and set the canvas's ready marker after rendering. Adapt this `views.json` to the project's URL, pose names and data attributes.
+
+```json
+{
+  "url": "http://127.0.0.1:8000/",
+  "readySelector": "canvas[data-ready='true']",
+  "views": [
+    { "name": "front", "query": { "view": "front" }, "expect": { "view": "front" } },
+    { "name": "rear", "query": { "view": "rear" }, "expect": { "view": "rear" } }
+  ]
+}
+```
+
+Start the preview, then run `node /path/to/threejs-asset-modeling/scripts/capture.mjs views.json NEW_OUTPUT_DIRECTORY` from a package with Playwright and its Chromium installed. Set `CAPTURE_CHANNEL=chrome` to use installed Chrome. The [capture helper](../scripts/capture.mjs) opens a fresh page per view, checks the selector and expected dataset values, and writes one PNG per view and a JSON report. Open the images and judge the surfaces.
 
 Record evidence as *view → visible symptom → source edit → repeat view and result*. When a screenshot is blank, cropped, stuck during a camera move, or too far away to see the claimed feature, recover the capture and keep the result open until visible.

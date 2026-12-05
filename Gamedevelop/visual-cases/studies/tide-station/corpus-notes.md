@@ -1,6 +1,6 @@
 # JamForge sample corpus notes
 
-In JamForge, start at `Gamedevelop/ExampleThreeJS/INDEX.md`. Its 27 projects and 81 versions are organized by `works/<project>/<model>/<effort>`. Entrypoints include `source/`, `saved-web/`, `official-download/` and `NC-reference/`. Some entries are split sources and need dependencies that their runnable export already includes. Read the corresponding source and license notes before borrowing assets. The following entries were used to study methods. The bundled tide station uses original source and artwork.
+In a checkout with the separately obtained study corpus, start at `Gamedevelop/ExampleThreeJS/INDEX.md`. Its 27 projects and 81 versions are organized by `works/<project>/<model>/<effort>`. Entrypoints include `source/`, `saved-web/`, `official-download/` and `NC-reference/`. Some entries are split sources and need dependencies that their runnable export already includes. Read the corresponding source and license notes before borrowing assets. The following entries were used to study methods. Only the original JamForge tide station is distributed here. The upstream study materials stay in their separate source collection.
 
 | Sample and inspected view | What transfers | Source to inspect locally |
 | --- | --- | --- |
@@ -10,8 +10,4 @@ In JamForge, start at `Gamedevelop/ExampleThreeJS/INDEX.md`. Its 27 projects and
 
 The cube-garden experiment uses world-space box transforms and a batch key keyed by material UUID. Its tea-house build is readable in source, and the batched roof geometry enters scene-wide instance meshes alongside other parts. Keeping batches under the parts that move or get inspected makes an assembled house portable and its roof removable. This is a source observation about `Gamedevelop/Experiments/cube-garden/main.js`.
 
-JamForge's design calls for editable procedural assets, real browser screenshots and gameplay-distance evidence. The bundled example demonstrates those practices outside the planned first playable. See `Docs/Design/06-assets.md` and section 11.8 of `Docs/Design/11-implementation-contract.md`.
-
-## Independent trial
-
-A second agent used the skill and capture script on an original ferry shelter. It placed one editable root at −24° on the dock and reviewed eight rendered views in Chrome. The first roof-off shot still hid part of the bench behind a beam. A higher pose revealed the seat and notice board together. The edge view caught a printed label wrapping onto the thin sides. Moving the print to one plane resolved it. Nine entry ray samples were clear, and all four seat corners were under the assembled canopy. [Roof-off evidence](../assets/ferry-shelter-review.png)
+The independent ferry-shelter trial checks the inspection camera and printed surface under a different roof. [Ferry-shelter evidence](../../records/model-cutaway-occlusion.md)

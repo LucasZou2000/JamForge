@@ -13,4 +13,4 @@ Start from a specific player action and the cost that threatens it. Identify wha
 4. Record renderer counters for a complete frame, including extra cameras and shadow or post passes. For interactive latency, warm the same route and compare repeated distributions on target hardware. Name any synchronous readback, software renderer or concurrent load. If only counters are available, state what changed in submitted work and leave frame-time impact open.
 5. Compare image pairs at native resolution under a stated pixel tolerance and inspect both the play view and the largest discrepancy. A visibility optimization needs a control that could reveal premature culling. Choose the change that fits the actual mix of views, then hand the consumer the switch, source, measurements and remaining limits.
 
-[Reproduce the estuary beacon study](references/spatial-batches.md) for a case where two approaches both make two submissions and differ fourfold in submitted beacon geometry.
+The optional visual case library indexes draw-call reduction under `render-repeated-posts` and the cost of coarse culling bounds under `render-spatial-batches`.

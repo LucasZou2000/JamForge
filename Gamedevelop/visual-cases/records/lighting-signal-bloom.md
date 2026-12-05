@@ -13,4 +13,6 @@ Here two emissive cores and two point lights illuminate an original footway. Use
 
 **Observed.** At 640 × 360 the full-frame counters went from 31 calls / 393 triangles to 44 / 406. Over 48 warmed camera samples, median and p95 rose from 9.5 / 10.6 ms to 20.7 / 22.9 ms on SwiftShader with a synchronous pixel readback. The floor remains lit in the baseline. The treatment adds halos around both fixtures and changes even distant background pixels. These are measurements of a small software-rendered comparison. [Settings and results](../evidence/results.json) · [Run this case](../Index.md#run-one-comparison)
 
+For a doorway fixture, the tide station keeps the day model and night exposure fixed while a pass switch changes the halo around the lamp cage. [Matched night views](model-interior-sightlines.md#observed-iteration)
+
 ![The same footway is directly lit in both frames, with a halo added to the lamps on the right](../evidence/lighting-signal-bloom.webp)

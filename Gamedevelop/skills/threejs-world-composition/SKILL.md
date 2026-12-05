@@ -5,7 +5,9 @@ description: Turn a game brief or GDD into a cohesive, playable Three.js environ
 
 # Compose a playable world
 
-Start with the actions the player must perform. Keep the map, compositions and play cameras in the consuming game. Use [the worked survey run](references/survey-run.md) when translating an abstract brief into concrete decisions.
+Start with the actions the player must perform. Keep the map, compositions and play cameras in the consuming game.
+
+A brief asks a courier to collect a route card in a pottery office, sign it at a quarry signal and find the way home. Assume travel on foot. Frame the track from the office door and use the kilns above the roofs to mark the homeward turn. Walk both turns in the blockout before sizing the building kits. A drivable cart would change the doorway clearance and turning radius. The optional visual case library indexes the full decision and its playable result under `world-gdd-route`.
 
 1. **Extract the play contract.** Write one sentence for the loop, a start, an objective and the information the player needs at each turn. Pull camera type, player dimensions, speed, nearest interaction and typical sight distance from the brief or controller. Mark each consequential unknown with your working assumption and the observation that would make you change it. Ask the owner about incompatible goals or irreversible scope choices. Try a reversible layout assumption in a blockout.
 2. **Draw the whole journey.** Sketch the footprint and a route graph, including how the player gets back or recovers after a wrong turn. For each beat write “from here I can see ___, so I ___”. Place the dominant landmark, the nearer turning cues and the deliberate conceal/reveal. Describe what changes gradually between regions (surface, slope, land use, sound or canopy) and where a hard boundary makes sense in this game. Choose the partition after the route exists.
