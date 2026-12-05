@@ -28,3 +28,7 @@ Built the whole 73.24 m route with the playable movement and contact code before
 ## Coordinator checkpoint · placed world
 
 Verified the five rotated building placements and the full pickup/sign/return interaction with browser keyboard events at 1100 × 640. The first full cutaway showed soil flicker between flagstones. Removing the soil inside each transformed foundation restored the stone joints; the same-camera pair is in the final scene review. The returning hollow view now frames the kiln silhouettes while the outbound view frames the yellow signal. Fixed-seed grass instancing and the static shadow cache have separate consumer controls. Finish the paired captures after the kit's final source handoff. GitHub's repository web UI is signed in for reviewed integration.
+
+## Independent check assignments
+
+Give a fresh agent the packaged world Skill and an unseen micro-brief for a night orchard courier. Its task is to infer a camera/scale, block out one outward and homeward passage in isolation, apply the checks it chooses, and identify anything it could not execute. Use a disposable worktree on codex/visual-forward from 9b46c04 and keep evidence outside the shipped example. This is a transfer test without a matched baseline. A different reviewer will inspect the combined diff and final evidence in a clean worktree before merge.

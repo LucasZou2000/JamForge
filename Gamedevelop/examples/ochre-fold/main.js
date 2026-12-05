@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { lots, signal, trail, ground, makeGround, routeLength } from './land.js';
+import { createSettlement } from './settlement.js';
 import { createBlockKit } from './blockout.js';
 
 const args = new URLSearchParams(location.search),
@@ -29,16 +30,9 @@ scene.add(sun, sun.target);
 const camera = new T.PerspectiveCamera(65, innerWidth / innerHeight, 0.035, 220);
 scene.add(makeGround(blockout));
 const kit = blockout ? createBlockKit() : (await import('./kit.js')).createBuildingKit();
-const buildings = lots.map(([variant, x, z, yaw]) => {
-  const building = kit.makeBuilding(variant);
-  building.root.position.set(x, ground(x, z), z);
-  building.root.rotation.y = yaw;
-  scene.add(building.root);
-  building.root.updateMatrixWorld(true);
-  return { ...building, x, z, yaw, inverse: building.root.matrixWorld.clone().invert() };
-});
-const dispatch = buildings[0],
-  paper = document.createElement('canvas');
+const { root: settlement, buildings, dispatch } = createSettlement(kit, lots, ground);
+scene.add(settlement);
+const paper = document.createElement('canvas');
 paper.width = 128;
 paper.height = 88;
 const ink = paper.getContext('2d');

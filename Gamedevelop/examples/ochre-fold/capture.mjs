@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { cpus, platform, arch } from 'node:os';
 import path from 'node:path';
 const [out, mode = 'final'] = process.argv.slice(2);
-if (!out) throw Error('Usage: npm run capture -- NEW_OUTPUT_DIR [blockout|final|expanded|noShadows]');
+if (!out || !['final', 'expanded', 'noShadows', 'blockout'].includes(mode))
+  throw Error('Usage: npm run capture -- NEW_OUTPUT_DIR [blockout|final|expanded|noShadows]');
 await mkdir(out); // reserve each run
 const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
@@ -29,6 +30,7 @@ try {
     'main.js',
     'land.js',
     'blockout.js',
+    'settlement.js',
     'capture.mjs',
     ...(mode === 'blockout' ? [] : ['landscape.js', 'kit.js']),
   ]) {
@@ -81,6 +83,20 @@ try {
     await page.screenshot({ path: path.join(out, name + '.png') });
   }
   if (['final', 'expanded'].includes(mode)) report.routeTiming = await page.evaluate(() => review.bench());
+  if (mode === 'final') {
+    await page.goto('http://127.0.0.1:8146/');
+    await page.waitForSelector('[data-ready=true]');
+    const quest = page.locator('#quest');
+    const start = await quest.innerText();
+    await page.screenshot({ path: path.join(out, 'gameplay.png') });
+    await page.keyboard.press('e');
+    const afterE = await quest.innerText();
+    await page.keyboard.press('r');
+    report.playableEntry = { start, afterE, reset: await quest.innerText() };
+    if (!afterE.includes('yellow quarry signal') || report.playableEntry.reset !== start) {
+      throw Error('Default play entry failed pickup/reset');
+    }
+  }
   await writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   if (
     errors.length ||
