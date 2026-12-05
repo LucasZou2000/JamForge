@@ -7,6 +7,11 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | [terrain-shared-crossing](records/terrain-shared-crossing.md) | Joined terrain reads as two compartments at play distance. |
 | [surface-world-phase](records/surface-world-phase.md) | A stripe or mortar joint breaks across adjacent panels. |
 | [camera-return-sightline](records/camera-return-sightline.md) | A landmark disappears when walking back along the same route. |
+| [camera-module-framing](records/camera-module-framing.md) | A building turns on its lot and its inspection camera now shows the wrong face. |
+| [code-camera-boom-clearance](records/code-camera-boom-clearance.md) | The centre ray misses a narrow post beside a follow camera. |
+| [code-fixed-step-jump](records/code-fixed-step-jump.md) | A jump at a ledge or just before landing succeeds at only one display rate. |
+| [code-atlas-action-clock](records/code-atlas-action-clock.md) | An atlas animation changes duration when presentation rate changes. |
+| [model-faceted-markings](records/model-faceted-markings.md) | A painted marking on a tapered or low-poly shell floats or becomes buried. |
 | [style-toon-bands](records/style-toon-bands.md) | A rounded silhouette looks flat or the shading obscures its profile. |
 | [lighting-signal-bloom](records/lighting-signal-bloom.md) | A bright halo obscures the fixture or the approach remains dark. |
 | [render-repeated-posts](records/render-repeated-posts.md) | Many copies of one mesh each cost a draw call. |

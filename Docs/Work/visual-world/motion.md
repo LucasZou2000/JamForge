@@ -8,7 +8,7 @@ Delivered Skill and evidence revision `b1099a7eb9233bdb1e16e9cc47f8bbb77111fe44`
 
 The game owns placement, collision and interaction consequences. The rigid rig owns the local stamp slide, lever angle, clock and event crossings. Separate instances borrow the same clip, geometry and materials. The specialist also documents imported skeleton bindings, in-place and extracted root travel, and sprite anchors and atlas state. Its source comparison checks intake A09, A10 and A12 against their packaged r186 release and eight verified SHA-256 entries. A01 and A02 archive hashes and walk-root channel endpoint measurements are recorded in the same [source comparison](../../../Gamedevelop/visual-cases/studies/animation-sources.md).
 
-The case library owns `motion-press-contact`. The current case library hosts the editable source and the [timed evidence](../../../Gamedevelop/visual-cases/records/motion-press-contact.md). No downloaded source code, GLBs or animation archives enter this track.
+The case library hosts the editable press and its timed evidence under `motion-press-contact`. The earlier release shipped that fixture inside the Skill. [Case and replay](../../../Gamedevelop/visual-cases/records/motion-press-contact.md)
 
 ## Verified on 2026-12-05
 

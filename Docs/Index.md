@@ -57,4 +57,4 @@ Sections 1–11 follow the original plan numbering. Design supplements continue 
 
 ## Demonstrated visual workflows
 
-The [visual capability catalog](../toolkit/CATALOG.md) links the portable Skills, reproduced cases and playable survey run. See the [production record](Work/visual-world/Index.md) for source intake, track revisions and review.
+The [visual capability catalog](../toolkit/CATALOG.md) links the portable Skills, searchable cases and playable survey run. The [production record](Work/visual-world/Index.md) covers the first release. The [candidate survey](Work/visual-survey/Index.md) covers all 228 intake IDs. The [code and case review](Work/visual-quality/Index.md) covers case ownership, code comparisons and the external trial.
