@@ -1,0 +1,768 @@
+{
+  "geometry": [
+    {
+      "id": "B01",
+      "member": "wall-doorway-square.glb",
+      "triangles": 70,
+      "min_xyz": [
+        0.4,
+        0.0,
+        -0.5
+      ],
+      "max_xyz": [
+        0.5,
+        1.0,
+        0.5
+      ],
+      "span_xyz": [
+        0.1,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "B02",
+      "member": "Wall_Plaster_Door_Flat.gltf",
+      "triangles": 92,
+      "min_xyz": [
+        -1.0,
+        0.0,
+        -0.31404
+      ],
+      "max_xyz": [
+        1.0,
+        3.12269,
+        0.09245
+      ],
+      "span_xyz": [
+        2.0,
+        3.12269,
+        0.40648
+      ]
+    },
+    {
+      "id": "B03",
+      "member": "wall_doorway.glb",
+      "triangles": 1068,
+      "min_xyz": [
+        -2.0,
+        0.0,
+        -0.5
+      ],
+      "max_xyz": [
+        2.0,
+        4.0,
+        0.5
+      ],
+      "span_xyz": [
+        4.0,
+        4.0,
+        1.0
+      ]
+    },
+    {
+      "id": "B04",
+      "member": "corridor.glb",
+      "triangles": 900,
+      "min_xyz": [
+        -2.0,
+        -0.0,
+        -2.0
+      ],
+      "max_xyz": [
+        2.0,
+        4.15,
+        2.0
+      ],
+      "span_xyz": [
+        4.0,
+        4.15,
+        4.0
+      ]
+    },
+    {
+      "id": "B13",
+      "member": "corridor.glb",
+      "triangles": 860,
+      "min_xyz": [
+        -2.0,
+        -0.0,
+        -2.0
+      ],
+      "max_xyz": [
+        2.0,
+        4.25,
+        2.0
+      ],
+      "span_xyz": [
+        4.0,
+        4.25,
+        4.0
+      ]
+    },
+    {
+      "id": "B11",
+      "member": "building-a.glb",
+      "triangles": 1252,
+      "min_xyz": [
+        -0.44179,
+        0.0,
+        -0.47
+      ],
+      "max_xyz": [
+        0.44179,
+        1.293,
+        0.47
+      ],
+      "span_xyz": [
+        0.88359,
+        1.293,
+        0.94
+      ]
+    },
+    {
+      "id": "B11",
+      "member": "low-detail-building-a.glb",
+      "triangles": 188,
+      "min_xyz": [
+        -0.25,
+        0.0,
+        -0.25
+      ],
+      "max_xyz": [
+        0.25,
+        2.0,
+        0.25
+      ],
+      "span_xyz": [
+        0.5,
+        2.0,
+        0.5
+      ]
+    },
+    {
+      "id": "B12",
+      "member": "boat-row-small.glb",
+      "triangles": 168,
+      "min_xyz": [
+        -1.37427,
+        -0.0,
+        -1.18607
+      ],
+      "max_xyz": [
+        1.37427,
+        0.8477,
+        1.18607
+      ],
+      "span_xyz": [
+        2.74854,
+        0.8477,
+        2.37215
+      ]
+    },
+    {
+      "id": "P02",
+      "member": "boat-row-small.glb",
+      "triangles": 168,
+      "min_xyz": [
+        -1.37427,
+        -0.0,
+        -1.18607
+      ],
+      "max_xyz": [
+        1.37427,
+        0.8477,
+        1.18607
+      ],
+      "span_xyz": [
+        2.74854,
+        0.8477,
+        2.37215
+      ]
+    },
+    {
+      "id": "P02",
+      "member": "boat-row-large.glb",
+      "triangles": 174,
+      "min_xyz": [
+        -1.37427,
+        -0.0,
+        -1.42607
+      ],
+      "max_xyz": [
+        1.37427,
+        0.8477,
+        1.42607
+      ],
+      "span_xyz": [
+        2.74854,
+        0.8477,
+        2.85215
+      ]
+    },
+    {
+      "id": "P06",
+      "member": "Boat-Quaternius.glb",
+      "triangles": 172,
+      "min_xyz": [
+        -0.18227,
+        -0.0022,
+        -0.34133
+      ],
+      "max_xyz": [
+        0.18227,
+        0.15471,
+        0.32707
+      ],
+      "span_xyz": [
+        0.36454,
+        0.15692,
+        0.6684
+      ]
+    },
+    {
+      "id": "T02",
+      "member": "grass.glb",
+      "triangles": 32,
+      "min_xyz": [
+        -0.5,
+        0.0,
+        -0.57735
+      ],
+      "max_xyz": [
+        0.5,
+        0.2,
+        0.57735
+      ],
+      "span_xyz": [
+        1.0,
+        0.2,
+        1.1547
+      ]
+    },
+    {
+      "id": "T13",
+      "member": "hex_grass.gltf",
+      "triangles": 36,
+      "min_xyz": [
+        -1.0,
+        -1.0,
+        -1.1547
+      ],
+      "max_xyz": [
+        1.0,
+        0.0,
+        1.1547
+      ],
+      "span_xyz": [
+        2.0,
+        1.0,
+        2.3094
+      ]
+    },
+    {
+      "id": "T06",
+      "member": "road-straight.glb",
+      "triangles": 44,
+      "min_xyz": [
+        -0.5,
+        0.0,
+        -0.5
+      ],
+      "max_xyz": [
+        0.5,
+        0.02,
+        0.5
+      ],
+      "span_xyz": [
+        1.0,
+        0.02,
+        1.0
+      ]
+    },
+    {
+      "id": "T07",
+      "member": "roadTile_075.gltf",
+      "triangles": 68,
+      "min_xyz": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "max_xyz": [
+        3.0,
+        0.63,
+        0.0
+      ],
+      "span_xyz": [
+        3.0,
+        0.63,
+        3.0
+      ]
+    },
+    {
+      "id": "T07",
+      "member": "roadTile_001.gltf",
+      "triangles": 12,
+      "min_xyz": [
+        0.0,
+        0.0,
+        -3.0
+      ],
+      "max_xyz": [
+        3.0,
+        0.455,
+        0.0
+      ],
+      "span_xyz": [
+        3.0,
+        0.455,
+        3.0
+      ]
+    },
+    {
+      "id": "T10",
+      "member": "CommonTree_1.gltf",
+      "triangles": 6265,
+      "min_xyz": [
+        -2.19446,
+        -0.24277,
+        -2.22452
+      ],
+      "max_xyz": [
+        2.11696,
+        7.02201,
+        2.35319
+      ],
+      "span_xyz": [
+        4.31142,
+        7.26479,
+        4.57771
+      ]
+    },
+    {
+      "id": "T12",
+      "member": "Tree_1_A_Color1.gltf",
+      "triangles": 530,
+      "min_xyz": [
+        -1.93459,
+        -0.26132,
+        -1.62556
+      ],
+      "max_xyz": [
+        1.2464,
+        3.89938,
+        1.62556
+      ],
+      "span_xyz": [
+        3.18099,
+        4.1607,
+        3.25113
+      ]
+    },
+    {
+      "id": "T01",
+      "member": "bridge_center_wood.glb",
+      "triangles": 52,
+      "min_xyz": [
+        -0.5,
+        -0.05,
+        -0.5
+      ],
+      "max_xyz": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "span_xyz": [
+        1.0,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "T01",
+      "member": "bridge_side_wood.glb",
+      "triangles": 136,
+      "min_xyz": [
+        -0.52,
+        -0.05,
+        -0.52
+      ],
+      "max_xyz": [
+        0.5,
+        0.35,
+        0.52
+      ],
+      "span_xyz": [
+        1.02,
+        0.4,
+        1.04
+      ]
+    },
+    {
+      "id": "T08",
+      "member": "railroad-straight-hill-beginning.glb",
+      "triangles": 416,
+      "min_xyz": [
+        -0.50002,
+        -1.0,
+        0.0
+      ],
+      "max_xyz": [
+        0.5,
+        0.07071,
+        4.0
+      ],
+      "span_xyz": [
+        1.00002,
+        1.07071,
+        3.99999
+      ]
+    },
+    {
+      "id": "T09",
+      "member": "block-grass-corner-overhang.glb",
+      "triangles": 110,
+      "min_xyz": [
+        -0.52722,
+        0.0,
+        -0.52722
+      ],
+      "max_xyz": [
+        0.52722,
+        1.0,
+        0.52722
+      ],
+      "span_xyz": [
+        1.05444,
+        1.0,
+        1.05444
+      ]
+    },
+    {
+      "id": "P07",
+      "member": "boulder_01_1k.gltf",
+      "triangles": 66122,
+      "min_xyz": [
+        -0.74816,
+        -0.07364,
+        -0.94844
+      ],
+      "max_xyz": [
+        0.52398,
+        0.93019,
+        0.88189
+      ],
+      "span_xyz": [
+        1.27214,
+        1.00383,
+        1.83033
+      ]
+    },
+    {
+      "id": "P08",
+      "member": "coast_rocks_05_1k.gltf",
+      "triangles": 771724,
+      "min_xyz": [
+        -1.8514,
+        -0.25346,
+        -2.10198
+      ],
+      "max_xyz": [
+        2.18729,
+        1.07723,
+        1.64567
+      ],
+      "span_xyz": [
+        4.03869,
+        1.33069,
+        3.74765
+      ]
+    },
+    {
+      "id": "P09",
+      "member": "rock_07_1k.gltf",
+      "triangles": 14844,
+      "min_xyz": [
+        -0.08758,
+        -0.00191,
+        -0.17797
+      ],
+      "max_xyz": [
+        0.0813,
+        0.14181,
+        0.1423
+      ],
+      "span_xyz": [
+        0.16888,
+        0.14372,
+        0.32028
+      ]
+    },
+    {
+      "id": "P10",
+      "member": "ceramic_vase_01_1k.gltf",
+      "triangles": 10296,
+      "min_xyz": [
+        -0.10182,
+        0.00121,
+        -0.10182
+      ],
+      "max_xyz": [
+        0.10182,
+        0.40148,
+        0.10182
+      ],
+      "span_xyz": [
+        0.20363,
+        0.40027,
+        0.20364
+      ]
+    },
+    {
+      "id": "P11",
+      "member": "jug_01_1k.gltf",
+      "triangles": 5770,
+      "min_xyz": [
+        -0.15233,
+        0.00024,
+        -0.08376
+      ],
+      "max_xyz": [
+        0.123,
+        0.21155,
+        0.08376
+      ],
+      "span_xyz": [
+        0.27532,
+        0.21131,
+        0.16753
+      ]
+    },
+    {
+      "id": "P12",
+      "member": "planter_pot_clay_1k.gltf",
+      "triangles": 3080,
+      "min_xyz": [
+        -0.13401,
+        0.0004,
+        -0.12028
+      ],
+      "max_xyz": [
+        0.13199,
+        0.22227,
+        0.14318
+      ],
+      "span_xyz": [
+        0.266,
+        0.22187,
+        0.26346
+      ]
+    },
+    {
+      "id": "P13",
+      "member": "metal_jug_1k.gltf",
+      "triangles": 6040,
+      "min_xyz": [
+        -0.098,
+        -0.00013,
+        -0.09773
+      ],
+      "max_xyz": [
+        0.09882,
+        0.28742,
+        0.09773
+      ],
+      "span_xyz": [
+        0.19682,
+        0.28755,
+        0.19545
+      ]
+    }
+  ],
+  "rowboat_vertices": {
+    "pirate_unique_xyz": 95,
+    "watercraft_unique_xyz": 95,
+    "same_scene_xyz": true,
+    "B12_palette_sha256": "451e1d7a53b8e76f4b2ee58742e241509fee5f82cf2cee6e3f7aca86ba718abe",
+    "P02_palette_sha256": "311138350e74e35c5497a1bd8076a01740b7c302bed11027639fa553459a68de"
+  },
+  "door_sections": {
+    "B01": {
+      "lateral_axis": "Z",
+      "height": 0.5,
+      "clear_intervals": [
+        [
+          -0.2,
+          0.2
+        ]
+      ]
+    },
+    "B02": {
+      "lateral_axis": "X",
+      "height": 1.3,
+      "clear_intervals": [
+        [
+          -0.6478,
+          0.6478
+        ]
+      ]
+    },
+    "B03": {
+      "lateral_axis": "X",
+      "height": 1.5,
+      "clear_intervals": []
+    },
+    "B03 leaf +90 degrees": {
+      "lateral_axis": "X",
+      "height": 1.5,
+      "clear_intervals": [
+        [
+          -1.0,
+          -0.9201
+        ],
+        [
+          -0.7201,
+          1.0
+        ]
+      ]
+    }
+  },
+  "hex_tiles": {
+    "T02_outline": [
+      [
+        -0.5,
+        -0.28867513
+      ],
+      [
+        -0.0,
+        -0.57735026
+      ],
+      [
+        0.5,
+        -0.28867513
+      ],
+      [
+        0.5,
+        0.28867513
+      ],
+      [
+        0.0,
+        0.57735026
+      ],
+      [
+        -0.5,
+        0.28867513
+      ]
+    ],
+    "T13_half_size_outline": [
+      [
+        -0.5,
+        -0.28867495
+      ],
+      [
+        0.0,
+        -0.57735002
+      ],
+      [
+        0.5,
+        -0.28867498
+      ],
+      [
+        0.49999997,
+        0.28867504
+      ],
+      [
+        -5e-08,
+        0.57735002
+      ],
+      [
+        -0.5,
+        0.28867495
+      ]
+    ],
+    "same_outline": true,
+    "center_top_T02": 0.2,
+    "center_top_T13": 0.0
+  },
+  "road_center_top": {
+    "T06": 0.01,
+    "T07": 0.6
+  },
+  "rig_comparisons": {
+    "A02 movement to A02 mannequin": {
+      "source_joints": 23,
+      "target_joints": 21,
+      "common": 21,
+      "missing_from_target": [
+        "handslot.l",
+        "handslot.r"
+      ],
+      "parent_matches": 21,
+      "local_matrix_matches": 21,
+      "inverse_bind_matches": 21
+    },
+    "A02 to H01": {
+      "source_joints": 23,
+      "target_joints": 41,
+      "common": 23,
+      "missing_from_target": [],
+      "parent_matches": 22,
+      "local_matrix_matches": 23,
+      "inverse_bind_matches": 23
+    },
+    "A02 to H06": {
+      "source_joints": 23,
+      "target_joints": 41,
+      "common": 23,
+      "missing_from_target": [],
+      "parent_matches": 22,
+      "local_matrix_matches": 23,
+      "inverse_bind_matches": 23
+    },
+    "H01 to H06": {
+      "source_joints": 41,
+      "target_joints": 41,
+      "common": 41,
+      "missing_from_target": [],
+      "parent_matches": 41,
+      "local_matrix_matches": 41,
+      "inverse_bind_matches": 41
+    },
+    "H02 to H11": {
+      "source_joints": 65,
+      "target_joints": 65,
+      "common": 65,
+      "missing_from_target": [],
+      "parent_matches": 65,
+      "local_matrix_matches": 15,
+      "inverse_bind_matches": 7
+    }
+  },
+  "walking_a_channels": {
+    "A02 mannequin": {
+      "unique": 63,
+      "missing": 6,
+      "ambiguous": 0
+    },
+    "H01 Knight": {
+      "unique": 69,
+      "missing": 0,
+      "ambiguous": 0
+    },
+    "H06 Warrior": {
+      "unique": 69,
+      "missing": 0,
+      "ambiguous": 0
+    }
+  },
+  "H11_garment_on_H02": {
+    "vertices": 3006,
+    "own_height": 0.637245,
+    "own_bind_max_error": 4.7e-07,
+    "median_delta": 0.000535,
+    "p95_delta": 0.020111,
+    "max_delta": 0.020641
+  }
+}
