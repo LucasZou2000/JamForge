@@ -17,3 +17,9 @@ The separate local `Gamedevelop/ExampleThreeJS/INDEX.md` indexes 27 projects and
 
 - [Module camera framing](../../../Gamedevelop/visual-cases/records/camera-module-framing.md) projects three test points. Rotating a placed building moves a fixed shot by up to 287.67 pixels in the fixture. Transforming eye, focus and up keeps their screen positions within `1e-8` px even after the mount rolls.
 - [Faceted markings](../../../Gamedevelop/visual-cases/records/model-faceted-markings.md) checks 41 marking samples on each of two tapered meshes. The smooth profile leaves up to 31.09 mm of space above an eight-sided shell. Intersecting its triangles during authoring keeps the measured radial lift at 0.5 mm.
+
+## Standalone replay
+
+The boundary review started from an isolated export of `d1df0c3`. With Chrome 158, the tide station exercised 16 camera views, with byte-identical output for the 11 final frames retained for comparison. The ticket press passed its two behavioral tests. Its seven timed measurements and four-pose image matched the stored evidence. The beacon report and all twelve PNGs also matched. The six existing browser experiments regenerated all nine stored comparison images. The ferry-shelter record preserves its final frame and observations. The full Ochre Fold game remains a companion export.
+
+The four extracted Skills passed the Skill schema check. The standalone modeling capture helper rendered a two-view fixture without the case library. The maintained modeling archive matched the generated 12,751-byte release archive.
