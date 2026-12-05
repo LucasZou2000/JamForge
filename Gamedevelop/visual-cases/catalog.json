@@ -494,5 +494,142 @@
       "泛光晕染",
       "卡通描边"
     ]
+  },
+  {
+    "id": "style-sunny-fish-stall",
+    "area": "style",
+    "title": "Indigo fish stall · Read a fishmonger from the square and the counter",
+    "symptoms": "A covered market booth reads as a generic shed. The flat awning hides its trade and the serving counter looks empty at eye level.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "fishmonger stall",
+      "striped noren",
+      "sea bream sign",
+      "indigo canopy",
+      "fish market booth",
+      "scalloped fabric hem",
+      "harbor shop",
+      "晴绘日系卡通",
+      "鱼铺",
+      "鱼摊",
+      "海鲜摊位",
+      "鱼形招牌",
+      "蓝色门帘",
+      "港口集市"
+    ]
+  },
+  {
+    "id": "style-sunny-ice-crate",
+    "area": "style",
+    "title": "Iced fish crate · Expose the catch above the rim of a wooden crate",
+    "symptoms": "A small open slatted box reads as empty at standing height. Fish, ice and rope handles merge with the timber rim.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "fish crate",
+      "market prop",
+      "open fish basket",
+      "crushed ice",
+      "rope handles",
+      "cedar slats",
+      "晴绘日系卡通",
+      "碎冰鱼筐",
+      "木条鱼箱",
+      "渔获",
+      "鱼篮提手",
+      "冰块",
+      "集市周转箱"
+    ]
+  },
+  {
+    "id": "style-sunny-pillar-mailbox",
+    "area": "style",
+    "title": "Coral pillar mailbox · Wrap a postal mark around a round enamel drum",
+    "symptoms": "The white postal symbol on a red cylindrical mailbox disappears into the drum from an oblique view. At route distance it reads as a barrel.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "coral pillar postbox",
+      "round mailbox",
+      "enamel mail slot",
+      "curved postal emblem",
+      "post box",
+      "letter box",
+      "晴绘日系卡通",
+      "海港邮筒",
+      "圆柱邮筒",
+      "邮政标志",
+      "投信口",
+      "邮筒徽记",
+      "红色邮筒"
+    ]
+  },
+  {
+    "id": "style-sunny-harbor-lantern",
+    "area": "style",
+    "title": "Sail-painted harbor lantern · Carry a harbor motif around four lantern panes",
+    "symptoms": "The golden window on a roadside harbor lantern reads as a blank box. The sail graphic clips through the tapered frame when the player rounds a corner.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "harbor lantern",
+      "harbour way lantern",
+      "sail painted panes",
+      "bell roof",
+      "upturned eaves",
+      "cedar joinery",
+      "stone pedestal",
+      "晴绘日系卡通",
+      "潮纹港灯",
+      "港口路灯",
+      "帆影灯罩",
+      "灯笼彩绘",
+      "杉木灯柱",
+      "翘檐石灯"
+    ]
+  },
+  {
+    "id": "style-sunny-mikan-tree",
+    "area": "style",
+    "title": "Fruiting mikan tree · Open a citrus crown around its fork and fruit",
+    "symptoms": "A stylized citrus tree forms a stack of flat leaf discs. Oranges disappear inside a dense crown and the fork closes from the path.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "mikan tree",
+      "mandarin citrus",
+      "orange orchard",
+      "open canopy",
+      "forked bough",
+      "fruiting tree",
+      "foliage LOD",
+      "晴绘日系卡通",
+      "蜜柑树",
+      "柑橘",
+      "橘子树",
+      "果树树冠",
+      "枝杈留白",
+      "橙果",
+      "果树远景"
+    ]
+  },
+  {
+    "id": "style-sunny-hydrangea",
+    "area": "style",
+    "title": "Blue hydrangea clump · Give a hydrangea a flower shape at two distances",
+    "symptoms": "Blue flower heads read as spheres, or many tiny petals shimmer into one patch. A roadside hydrangea must keep its silhouette as the player approaches.",
+    "aliases": [
+      "sunny Japanese cartoon",
+      "hydrangea bush",
+      "mophead flower",
+      "florets",
+      "four sepals",
+      "flower clump",
+      "flower bed LOD",
+      "blue violet blossoms",
+      "晴绘日系卡通",
+      "绣球花丛",
+      "八仙花",
+      "紫阳花",
+      "蓝紫花球",
+      "四瓣小花",
+      "花坛远景"
+    ]
   }
 ]

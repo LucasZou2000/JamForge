@@ -27,6 +27,15 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | [character-joint-weights](records/character-joint-weights.md) | A sculpted joint deforms poorly when its rig bends. |
 | [render-coastal-garden-looks](records/render-coastal-garden-looks.md) | A stylized finish washes out the scene or fails to match the unprocessed view at the split. |
 
+## Japanese sunny cartoon assets
+
+The [harbor street style collection](styles/japanese-sunny/Index.md) groups six original Tidewatch models, with close portraits, paired revision captures, editable source and an orbit gallery. Search for the asset, its style, or a visible problem.
+
+| Market | Street fixtures | Planting |
+| --- | --- | --- |
+| [Indigo fish stall](records/style-sunny-fish-stall.md) | [Pillar mailbox](records/style-sunny-pillar-mailbox.md) | [Mikan tree](records/style-sunny-mikan-tree.md) |
+| [Iced fish crate](records/style-sunny-ice-crate.md) | [Harbor lantern](records/style-sunny-harbor-lantern.md) | [Hydrangea](records/style-sunny-hydrangea.md) |
+
 ## Search by symptom
 
 Python 3.8+ is sufficient. Run the commands from this folder. The default search builds an in-memory BM25 index from the [editable catalog](catalog.json). Titles, symptoms, areas, IDs and aliases contribute terms. Latin terms use normalized, case-folded words. Unsegmented Chinese uses overlapping character bigrams. Use an area filter when terms such as “instances” describe different problems in rendering and animation.
@@ -39,7 +48,7 @@ python3 search.py --build /tmp/visual-cases.bm25.json
 python3 search.py --index /tmp/visual-cases.bm25.json --check
 ```
 
-The first two queries retrieve the return-sightline and repeated-post cases. The [Regression queries](queries.json) cover both languages, overlapping vocabulary, explicit IDs and two empty results. The cached index includes the catalog digest. Rebuild it after editing the catalog. To add a case, retain a stable ID, supply fit, limits, comparison and evidence, add its symptoms and aliases, then add an independent phrasing to the queries.
+The first two queries retrieve the return-sightline and repeated-post cases. The [Regression queries](queries.json) cover both languages, overlapping vocabulary, explicit IDs and expected empty results. The cached index includes the catalog digest. Rebuild it after editing the catalog. To add a case, retain a stable ID, supply fit, limits, comparison and evidence, add its symptoms and aliases, then add an independent phrasing to the queries.
 
 ## Run one comparison
 
