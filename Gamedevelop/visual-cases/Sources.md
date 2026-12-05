@@ -6,7 +6,7 @@ The [source manifest](sources.json) pins upstream revisions and SHA-256 hashes o
 
 ## Full-corpus follow-up
 
-The original release pinned 21 intake IDs in sources.json. Three later case records draw on the [environment member fingerprints](../../Docs/Work/visual-survey/environments-evidence.tsv), [appearance source ledger](../../Docs/Work/visual-survey/appearance-sources.tsv), [interaction source ledger](../../Docs/Work/visual-survey/interaction-evidence.tsv) and the original estuary fixture. The wheel and rig studies use separate research inputs from the external corpus. The estuary fixture ships original geometry with its Skill. Check the per-item source evidence when selecting upstream media.
+The original release pinned 21 intake IDs in sources.json. Three later case records draw on the [environment member fingerprints](../../Docs/Work/visual-survey/environments-evidence.tsv), [appearance source ledger](../../Docs/Work/visual-survey/appearance-sources.tsv), [interaction source ledger](../../Docs/Work/visual-survey/interaction-evidence.tsv) and the original estuary fixture. The wheel and rig studies use separate research inputs from the external corpus. The case library ships the original [estuary geometry and measurements](records/render-spatial-batches.md). Check the per-item source evidence when selecting upstream media.
 
 ## Ground and material studies
 
