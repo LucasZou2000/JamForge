@@ -5,7 +5,11 @@ import { chromium } from 'playwright';
 const files = new Map(['/three.module.js', '/three.core.js'].map(path =>
   [path, new URL('./node_modules/three/build' + path, import.meta.url)]));
 const server = createServer(async (request, response) => {
-  if (request.url === '/') return response.end('<canvas></canvas>');
+  if (request.url === '/') {
+    response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8'});
+    response.end('<!doctype html><canvas></canvas>');
+    return;
+  }
   if (!files.has(request.url)) { response.writeHead(404).end(); return; }
   response.setHeader('Content-Type', 'text/javascript');
   response.end(await readFile(files.get(request.url)));
