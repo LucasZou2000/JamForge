@@ -6,11 +6,10 @@ Copy `hud.js` and `hud.css` together, load the stylesheet and mount the HUD on a
 import { createHUD } from './hud.js';
 
 const ui = createHUD(document.getElementById('hud'), (action) => game.act(action));
-function refresh() {
-  ui.render(game.snapshot(cameraYaw));
-}
-// During scene teardown:
-ui.destroy();
+const renderHud = () => ui.render(game.snapshot(cameraYaw));
+renderHud();
+// Call renderHud after an action or from the game's presentation tick.
+window.addEventListener('pagehide', () => ui.destroy(), { once: true });
 ```
 
 | Snapshot fields | Meaning |
