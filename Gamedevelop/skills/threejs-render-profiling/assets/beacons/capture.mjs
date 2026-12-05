@@ -47,13 +47,17 @@ try {
   );
   const results = {};
   for (const pose of ["west", "east", "overview", "channel"]) {
-    results[pose] = await page.evaluate((pose) => {
+    const { measured, images } = await page.evaluate((pose) => {
+      const canvas = document.querySelector("canvas");
       const baseline = window.compareBeaconPass(pose, "objects");
       const measured = { objects: baseline.counts };
+      const images = { objects: canvas.toDataURL("image/png") };
       for (const method of ["global", "cells"]) {
         const test = window.compareBeaconPass(pose, method);
+        images[method] = canvas.toDataURL("image/png");
         let changed = 0,
-          maxChannelDelta = 0;
+          maxChannelDelta = 0,
+          maxPixel = null;
         for (let i = 0; i < baseline.bytes.length; i += 4) {
           let delta = 0;
           for (let c = 0; c < 3; c++)
@@ -62,19 +66,37 @@ try {
               Math.abs(baseline.bytes[i + c] - test.bytes[i + c]),
             );
           if (delta > 3) changed++;
-          maxChannelDelta = Math.max(maxChannelDelta, delta);
+          if (delta > maxChannelDelta) {
+            maxChannelDelta = delta;
+            const position = i / 4;
+            maxPixel = {
+              x: position % canvas.width,
+              y: canvas.height - 1 - Math.floor(position / canvas.width),
+              baselineRGB: Array.from(baseline.bytes.subarray(i, i + 3)),
+              variantRGB: Array.from(test.bytes.subarray(i, i + 3)),
+            };
+          }
         }
         measured[method] = {
           ...test.counts,
           changedOver3: changed,
           maxChannelDelta,
+          maxPixel,
         };
       }
-      return measured;
+      return { measured, images };
     }, pose);
-    await page
-      .locator("canvas")
-      .screenshot({ path: join(output, pose + ".png") });
+    for (const [method, url] of Object.entries(images)) {
+      const name = pose + "-" + method + ".png";
+      const png = Buffer.from(url.split(",")[1], "base64");
+      await writeFile(join(output, name), png);
+      measured[method].frame = name;
+      measured[method].frameSha256 = createHash("sha256")
+        .update(png)
+        .digest("hex");
+      if (method === "cells") await writeFile(join(output, pose + ".png"), png);
+    }
+    results[pose] = measured;
   }
   const gpu = await page.evaluate(() => {
     const gl = document.querySelector("canvas").getContext("webgl2"),

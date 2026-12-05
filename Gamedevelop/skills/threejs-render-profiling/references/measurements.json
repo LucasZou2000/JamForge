@@ -15,73 +15,157 @@
     "west": {
       "objects": {
         "calls": 65,
-        "triangles": 1538
+        "triangles": 1538,
+        "frame": "west-objects.png",
+        "frameSha256": "ac46fc1e7444346a9ea13efeb1b857a715d7ed0f3f10c0d8998bbfe9496ec0af"
       },
       "global": {
         "calls": 2,
         "triangles": 6146,
         "changedOver3": 1,
-        "maxChannelDelta": 118
+        "maxChannelDelta": 118,
+        "maxPixel": {
+          "x": 261,
+          "y": 166,
+          "baselineRGB": [
+            112,
+            142,
+            136
+          ],
+          "variantRGB": [
+            109,
+            44,
+            18
+          ]
+        },
+        "frame": "west-global.png",
+        "frameSha256": "f07d35ec140c3b8f041fdf74c8e203682377e2ce2f364a404da80eb4ed7a7296"
       },
       "cells": {
         "calls": 2,
         "triangles": 1538,
         "changedOver3": 1,
-        "maxChannelDelta": 118
+        "maxChannelDelta": 118,
+        "maxPixel": {
+          "x": 261,
+          "y": 166,
+          "baselineRGB": [
+            112,
+            142,
+            136
+          ],
+          "variantRGB": [
+            109,
+            44,
+            18
+          ]
+        },
+        "frame": "west-cells.png",
+        "frameSha256": "f07d35ec140c3b8f041fdf74c8e203682377e2ce2f364a404da80eb4ed7a7296"
       }
     },
     "east": {
       "objects": {
         "calls": 65,
-        "triangles": 1538
+        "triangles": 1538,
+        "frame": "east-objects.png",
+        "frameSha256": "b28f95810b0723cec6cd7a0be78336a521e67ae6bc30d13f509c4f84ad46e10e"
       },
       "global": {
         "calls": 2,
         "triangles": 6146,
         "changedOver3": 1,
-        "maxChannelDelta": 118
+        "maxChannelDelta": 118,
+        "maxPixel": {
+          "x": 218,
+          "y": 204,
+          "baselineRGB": [
+            109,
+            44,
+            18
+          ],
+          "variantRGB": [
+            112,
+            142,
+            136
+          ]
+        },
+        "frame": "east-global.png",
+        "frameSha256": "fb93aa41faaa3c2bd9276b80216caaeb4e1c216c04f70db2101aa8028e9c8aa5"
       },
       "cells": {
         "calls": 2,
         "triangles": 1538,
         "changedOver3": 1,
-        "maxChannelDelta": 118
+        "maxChannelDelta": 118,
+        "maxPixel": {
+          "x": 218,
+          "y": 204,
+          "baselineRGB": [
+            109,
+            44,
+            18
+          ],
+          "variantRGB": [
+            112,
+            142,
+            136
+          ]
+        },
+        "frame": "east-cells.png",
+        "frameSha256": "fb93aa41faaa3c2bd9276b80216caaeb4e1c216c04f70db2101aa8028e9c8aa5"
       }
     },
     "overview": {
       "objects": {
         "calls": 257,
-        "triangles": 6146
+        "triangles": 6146,
+        "frame": "overview-objects.png",
+        "frameSha256": "2866590345148e8b0094b536a91157938d545ebfc98205c818280d4f2d23ecb2"
       },
       "global": {
         "calls": 2,
         "triangles": 6146,
         "changedOver3": 0,
-        "maxChannelDelta": 0
+        "maxChannelDelta": 0,
+        "maxPixel": null,
+        "frame": "overview-global.png",
+        "frameSha256": "2866590345148e8b0094b536a91157938d545ebfc98205c818280d4f2d23ecb2"
       },
       "cells": {
         "calls": 5,
         "triangles": 6146,
         "changedOver3": 0,
-        "maxChannelDelta": 0
+        "maxChannelDelta": 0,
+        "maxPixel": null,
+        "frame": "overview-cells.png",
+        "frameSha256": "2866590345148e8b0094b536a91157938d545ebfc98205c818280d4f2d23ecb2"
       }
     },
     "channel": {
       "objects": {
         "calls": 1,
-        "triangles": 2
+        "triangles": 2,
+        "frame": "channel-objects.png",
+        "frameSha256": "b85fc2bc372f4c848eacc2974505d1108b44c3cb908cbf8d3750dcd82f910187"
       },
       "global": {
         "calls": 2,
         "triangles": 6146,
         "changedOver3": 0,
-        "maxChannelDelta": 0
+        "maxChannelDelta": 0,
+        "maxPixel": null,
+        "frame": "channel-global.png",
+        "frameSha256": "b85fc2bc372f4c848eacc2974505d1108b44c3cb908cbf8d3750dcd82f910187"
       },
       "cells": {
         "calls": 1,
         "triangles": 2,
         "changedOver3": 0,
-        "maxChannelDelta": 0
+        "maxChannelDelta": 0,
+        "maxPixel": null,
+        "frame": "channel-cells.png",
+        "frameSha256": "b85fc2bc372f4c848eacc2974505d1108b44c3cb908cbf8d3750dcd82f910187"
       }
     }
   },
