@@ -1,0 +1,14 @@
+{
+  "name": "jamforge-beacon-study",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node capture.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

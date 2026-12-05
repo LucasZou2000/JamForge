@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Estuary survey beacons</title>
+  <style>
+    body {
+      margin: 0;
+      background: #b6ccc9;
+      color: #252f2d;
+      font: 16px system-ui;
+    }
+    canvas {
+      display: block;
+    }
+    label {
+      margin: 8px;
+      display: inline-block;
+    }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+  </script>
+  <label
+    >View
+    <select id="view">
+      <option>west</option>
+      <option>east</option>
+      <option>overview</option>
+      <option>channel</option>
+    </select></label
+  >
+  <label
+    >Submissions
+    <select id="method">
+      <option>objects</option>
+      <option>global</option>
+      <option>cells</option>
+    </select></label
+  >
+  <output></output
+  ><canvas></canvas>
+  <script type="module" src="scene.js"></script>
+</html>

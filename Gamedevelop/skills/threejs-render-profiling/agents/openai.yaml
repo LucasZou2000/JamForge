@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three.js Render Profiling"
+  short_description: "Compare draw cost along a real player route"

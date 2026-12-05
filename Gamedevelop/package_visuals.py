@@ -17,6 +17,7 @@ SOURCES = [
     "Gamedevelop/skills/threejs-world-composition",
     "Gamedevelop/skills/threejs-asset-modeling",
     "Gamedevelop/skills/threejs-animation",
+    "Gamedevelop/skills/threejs-render-profiling",
     "Gamedevelop/visual-cases",
     "Gamedevelop/examples/ochre-fold",
 ]
@@ -26,7 +27,7 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def relocate_links(content, source, relative, revision):
+def relocate_links(content, source, relative, revision, exported):
     """Map cross-package Markdown links to sibling exports and pin repository-only evidence."""
     if not relative.endswith(".md"):
         return content
@@ -36,7 +37,7 @@ def relocate_links(content, source, relative, revision):
     def relocate(match):
         href, mark, fragment = match.group(1).partition("#")
         target = posixpath.normpath(posixpath.join(origin, href))
-        for directory in SOURCES:
+        for directory in exported:
             if target == directory or target.startswith(directory + "/"):
                 if directory == source:
                     return match.group(0)
@@ -58,7 +59,8 @@ def main():
     args = parser.parse_args()
     revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
     files = {}
-    for source in SOURCES:
+    available = git("ls-tree", "-d", "--name-only", revision, "--", *SOURCES).decode().splitlines()
+    for source in available:
         entries = git("ls-tree", "-r", "-z", revision + ":" + source).split(b"\0")
         files[source] = [entry.split(b"\t", 1) for entry in entries if entry]
     args.destination.mkdir(parents=True, exist_ok=False)
@@ -73,7 +75,7 @@ def main():
                 item = ZipInfo(name + "/" + relative.decode(), (1980, 1, 1, 0, 0, 0))
                 item.create_system = 3
                 item.external_attr = int(mode, 8) << 16
-                content = relocate_links(git("cat-file", "blob", blob), source, relative.decode(), revision)
+                content = relocate_links(git("cat-file", "blob", blob), source, relative.decode(), revision, files)
                 archive.writestr(item, content, compress_type=ZIP_DEFLATED)
         print(f"{hashlib.sha256(output.read_bytes()).hexdigest()}  {output.name}")
     print("Revision", revision)
