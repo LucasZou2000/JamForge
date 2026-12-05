@@ -74,5 +74,17 @@
   ["人物一屈肘就折成两截，蒙皮的权重怎么分", null, "character-joint-weights"],
   ["character elbow pinches on a bend after weight painting", null, "character-joint-weights"],
   ["后期渲染把庭院暗部洗白了，如何用分屏对照看卡通描边？", null, "render-coastal-garden-looks"],
-  ["matched raw and graded garden bloom in a single split screen", null, "render-coastal-garden-looks"]
+  ["matched raw and graded garden bloom in a single split screen", null, "render-coastal-garden-looks"],
+  ["The merchant under my awning could be selling anything. Can a fish sign and the display carry at two distances?", null, "style-sunny-fish-stall"],
+  ["海鲜店从广场上看只是个棚子，走近柜台才发现卖鱼，有什么造型可以远看就认出来？", null, "style-sunny-fish-stall"],
+  ["A little slatted box of fresh catch is hard to read beside a stall. How much should show over the rim?", null, "style-sunny-ice-crate"],
+  ["装鱼的小木筐里铺了碎冰，站着看却像是空的，怎么让两条鱼和筐沿分开？", null, "style-sunny-ice-crate"],
+  ["My red postbox looks like a bollard when the mail symbol sinks into the cylinder on approach.", null, "style-sunny-pillar-mailbox"],
+  ["红色邮筒的白色〒标记只剩中间一截，斜着看该怎么顺着筒身画？", null, "style-sunny-pillar-mailbox"],
+  ["The pane of my cedar harbor lamp is an empty yellow square. I want a painted sail to survive turning the corner.", null, "style-sunny-harbor-lantern"],
+  ["海边木灯柱四面灯罩想画帆船，转过街角还能看清各自的图案吗？", null, "style-sunny-harbor-lantern"],
+  ["How can an orchard mandarin keep its fork and hanging oranges visible when the leaves form a solid canopy?", null, "style-sunny-mikan-tree"],
+  ["橘子树的果实藏在一整团叶子里，怎样让橙色果子和分叉的树枝从远处也看得清？", null, "style-sunny-mikan-tree"],
+  ["My blue hydrangeas turn into speckle across the street. Which shapes should the distant flower bed keep?", null, "style-sunny-hydrangea"],
+  ["蓝紫色绣球花近看需要四瓣小花，站到街对面后怎样简化才不会变成噪点？", null, "style-sunny-hydrangea"]
 ]
