@@ -1,18 +1,33 @@
-// Original heraldry and action glyphs. All dynamic copy below is assigned as text.
-const crest = `<svg class="tw-crest" viewBox="0 0 68 80" aria-hidden="true" focusable="false">
-  <path fill="#192525" stroke="#241e17" stroke-width="2" d="M34 2 63 12 61 41Q59 61 34 77 9 61 7 41L5 12Z"/>
-  <path fill="#bc995e" d="M34 3 62 13 59 42Q57 59 34 75 11 59 9 42L6 13Z"/>
-  <path fill="#eed6a1" d="m34 3 1 4-24 9 1 25Q13 54 26 65 11 56 9 42L6 13Z"/>
-  <path fill="#78603d" d="m34 75 1-6q19-13 21-29l3-23 3-4-3 29Q57 59 34 75Z"/>
-  <path fill="#24434a" stroke="#1b2527" stroke-width="1.5" d="m34 9 23 8-2 23q-2 15-21 29Q15 55 13 40l-2-23Z"/>
-  <path fill="#30575b" d="m34 11 20 7-2 14-18 11-20-11-1-14Z"/>
-  <path fill="none" stroke="#92aaa0" stroke-width=".75" d="m34 13 18 6m-36 0 10-3m-9 26q2 10 13 19m20-20q-2 10-10 17"/>
-  <path fill="#8fa9a0" d="m16 28 13-3v4l-13 3Zm23-3 13 3v4l-13-3Z"/>
-  <path fill="#daba7d" d="m34 15 2 5 6 4H26l6-4Zm-6 16h12l2 3H26Zm2 3h8l2 13-6-2-6 2Z"/>
-  <path fill="#f5dfab" d="m34 17 1 4 4 2h-9l3-2Zm-5 8h3v5h-3Zm5 0h4v5h-4ZM31 35h2l-2 9-2 1Z"/>
-  <path fill="#213f46" d="m35 38 2 1v5l-2-1Z"/>
-  <path fill="none" stroke="#c9c299" stroke-width="2.1" stroke-linecap="round" d="M18 45q5 5 10 1t10 0 10-1m-26 7q4 3 8 0t8 0 7 0"/>
-  <path fill="#e8c989" d="m34 54 2 4-2 4-2-4Z"/>
+// Original two-ink harbor postmark. The paper edge and irregular cloud belong
+// to the illustration, keeping this identity legible at the small touch size.
+const crest = `<svg class="tw-crest" viewBox="0 0 68 78" aria-hidden="true" focusable="false">
+  <path fill="#fff1cf" stroke="#334c50" stroke-width="1.5" d="M3 4h4q2 5 5 0h4q2 5 5 0h4q2 5 5 0h4q2 5 5 0h4q2 5 5 0h4q2 5 5 0h6v5q-5 2 0 5v4q-5 2 0 5v4q-5 2 0 5v4q-5 2 0 5v4q-5 2 0 5v4q-5 2 0 5v4q-5 2 0 5v6h-6q-2-5-5 0h-4q-2-5-5 0h-4q-2-5-5 0h-4q-2-5-5 0h-4q-2-5-5 0h-4q-2-5-5 0H3v-5q5-2 0-5v-4q5-2 0-5v-4q5-2 0-5v-4q5-2 0-5v-4q5-2 0-5v-4q5-2 0-5v-4q5-2 0-5Z"/>
+  <path fill="#91c5c1" stroke="#334c50" d="M10 11h47v56H10z"/>
+  <circle cx="43" cy="25" r="9.5" fill="#f4ac68"/>
+  <path fill="#faf0cb" d="M11 23q3-2 5-1 3-6 8-3 2-1 4 2l5 2Zm29 11 7-2q2-5 6-3l4 2v3Z"/>
+  <path fill="#507f81" d="M10 45q7-5 12-3l9-6 8 6 9-2 9 5v10H10Z"/>
+  <path fill="#32585c" d="m11 52 10-3 6-3 6 1 10-1 14 5v15H11Z"/>
+  <path fill="#d97352" stroke="#354c4c" d="m19 30 7-5 6 5-1 2H20Z"/>
+  <path fill="#ffedc9" stroke="#354c4c" d="m22 32 7 0 1 4 2 11-13 2 3-13Z"/>
+  <path fill="#c36349" d="m21 39 9-1 .7 4-10.5 2Z"/>
+  <path fill="#3b5753" d="m24 32 3 0v4h-3Zm-1 13 3-.3v3l-3 .5Z"/>
+  <path fill="#6cadac" d="M11 54q7-2 14 0t17 0 15-.3V66H11Z"/>
+  <g fill="none" stroke="#fff0cf" stroke-linecap="round"><path d="M13 57q5-2 10-.5m13 1q5 .8 9-.8m-17 4q5-1 11 0m5 2h6"/><path d="m13 30 3-.5 1.8 1.3 2.2-2m17-11 2 1 3-1.7"/></g>
+</svg>`;
+
+const harborVignette = `<svg class="tw-vignette" viewBox="0 0 190 68" aria-hidden="true" focusable="false">
+  <circle cx="140" cy="27" r="14" fill="#e39467"/>
+  <path fill="#b8cdb5" d="M8 43q14-3 24-11 8-8 16-5l11 4 19-13q7-5 16 4l10 8 11-6q5-2 11 3l22 15 17-6 21 12Z"/>
+  <path fill="#78a397" d="M4 49q19 1 35-8l11-5q7-2 14 1l10 4 13-5q9-5 20 1l16 8 15-3q18-3 43 8Z"/>
+  <path fill="#59908a" d="M8 54q19-4 38-2t34 0 31 1 31-2 36 .5l-9 3-39 .5-57 2-49-.5Z"/>
+  <path fill="#304f54" d="M117 48q8-6 16-5l3-3 5 2 8-1 9 4 14 2-2 2Z"/>
+  <path fill="#fff2ce" stroke="#3b595a" stroke-width="1.5" d="m134 24 6 0 2 19-11 1Z"/>
+  <path fill="#c36249" d="m132.8 32 8.2-1 .6 4-9.4 1Z"/>
+  <path fill="#365254" d="M132 24h10v2h-10zm1-5h8v5h-2v-4h-4v4h-2z"/>
+  <path fill="#c36249" stroke="#375254" d="m131 20 6-5 6 5Z"/>
+  <path fill="#f5deab" stroke="#395959" d="m53 43 10-16 1 16Zm13-13 9 13h-9Z"/>
+  <path fill="#a65440" d="m50 46 27-1-5 5-15 .5Z"/>
+  <g fill="none" stroke="#647e76" stroke-width="1.4" stroke-linecap="round"><path d="M36 15q4-2 7 2 2-5 6-5m38 2q3 0 4 2 2-4 5-4"/><path d="M22 61h17m39 0 29-1m36 2 17-1"/></g>
 </svg>`;
 
 const glyphs = {
@@ -36,9 +51,9 @@ function icon(name) {
 }
 
 const skillArt = {
-  strike: `<path d="M3 30q14-1 19-18-1 18-14 22Z" fill="#6eaaae"/><path d="m10 24 4 3L30 10l3-8-8 6Z" fill="#d8ece3" stroke="#294652" stroke-width="1.2"/><path d="m12 25 20-22-4 8-14 16Z" fill="#80acb4"/><path d="m8 20 4 2 6 6-1 3-3-3-3-3-5-3Z" fill="#e7bb77"/><path d="m10 25 3 3-6 6-3-3Z" fill="#916b49"/><path d="m5 29 3 3-2 2-3-3Z" fill="#f2cc88"/><path d="m22 4 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#eaf5dd"/>`,
-  burst: `<path d="m17 2 4 9 9-6-3 9 8 2-8 5 4 9-10-4-2 9-5-9-9 6 3-11-7-3 9-4-4-8 10 4Z" fill="#d28b4c"/><path d="m18 4 4 10 6-4-4 8 6 1-8 4-3 9-4-10-7 2 5-7-4-3 7 1Z" fill="#f4ca83"/><path d="m20 8 3 9-6 11-4-9Z" fill="#ffecb3" stroke="#aa623b"/><path d="m20 9-1 10-2 8-4-8Z" fill="#eb9d51"/><path d="m3 6 3 1-1 3-2-1Zm26 19 4 1 1 5-3-2Z" fill="#efc87a"/>`,
-  heal: `<path d="M4 32q5-9 14-12T29 7q1 10-7 15T6 33Z" fill="#aaccad"/><path d="M9 26Q1 22 4 12q8 1 10 10Z" fill="#93b89b" stroke="#3f706a"/><path d="m5 15 7 9" stroke="#d9e1b4"/><path d="M16 19q-4-7 .3-15 8 5 6 12Z" fill="#c1d9a5" stroke="#3f706a"/><path d="m17 7 2 8" stroke="#fff0bc"/><path d="M17 25q5-7 16-5-2 9-14 8Z" fill="#83b5a0" stroke="#3f706a"/><path d="m20 25 9-3" stroke="#ece6b4"/><path d="m28 1 1.4 4.5L34 7l-4.6 1.4L28 13l-1.4-4.6L22 7l4.6-1.5Z" fill="#fae4a5"/>`,
+  strike: `<path fill="#86bcb1" d="M2 28q15-3 22-22-2 17-11 25l-8 1 2-4Z"/><path fill="#fff2cc" stroke="#324d51" stroke-linejoin="round" stroke-width="1.7" d="m12 22 4 3Q26 18 31 4q-9 8-19 18Z"/><path d="m10 20 8 8m-5-4-7 7" fill="none" stroke="#324d51" stroke-width="3.1"/><path d="m8 29 3-3" stroke="#df9d61" stroke-width="1.5"/><path d="M4 18q7-3 9-8" fill="none" stroke="#fff0ca" stroke-width="2" stroke-linecap="round"/>`,
+  burst: `<path fill="#e58e5f" stroke="#7e453d" stroke-width="1.4" stroke-linejoin="round" d="M6 28q-2-6 4-13l-.5 5Q19 13 22 3q4 5 1.5 12l6-5q-1 7-4 9l6-2q-2 11-12 14-8 3-13-3Z"/><path fill="#f9cd72" d="M11 28q-1-5 6-9l-1 4 7-9-2 11 4-3q-3 8-12 8Z"/><path fill="#fff4c8" d="m13 28 7-7-2 6 3-1-3 4-5 1Z"/><path fill="#f9d17e" d="m6 9 2.5 2.5L6 15l-1.5-3.5Zm24-5 1.5 2L29 8l.2-2Z"/>`,
+  heal: `<path fill="#b7ce82" stroke="#42645c" stroke-width="1.5" d="M16 23Q7 24 4 14q10-1 13 7Zm3-5Q14 9 20 4q7 7 2 13Zm1 6q5-9 13-7-2 10-13 10Z"/><path d="M9 32q10-9 13-21m-8 13-6-6m11 8 9-5" fill="none" stroke="#42645c" stroke-linecap="round" stroke-width="1.8"/><path fill="#faf0bd" d="m7 4 1.4 3.2L12 9l-3.6 1.2L7 14l-1.4-3.8L2 9l3.6-1.8Z"/>`,
 };
 
 const stages = {
@@ -81,13 +96,13 @@ function markup(id) {
     <section class="tw-locale" aria-label="当前位置与指引">
       <div class="tw-place"><i></i><h1 data-part="zone"></h1><i></i></div>
       <div class="tw-direction" data-part="direction" hidden>
-        <svg class="tw-bearing" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#14292e" stroke="#ab925f"/>
-          <g data-part="needle"><path d="m12 3 4.5 13L12 13l-4.5 3Z" fill="#f6d696"/><path d="m12 3 4.5 13L12 13Z" fill="#b39560"/></g>
+        <svg class="tw-bearing" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#fff0cb" stroke="#456862"/>
+          <g data-part="needle"><path d="m12 3 4.5 13L12 13l-4.5 3Z" fill="#bf5944"/><path d="m12 3 4.5 13L12 13Z" fill="#80483f"/></g>
         </svg><span data-part="destination"></span><span class="tw-range" data-part="distance"></span>
       </div>
     </section>
     <button class="tw-quest" type="button" data-action="journal" data-part="questButton" title="打开任务手札（J）" aria-label="打开任务手札" aria-keyshortcuts="J">
-      <span class="tw-quest-head">${icon('journal')}<span>任务追踪</span><i></i><kbd>J</kbd></span>
+      <span class="tw-quest-head">${icon('journal')}<span>委托笺</span><i></i><kbd>J</kbd></span>
       <span class="tw-quest-title"><i data-part="questMark" aria-hidden="true"></i><strong data-part="questName"></strong><span class="tw-count" data-part="count" hidden></span></span>
       <span class="tw-objective" data-part="objective"></span>
     </button>
@@ -105,7 +120,7 @@ function markup(id) {
       <div><dt>选取目标</dt><dd><span class="tw-desktop-binding">单击目标 / Tab</span><span class="tw-touch-binding">轻触目标</span></dd></div>
       <div><dt>交谈或拾取</dt><dd><span class="tw-desktop-binding">E</span><span class="tw-touch-binding">轻触交互提示</span></dd></div>
       <div><dt>使用技能</dt><dd><span class="tw-desktop-binding">1 / 2 / 3</span><span class="tw-touch-binding">轻触技能栏</span></dd></div>
-      <div><dt>任务手札</dt><dd><span class="tw-desktop-binding">J</span><span class="tw-touch-binding">轻触任务追踪</span></dd></div>
+      <div><dt>任务手札</dt><dd><span class="tw-desktop-binding">J</span><span class="tw-touch-binding">轻触委托笺</span></dd></div>
       <div><dt>切换视距</dt><dd><span class="tw-desktop-binding">V</span><span class="tw-touch-binding">轻触视距</span></dd></div>
     </dl></div></details>
     <div class="tw-tools" role="group" aria-label="探索操作">
@@ -119,7 +134,7 @@ function markup(id) {
       <div class="tw-paper-head"><span class="tw-seal" data-part="seal"></span><span data-part="paperType"></span><i></i>
         <button class="tw-close" type="button" data-part="close" aria-label="关闭">${icon('close')}</button>
       </div>
-      <div class="tw-paper-body"><h2 id="${id}-title" data-part="paperTitle"></h2><div class="tw-rule" aria-hidden="true"></div>
+      <div class="tw-paper-body">${harborVignette}<h2 id="${id}-title" data-part="paperTitle"></h2><div class="tw-rule" aria-hidden="true"></div>
         <p class="tw-prose" id="${id}-prose" data-part="prose"></p>
         <ol class="tw-steps" data-part="steps" hidden><li>向城内的守望官领取委托</li><li>在北门外收集琥珀碎片 <b data-part="stepCount"></b></li><li>将碎片交还守望官</li></ol>
         <div class="tw-inventory" data-part="inventory" hidden>${icon('shard')}<span>随身碎片</span><b data-part="loot"></b></div>
