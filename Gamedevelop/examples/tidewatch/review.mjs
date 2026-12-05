@@ -11,6 +11,12 @@ const out = process.argv[2];
 if (!out) throw new Error('Pass a new output directory');
 await mkdir(out);
 const root = fileURLToPath(new URL('./', import.meta.url));
+const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const pins = {};
+for (const file of (await readdir(root)).filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js')).sort()) {
+  pins[file] = digest(await readFile(join(root, file)));
+}
+const offlineHash = process.argv[3] ? digest(await readFile(process.argv[3])) : null;
 const server = spawn(
   'python3',
   ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', root],
@@ -50,8 +56,17 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text());
   });
+  const initialBodies = new Map();
+  function recordResponse(response) {
+    const pathname = new URL(response.url()).pathname;
+    const file = pathname === '/' ? 'index.html' : pathname.slice(1);
+    if (Object.hasOwn(pins, file)) initialBodies.set(file, response.body().then(digest));
+  }
+  page.on('response', recordResponse);
   await page.goto(url);
   await page.waitForSelector('#play[data-ready="true"]');
+  page.off('response', recordResponse);
+  for (const file of Object.keys(pins)) assert.equal(await initialBodies.get(file), pins[file], file);
   assert.equal(await page.evaluate(() => typeof window.tidewatchReview), 'undefined');
   await page.screenshot({ path: join(out, 'city.jpg'), type: 'jpeg', quality: 88 });
   await page.goto('about:blank');
@@ -293,19 +308,16 @@ try {
     offline = {
       viewport: [390, 844],
       network: 'offline',
+      htmlSha256: offlineHash,
       requestSchemes: [...new Set(requests)],
       touchTravelMetres: before - after,
       combatFrameNDC: phoneFight.framing,
     };
     await mobile.close();
+    assert.equal(digest(await readFile(process.argv[3])), offlineHash);
   }
-  const pins = {};
-  for (const filename of (await readdir(root))
-    .filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js'))
-    .sort()) {
-    const bytes = await (await ctx.request.get(url + encodeURIComponent(filename))).body();
-    assert.deepEqual(bytes, await readFile(join(root, filename)));
-    pins[filename] = createHash('sha256').update(bytes).digest('hex');
+  for (const [file, expected] of Object.entries(pins)) {
+    assert.equal(digest(await readFile(join(root, file))), expected, 'source changed during replay: ' + file);
   }
   assert.deepEqual(errors, []);
   await writeFile(
