@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Complete candidate review and external trial
+
+The owner requested a review of every visual candidate, including alternatives, with cross-Skill findings. Run separable work in parallel with the independently handed-off MiniMax trial. The [work index](Work/visual-survey/Index.md) tracks ownership and evidence.
+
 ## 2026-12-05 — Visual world production
 
 The owner clarified that specialists submit their work through PRs and the reviewing coordinator may push the integrated changes directly to main.
