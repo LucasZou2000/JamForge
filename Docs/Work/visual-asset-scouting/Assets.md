@@ -1,6 +1,6 @@
 # Consolidated visual asset intake
 
-Snapshot on 2026-12-05. The original and supplemental downloads span ten extracted folders under `/Users/lucas/Downloads/Assets` and occupy about 2.3 GiB on disk. [Assets.tsv](Assets.tsv) joins the two manifests by candidate ID and resolves each local item to its actual extracted volume. The index uses paths relative to the Downloads root so the working copy of JamForge can be in a separate worktree.
+Open `~/Downloads/Assets/JamForge-素材库/Index.html` to browse the merged library. It covers 228 candidates and opens directly from disk. Each of the 189 local entries links to its files and extracted package contents. The other 39 entries link to the upstream reference and explain what the collection contains. Filter by area, rank or acquisition status. The [intake ledger](Assets.tsv) maps IDs back to their original volumes.
 
 ## Files and acquisition status
 
@@ -17,7 +17,11 @@ All 189 local entries resolved to one candidate directory with a nonempty payloa
 
 ## What is unpacked and what was reviewed
 
-The outer ten distribution ZIPs remain in Downloads. Their extracted volumes are the ten directories described above. The combined TSV makes the candidates discoverable across them. A separate browsable tree with the nested source packages expanded has yet to be assembled. At the December 5 inventory, the extracted volumes still contained 95 ZIPs, 13 TGZs and one 7z across 103 candidate directories. Another 86 candidates have only loose payloads. The F01 instancing example is among the latter.
+The original ten volume ZIPs and their ten extracted directories are retained as provenance. In the merged library, `素材/` holds the per-candidate trees, and each candidate's `展开/` contains its expanded packages. The merge opened 95 ZIPs, 13 TGZs, one 7z and two nested Unity packages, including the shared Three.js release. It joins 1,820 loose files and 138,824 expanded files. File SHA-256 verification checked all 140,644 payload paths. The same verification checked 248 catalog files, 5,647 local links, 1,936 volume files and the ten outer ZIPs. Duplicate payloads retain their relative paths so project imports still resolve.
+
+The [build and verification guide](tools/Guide.md) also ships as the local `Guide.md`. When several tests need HTTP at once, run `python3 工具/preview.py --port 0` from the library and open the address it prints. Under `索引/`, `Candidates.tsv` maps IDs to their browse pages, `Files.tsv` records hashes and origins, and `HTML-entrypoints.tsv` records the evidence for each HTML file. The 434 HTML records include 63 matched to earlier browser evidence by hash, of which 43 rendered, 13 were partial and seven showed no draw. F01 was also run from the assembled tree. The 95 npm manifests map to 38 candidates.
+
+The checkout build and a second build using the generated library's own tools produced identical SHA-256 digests for the twelve index files, the HTML entry and the guide. The `Files.tsv` digest is `4cc0c97fa7f2283bbdc7d216a39c1b77f35f9cf8645a28d5b4d51578a6532b6c`.
 
 All 228 candidates have a review entry, including 140 backups and 18 expansions. Reviewers opened relevant files and archive members, sampled model geometry and ran the supplied browser examples where possible. For example, B03 measures selected doorway and floor components from the dungeon release. X06 follows the foot IK source through the controller's source map. Some reference-only rows point to code at a fixed upstream revision. The records contain no file-by-file audit of every project. The 1,058 intake file checks establish file identity. The [three review ledgers](../visual-survey/Index.md) and [browser results](../visual-survey/browser.md) describe the evidence for individual findings.
 

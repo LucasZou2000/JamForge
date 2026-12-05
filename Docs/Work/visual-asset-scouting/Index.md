@@ -4,7 +4,7 @@
 
 The owner supplied the downloaded collection and the MiniMax M4 trial checkout on 2026-12-05. Intake is ready for the Astra Ultra session the owner will start. Keep the original scouting brief below as the record of the requested coverage.
 
-- [Consolidated intake](Assets.md) and [228-candidate manifest](Assets.tsv) join the original and supplemental downloads by stable ID, with actual paths for 189 local entries.
+- The [material library and source-review coverage](Assets.md) give the offline browse entry and the evidence for the expanded files. The [intake ledger](Assets.tsv) resolves the 228 IDs to their original collection records.
 - [MiniMax M4 spot-check](MiniMax-Intake.md) records the 20 delivered trials and the map continuity issue visible despite the reported geometric fit.
 - [Astra Ultra prompt](prompt.md) records the owner's implementation, design authority, worktree, commit and reviewed PR instructions for the next session.
 
