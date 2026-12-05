@@ -24,6 +24,7 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | [motion-rig-compatibility](records/motion-rig-compatibility.md) | The feet move correctly but an attached prop or garment fails on another actor. |
 | [model-export-anchors](records/model-export-anchors.md) | An optimized car loses wheel sockets or reverses the chase camera. |
 | [motion-root-ownership](records/motion-root-ownership.md) | A character slips or gains the walk distance twice. |
+| [character-joint-weights](records/character-joint-weights.md) | A sculpted joint deforms poorly when its rig bends. |
 
 ## Search by symptom
 

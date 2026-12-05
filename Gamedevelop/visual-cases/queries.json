@@ -70,5 +70,7 @@
   ["the bright sprite cell flashes past on a faster monitor", null, "code-atlas-action-clock"],
   ["loop sticks at the turnaround on a ping-pong sprite sheet", null, "code-atlas-action-clock"],
   ["sphere cast", "controls", null],
-  ["coyote time", "camera", null]
+  ["coyote time", "camera", null],
+  ["人物一屈肘就折成两截，蒙皮的权重怎么分", null, "character-joint-weights"],
+  ["character elbow pinches on a bend after weight painting", null, "character-joint-weights"]
 ]

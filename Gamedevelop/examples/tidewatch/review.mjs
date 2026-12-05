@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 const out = process.argv[2];
@@ -17,6 +17,18 @@ const server = spawn(
   { stdio: ['ignore', 'pipe', 'ignore'] },
 );
 const lines = createInterface({ input: server.stdout });
+const serverPort = (async () => {
+  let port;
+  for await (const line of lines) {
+    const match = line.match(/port (\d+)/);
+    if (match) {
+      port = match[1];
+      break;
+    }
+  }
+  assert.ok(port);
+  return port;
+})();
 const browser = await chromium
   .launch({
     channel: process.env.CAPTURE_CHANNEL || undefined,
@@ -30,15 +42,7 @@ const browser = await chromium
 const errors = [];
 const trace = [];
 try {
-  let port;
-  for await (const line of lines) {
-    const match = line.match(/port (\d+)/);
-    if (match) {
-      port = match[1];
-      break;
-    }
-  }
-  assert.ok(port);
+  const port = await serverPort;
   const url = 'http://127.0.0.1:' + port + '/';
   const ctx = await browser.newContext({ viewport: { width: 1152, height: 720 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -191,6 +195,24 @@ try {
   await step(150);
   await page.waitForSelector('#play[data-ready="true"]');
   assert.equal((await record('restore after reload')).state.quest, 'complete');
+  // Revisit the field after completing the quest and exercise the unlocked ability and revival.
+  await walk(0, 2);
+  await walk(0, -25);
+  await walk(3.5, -44);
+  for (let i = 0; i < 120 && (await probe()).state.hp > (await probe()).state.maxHp - 16; i++)
+    await step(170);
+  const wounded = await record('enemy damage');
+  assert.ok(wounded.state.hp > 0 && wounded.state.hp < wounded.state.maxHp);
+  await press('3');
+  const healed = await record('level two heal');
+  assert.ok(healed.state.hp > wounded.state.hp && healed.state.skills[2].cooldown > 0);
+  for (let i = 0; i < 275 && !(await probe()).state.dead; i++) await step(170);
+  assert.ok((await record('defeat')).state.dead);
+  await press('r');
+  const revived = await record('revival in city');
+  assert.equal(revived.state.dead, false);
+  assert.equal(revived.state.zone, '潮望城');
+  assert.equal(revived.state.quest, 'complete');
   const pins = {};
   for (const filename of (await readdir(root))
     .filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js'))

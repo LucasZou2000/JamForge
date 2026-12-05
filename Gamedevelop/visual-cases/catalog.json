@@ -450,5 +450,28 @@
       "回弹端点",
       "高刷新率特效变快"
     ]
+  },
+  {
+    "id": "character-joint-weights",
+    "area": "modeling",
+    "title": "Shape a skinned character joint and verify the bend in its bind pose",
+    "symptoms": "A sculpted character looks right at rest but the elbow collapses, tears or bends like rigid tubes when posed. Inspect topology loops, skin weights, bones and bind matrices under a controlled bend.",
+    "aliases": [
+      "skinning",
+      "joint weights",
+      "weight painting",
+      "influence bands",
+      "deforming elbow",
+      "arm bend",
+      "character rigging",
+      "角色雕刻",
+      "模型骨骼",
+      "蒙皮权重",
+      "手肘塌陷",
+      "关节变形",
+      "弯胳膊夹扁",
+      "肘部拓扑",
+      "权重渐变"
+    ]
   }
 ]
