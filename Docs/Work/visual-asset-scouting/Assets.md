@@ -15,6 +15,12 @@ Snapshot on 2026-12-05. The original and supplemental downloads span ten extract
 
 All 189 local entries resolved to one candidate directory with a nonempty payload and its intake README. `local_readme` points to version, format, dependencies, and provenance notes. `declared_bytes` is the source manifest's figure. Acquisition status reflects the collector's record. Runtime reproduction and the right to redistribute specific files still need review.
 
+## What is unpacked and what was reviewed
+
+The outer ten distribution ZIPs remain in Downloads. Their extracted volumes are the ten directories described above. The combined TSV makes the candidates discoverable across them. A separate browsable tree with the nested source packages expanded has yet to be assembled. At the December 5 inventory, the extracted volumes still contained 95 ZIPs, 13 TGZs and one 7z across 103 candidate directories. Another 86 candidates have only loose payloads. The F01 instancing example is among the latter.
+
+All 228 candidates have a review entry, including 140 backups and 18 expansions. Reviewers opened relevant files and archive members, sampled model geometry and ran the supplied browser examples where possible. For example, B03 measures selected doorway and floor components from the dungeon release. X06 follows the foot IK source through the controller's source map. Some reference-only rows point to code at a fixed upstream revision. The records contain no file-by-file audit of every project. The 1,058 intake file checks establish file identity. The [three review ledgers](../visual-survey/Index.md) and [browser results](../visual-survey/browser.md) describe the evidence for individual findings.
+
 ## Comparison starting points
 
 Counts cover all 228 manifest IDs. The examples in the last column give comparable starting points for a first review. Their IDs resolve to source locations in the TSV.

@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Prototype character art at play distance
+
+The owner prioritizes rapid early iteration. Treat the lantern apprentice’s detailed contact study as an example for close shots. Compare simpler wrist-bound hand shapes at gameplay distance before carrying any finger-detail requirement into the character Skill. [Hand trial](Work/sunny-courier/actors.md#next-trial--prototype-hands-at-the-gameplay-camera)
+
 ## 2026-12-05 — Keep the original lantern apprentice style and repair the model
 
 The owner selected the round-eyed, yellow-hatted apprentice shown in the original four-pose strip. They liked its overall style and separately flagged open joins and interpenetration. Keep its face and silhouette as the reference for this family, repair construction through the motion and keep SDF face lighting as an optional experiment. [Family brief](../Gamedevelop/visual-cases/styles/japanese-sunny/courier-brief.md) · [Repaired mesh and matched evidence](../Gamedevelop/visual-cases/records/character-lantern-connections.md)
