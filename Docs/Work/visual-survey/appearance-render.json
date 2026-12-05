@@ -1,0 +1,228 @@
+{
+  "three": "185",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "viewport": [
+    320,
+    240
+  ],
+  "dpr": 1,
+  "antialias": false,
+  "toneMapping": "ACESFilmic",
+  "exposure": 1,
+  "results": {
+    "pavingNormals": {
+      "gl": {
+        "calls": 1,
+        "triangles": 2,
+        "foregroundPixels": 41760,
+        "meanForegroundRGB": 101.529
+      },
+      "dxUncorrected": {
+        "pixelsOver3": 30801,
+        "meanAbsoluteChannelDelta": 5.0968,
+        "maxChannelDelta": 114
+      },
+      "dxWithInvertedY": {
+        "pixelsOver3": 0,
+        "meanAbsoluteChannelDelta": 0.0984,
+        "maxChannelDelta": 3
+      }
+    },
+    "roundedBox": [
+      {
+        "orthographicHalfHeight": 1.05,
+        "segments1": {
+          "calls": 1,
+          "triangles": 108,
+          "foregroundPixels": 35002,
+          "meanForegroundRGB": 113.234
+        },
+        "segments4": {
+          "calls": 1,
+          "triangles": 972,
+          "foregroundPixels": 35550,
+          "meanForegroundRGB": 113.638
+        },
+        "difference": {
+          "pixelsOver3": 4014,
+          "meanAbsoluteChannelDelta": 0.9476,
+          "maxChannelDelta": 183
+        }
+      },
+      {
+        "orthographicHalfHeight": 5.25,
+        "segments1": {
+          "calls": 1,
+          "triangles": 108,
+          "foregroundPixels": 1406,
+          "meanForegroundRGB": 112.853
+        },
+        "segments4": {
+          "calls": 1,
+          "triangles": 972,
+          "foregroundPixels": 1433,
+          "meanForegroundRGB": 113.308
+        },
+        "difference": {
+          "pixelsOver3": 198,
+          "meanAbsoluteChannelDelta": 0.0447,
+          "maxChannelDelta": 183
+        }
+      }
+    ],
+    "suzanne": {
+      "expanded": {
+        "calls": 48,
+        "triangles": 46416,
+        "foregroundPixels": 17179,
+        "meanForegroundRGB": 158.107
+      },
+      "instanced": {
+        "calls": 1,
+        "triangles": 46416,
+        "foregroundPixels": 17179,
+        "meanForegroundRGB": 158.107
+      },
+      "merged": {
+        "calls": 1,
+        "triangles": 46416,
+        "foregroundPixels": 17179,
+        "meanForegroundRGB": 158.107
+      },
+      "instanceDifference": {
+        "pixelsOver3": 0,
+        "meanAbsoluteChannelDelta": 0,
+        "maxChannelDelta": 0
+      },
+      "mergeDifference": {
+        "pixelsOver3": 0,
+        "meanAbsoluteChannelDelta": 0,
+        "maxChannelDelta": 0
+      },
+      "instanceMatrixBytes": 3072
+    },
+    "overcastMetal": {
+      "keyOnly": {
+        "calls": 1,
+        "triangles": 2976,
+        "foregroundPixels": 30807,
+        "meanForegroundRGB": 17.361
+      },
+      "withEnvironment": {
+        "calls": 2,
+        "triangles": 2988,
+        "foregroundPixels": 30807,
+        "meanForegroundRGB": 110.416
+      },
+      "hdrSize": [
+        1024,
+        512
+      ],
+      "difference": {
+        "pixelsOver3": 30807,
+        "meanAbsoluteChannelDelta": 37.3275,
+        "maxChannelDelta": 215
+      }
+    },
+    "flipbook": {
+      "sheetSize": [
+        396,
+        22
+      ],
+      "seconds": 0.2,
+      "authoredFPS": 15,
+      "elapsedFrameNumbers30and60": [
+        4,
+        4
+      ],
+      "tickFrameNumbers30and60": [
+        7,
+        13
+      ],
+      "elapsedClockDifference": {
+        "pixelsOver3": 0,
+        "meanAbsoluteChannelDelta": 0,
+        "maxChannelDelta": 0
+      },
+      "tickClockDifference": {
+        "pixelsOver3": 15414,
+        "meanAbsoluteChannelDelta": 22.2268,
+        "maxChannelDelta": 222
+      },
+      "tickClockForeground30and60": [
+        15463,
+        6321
+      ]
+    }
+  },
+  "browser": "158.0.8127.108",
+  "inputs": [
+    {
+      "url": "/paving-Color",
+      "id": "M02",
+      "file": "files/PavingStones149_1K-JPG.zip",
+      "member": "PavingStones149_1K-JPG_Color.jpg",
+      "sha256": "57ac5fed2d4efedc66f8999340ffbbb7d933792080c3b763ffe42e739985d4f3"
+    },
+    {
+      "url": "/paving-NormalGL",
+      "id": "M02",
+      "file": "files/PavingStones149_1K-JPG.zip",
+      "member": "PavingStones149_1K-JPG_NormalGL.jpg",
+      "sha256": "1c01e1f4508a453f809ec0bb62326e9cd5b40ca952be6f4fba205eb923154a2f"
+    },
+    {
+      "url": "/paving-NormalDX",
+      "id": "M02",
+      "file": "files/PavingStones149_1K-JPG.zip",
+      "member": "PavingStones149_1K-JPG_NormalDX.jpg",
+      "sha256": "6db689a3ac4b9f256ed12a5f2f5e25655edd46c1c7da6193bc7eaec95a020930"
+    },
+    {
+      "url": "/metal-Color",
+      "id": "M08",
+      "file": "files/Metal032_1K-JPG.zip",
+      "member": "Metal032_1K-JPG_Color.jpg",
+      "sha256": "49493d6ade78ccbbbd270c6a15e4b4c9b1a097e66ddf28a1073de3e85712d9af"
+    },
+    {
+      "url": "/metal-Roughness",
+      "id": "M08",
+      "file": "files/Metal032_1K-JPG.zip",
+      "member": "Metal032_1K-JPG_Roughness.jpg",
+      "sha256": "55d3eee2b69008ad3701b18977495531d0e3515105102e56f40a4d1098d10bce"
+    },
+    {
+      "url": "/metal-Metalness",
+      "id": "M08",
+      "file": "files/Metal032_1K-JPG.zip",
+      "member": "Metal032_1K-JPG_Metalness.jpg",
+      "sha256": "843102638fa0a5bf897888868877efab8ccdc4cb84a48e57bdb52bfb30f5e714"
+    },
+    {
+      "url": "/blast",
+      "id": "V13",
+      "file": "files/rc_art_-_fire_smoke_animations.zip",
+      "member": "RC Art - Fire Smoke Animations/Sprites/FireBlast_RefSheet.png",
+      "sha256": "8fb741996f1d8fe271931e7d0ffd668c40ec31ccbec30baf7e143e544c407502"
+    },
+    {
+      "url": "/rounded",
+      "id": "R04",
+      "file": "source/examples/jsm/geometries/RoundedBoxGeometry.js",
+      "sha256": "c5feab96123858ed8823c889b238dc8734adab7e760e3cfd21e7f3f2f3e348e3"
+    },
+    {
+      "url": "/suzanne",
+      "id": "F01",
+      "file": "source/examples/models/json/suzanne_buffergeometry.json",
+      "sha256": "8aa6f692a08b2ec0991b7903914cfa3154e2f553a4ca72ca3fb5d7e6c16f839f"
+    },
+    {
+      "url": "/sky",
+      "id": "L14",
+      "file": "files/kloofendal_overcast_1k.hdr",
+      "sha256": "9b3f50a2c958ab7dc9c14562905f639de6cd74eb8a0af0d129650b2a6444a021"
+    }
+  ]
+}
