@@ -61,3 +61,7 @@ Chrome 158.0.8127.108, Apple M2 / macOS arm64, WebGL2 ANGLE SwiftShader, 1100 ×
 | Directional shadows off → cached shadows on | [Off](evidence/noShadows-yardHome.webp) and [on](evidence/yardHome.webp) | 52,762 pixels changed. Contact under the fence and roof edge makes the depth of the yard clearer. The static caster set updates when the cutaway changes. A moving caster would need its own invalidation. |
 
 Over 45 synchronized route samples after 15 warm-up poses, individual grass meshes measured **116.9 ms median / 182.0 ms p95**, and the instanced variant **139.6 / 232.2 ms**. The batched path reduced submissions; this software-rendered run showed higher route times. Other browser work shared the host. A hardware playthrough and repeated alternating runs would be needed to attribute an interactive speed change. The trial measures one composition and one device.
+
+## Kit footprint
+
+The factory is 34,345 bytes of source (10,941 bytes gzipped). In a four-building audit, sharing produced 14 distinct geometries and one material. Deeply independent copies used 39 of each. Three.js scene JSON occupied 6,382,884 versus 10,875,777 bytes; the shipped example uses the procedural source. A separate roof-only toggle at 900 × 560 submitted 21 versus 503 calls with the same 60,380 triangles. Nineteen of 504,000 pixels differed. Run the [kit audit](inspect-kit.mjs) with `node inspect-kit.mjs NEW_OUTPUT_DIRECTORY` to reproduce the door probes, ownership checks and browser comparison.

@@ -14,4 +14,4 @@
 - 需求基线：[Docs/Old/JamForge_Astra_Handoff_Final.md](Docs/Old/JamForge_Astra_Handoff_Final.md)
 - Agent 规则：[AGENTS.md](AGENTS.md)
 
-当前状态：工程交接就绪，尚未开始产品实现。实施入口见文档索引（T0 → S1 + K1）。
+视觉工作流已提供[能力目录](toolkit/CATALOG.md)、[可运行的陶工聚落](Gamedevelop/examples/ochre-fold/Review.md)和[可检索案例库](Gamedevelop/visual-cases/Index.md)。Studio 与首个参考游戏的实施入口见文档索引（T0 → S1 + K1）。
