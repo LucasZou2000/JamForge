@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elbow weight comparison</title>
+  <style>
+    *{box-sizing:border-box}body{background:#edf0e9;color:#233a3c;margin:0;font:15px system-ui,sans-serif}
+    main,form{max-width:800px;margin:auto}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    figure{margin:0}figure+figure{position:relative}figure+figure::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:#aabdb7;pointer-events:none}canvas{display:block;width:100%;height:auto}
+    figcaption{padding:11px 18px 13px;border-top:1px solid #acbeb7;background:#eef1e9}
+    strong{display:block;font-size:16px}output{display:block;color:#41575a;margin-top:3px;font-variant-numeric:tabular-nums}
+    form{display:flex;gap:12px;align-items:center;padding:15px 18px}input{width:min(260px,40vw)}#angle-text{min-width:36px}
+  </style>
+  <script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <main aria-label="Matched elbow poses">
+    <figure id="rigid"><figcaption><strong>Single-bone cutoff</strong><output></output></figcaption></figure>
+    <figure id="graded"><figcaption><strong>Graded elbow weights</strong><output></output></figcaption></figure>
+  </main>
+  <form><label for="bend">Elbow bend</label><input id="bend" type="range" min="0" max="105" value="86">
+    <span id="angle-text"></span></form>
+  <script type="module">
+    import * as T from 'three';
+    import {createSleeve} from './sleeve.js';
+    const panels=[];
+    for(const mode of ['rigid','graded']){
+      const figure=document.getElementById(mode), scene=new T.Scene();
+      scene.background=new T.Color('#d7e4db');
+      const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+      renderer.setPixelRatio(1);renderer.setSize(400,290,false);renderer.toneMapping=T.ACESFilmicToneMapping;
+      figure.prepend(renderer.domElement);
+      const camera=new T.OrthographicCamera(-.435,.435,.3154,-.3154,.1,8);
+      camera.position.set(.25,.25,2.5);camera.lookAt(.13,.145,0);
+      const hemi=new T.HemisphereLight('#fff8df','#899c98',1.65);scene.add(hemi);
+      const key=new T.DirectionalLight('#fff0d9',2.25);key.position.set(-1.8,2.2,2.4);scene.add(key);
+      const rim=new T.DirectionalLight('#ddf1eb',.85);rim.position.set(1,.8,-.5);scene.add(rim);
+      const sleeve=createSleeve(mode);scene.add(sleeve.mesh);
+      panels.push({figure,renderer,scene,camera,sleeve});
+    }
+    const slider=document.getElementById('bend');
+    function show(degrees){
+      for(const {figure,sleeve,renderer,scene,camera} of panels){
+        sleeve.pose(degrees);renderer.render(scene,camera);
+        figure.querySelector('output').textContent='Peak outside edge '+sleeve.metrics().maxOuterRatio.toFixed(2)+'× its bind length';
+      }
+      document.getElementById('angle-text').textContent=degrees+'°';
+    }
+    slider.addEventListener('input',()=>show(Number(slider.value)));
+    show(Number(slider.value));
+    document.body.dataset.ready='yes';
+  </script>
+</body>
+</html>
