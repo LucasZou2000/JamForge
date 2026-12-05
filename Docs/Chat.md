@@ -2,6 +2,22 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Visual world production
+
+The [world production index](Work/visual-world/Index.md) owns the first GDD-to-world slice, portable case collection, and review record.
+
+## 2026-12-05 — Visual Skill implementation handoff
+
+- The owner will start a separate Astra Ultra session and delegates improvements to the visual Skill and case-library design within the existing scope. Start from the [handoff prompt](Work/visual-asset-scouting/prompt.md) and [work index](Work/visual-asset-scouting/Index.md). Use worktrees for separable tracks, keep coupled work with the coordinator, commit meaningful milestones, and integrate through reviewed PRs to `main`.
+- The [asset intake](Work/visual-asset-scouting/Assets.md) resolves the original and supplemental collection under `/Users/lucas/Downloads/Assets` by candidate ID. Keep the source collection external to Git. The [MiniMax M4 spot-check](Work/visual-asset-scouting/MiniMax-Intake.md) points to the 20 deliveries under `/Users/lucas/Documents/JamForge Minimax`.
+- The owner's target is a Skill that starts from a full game brief and guides reuse from building parts and rooms up to settlements, landscapes and a coherent map. The MiniMax measurements cover crossing geometry. Its screenshots also show a rigid world layout. Check mechanical joins and visual continuity separately at gameplay scale.
+
+## 2026-12-04 — Visual asset scouting handoff
+
+- The [asset scouting brief for Dot](Work/visual-asset-scouting/Index.md) requested a single broad batch of roughly 70–90 candidates across art assets, styles, animation, effects, UI, cameras, controls, optimization, and integrated scenes.
+- The owner assigned MiniMax M4 from a local copy of the [modeling trials](../Gamedevelop/test/Index.md). Use the returned evidence to identify workflow gaps, search misses and examples that are hard to port. Treat a comparable repeat run as evidence for a Skill or library improvement.
+- Recovery anchors are `a4f2638` for the portable modeling Skill ZIP, `60accd3` for the 20 trial briefs, and `ee254c2` for the visual workflow and [local collaboration protocol](Design/13-multi-agent-work-and-recovery.md). Resume asset scouting and trial review from the artifacts the owner returns.
+
 ## 2026-12-04 — Visual capabilities and multi-agent recovery
 
 - [Design §12](Design/12-visual-assets-and-case-library.md) records the agreed visual workflow. Keep the game-owned art brief, distinct production responsibilities, and portable Skills with a separate searchable case library. Grow the library from reproduced examples and observed trial gaps.
@@ -16,6 +32,27 @@ Durable cross-session memory for agents. English entries, newest first. Read thi
 - Added an independent [threejs-asset-modeling candidate](../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) under `Gamedevelop/skills/`. Studied the indexed ExampleThreeJS corpus and rendered the Astra observatory, Sol 747, and Astra rain alley in the in-app browser.
 - The original [tide station example](../Gamedevelop/skills/threejs-asset-modeling/references/tide-station.md) demonstrates named placement modules, section and interior checks, transformed dock cameras, and controlled lighting and instancing comparisons across 16 captured frames. A second agent applied the skill to a ferry shelter and confirmed that a cutaway camera must clear the remaining structure and that printed marks need an explicit face.
 - A GPT-6.2 Astra high audit reproduced the initial build and rendering evidence. Its findings led to per-run capture directory reservations, two assembled interior poses at 1.62 m above clear floor, and a shipped expanded-mesh control in the capture job. Keep both sides of rendering comparisons runnable and measure eye poses from the intended walking surface.
+
+## 2026-12-04 — Cube garden experiment and first skill field test
+
+- Created `Gamedevelop/Experiments/cube-garden/` from scratch as a 64×64 pastel voxel Japanese garden (tea house, torii, dry garden, koi pond, arched bridge, stone lanterns, cherry/maple/pine/bamboo), without reading or referencing the prohibited glm5.3-flash implementation. Three.js r185 and OrbitControls are vendored locally; all textures are generated in code.
+- Used `threejs-visual-sculpting`: four render/review iterations, including independent entrance/tea-house/bridge/low/top camera checks. Final headless report: zero console errors, 7,387 instanced block instances, 326 draw calls, ~175,674 triangles. Previews are in `previews/`; local URL uses port 8124 and the repository root.
+- Field-test finding: global `scripts/shot.js` passes `waitForFunction(fn, { timeout, polling }, regex)`, but Puppeteer expects the argument before options; this causes `re.test is not a function`. A temporary corrected copy was used for the later runs. The standard cumulative orbit job also makes `low` inherit prior `top/closeup` rotations, so independent camera positions are preferable for close-up and low-angle review.
+
+## 2026-12-04 — Sculpting skill exported to repo, installed copy removed
+
+- The `threejs-visual-sculpting` skill was exported (cleaned of npm artifacts: no node_modules/package files) to `Gamedevelop/skills/threejs-visual-sculpting/` — this repo copy is the canonical source going forward.
+- The installed global copy under `~/.trae-cn/skills/threejs-visual-sculpting/` was deleted at the owner's request (skill .md/.js/.json files recycled; only an inert node_modules remnant may remain — agent tooling cannot delete under `~/.trae-cn/skills/`, owner can remove the folder manually).
+- Owner's plan: several different models will each author their own version of this skill, then the results will be merged/integrated. When integrating, start from the exported repo copy.
+
+
+## 2026-12-04 — Three.js visual sculpting skill created (global)
+
+- Created global skill `~/.trae-cn/skills/threejs-visual-sculpting/` (SKILL.md + scripts/shot.js + scripts/job.example.json + references/{review-checklist,techniques}.md), distilled from studying `Gamedevelop/ExampleThreeJS/` (27 projects, 81 versions; garden/b747/harbor/neon studied multi-angle with screenshots vs reference PNGs).
+- Proven headless rendering recipe for Three.js review: puppeteer-core + local `python3 -m http.server` (must run as a managed background task — detached processes die with the shell) + Chrome flags `--no-sandbox --disable-gpu --enable-unsafe-swiftshader`. Hardware GL paths in headless intermittently hang canvas creation (>60s) or present black frames; software GL is deterministic but slow (10-60s per scene). Do NOT add extra flags like `--window-size`/`--hide-scrollbars` — they broke one page's init in testing.
+- OrbitControls multi-angle shots: synthetic mouse drags at ~2*pi/clientHeight px per degree, cumulative deltas per job; zoom via wheel ticks `4*log2(zoom)`; polar/distance clamps are accepted, not fought.
+- Technique corpus takeaways recorded in the skill's references/techniques.md (silhouette-first sculpting, three-tone value grouping, canvas-generated signage textures, diorama base cross-sections, night/neon pipeline with ACES + UnrealBloom + PMREM env, render-on-demand black-frame diagnosis). Study corpus lives in `Gamedevelop/ExampleThreeJS/works/` with INDEX.md.
+
 
 ## 2026-12-03 — Owner correction: index naming
 

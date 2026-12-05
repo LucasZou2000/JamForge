@@ -1,0 +1,22 @@
+# Visual world production
+
+Owner brief, intake paths and source boundaries are in [the assignment](../visual-asset-scouting/prompt.md). Fetch on 2026-12-05 confirmed origin/main a4f2638 and local main ee254c2 (two unpublished prerequisites). Include both original commits and the five compact intake documents in the reviewed series. Preserve the owner's original checkout and external corpus. All branches use the coordinator brief commit as their fork point.
+
+## Game brief and interfaces
+
+**Ochre Fold.** A survey runner picks up a route card in a pottery settlement and carries it to a yellow survey signal in a chalk hollow. A return walk should lead home by the red kilns. The walk follows a bending quarry cart track through thinning hedgerows, cut banks and chalk outcrops. Frame warm iron-red roofs against cool chalk and muted olive foliage. First person, eye 1.62 m, body radius 0.30 m, height 1.80 m. No fixed tile grid. The coordinator owns land height, route, all placements and lighting. The independent building kit supplies the dispatch room and its working neighbors. The scene imports one Three.js r185 runtime. Animation is a separate capability. Case records can point to the new slice after its evidence lands.
+
+## Tracks
+
+Worktrees are under the owner's checkout in `.worktrees.local/`. Each worker owns a same-named Markdown checkpoint here. No worker pushes. Existing source material is at the absolute paths in the intake. English repository text.
+
+| Owner / branch / tree | Exclusive scope | Input and acceptance |
+| --- | --- | --- |
+| Coordinator / codex/visual-world / world | World Skill, design, catalog, settlement placement, whole terrain, gameplay, capture and integration | Whole-map blockout and route before detail, both travel directions, overview/opposite, roof-on and cutaway, walked contacts and matched render costs. Independent review and PR to main. |
+| kit / codex/visual-kit / kit | Gamedevelop/examples/ochre-fold/kit.js, modeling Skill text/reference as needed, kit.md | Original reusable pitched-roof pottery buildings with real openings. Export createBuildingKit() returning {makeBuilding(variant), dispose()}. Each makeBuilding('dispatch'\|'workshop'\|'store') returns {root,roof,anchors,colliders}; THREE.Group, +Y up, local +Z front, center at finished floor y=0, shell 6 x 4 m, doorway centered at z=2, width >=1.30 and height >=2.1. anchors are local xyz arrays including door; colliders are occupied local axis-aligned {min:[x,y,z],max:[x,y,z]} incl interior obstructions, lintels, shell; route from local [0,0,0] to door clear. Shared resource ownership, varied finishes, independent placement and validation. |
+| cases / codex/visual-cases / cases | Gamedevelop/visual-cases/ and cases.md | Compare real local alternatives side by side, pin exact originals and terms, package original runnable reproductions, rebuildable BM25 and tested retrieval; evidence and limits. Reserve case namespace for library owner; coordinate later scene links. |
+| animation / codex/visual-motion / motion | Gamedevelop/skills/threejs-animation/ and motion.md | Independent portable Skill using skill-creator, original runnable example, rig/instance/movement ownership and timed evidence, inspect local animation alternatives. |
+
+## Verification and integration
+
+Review the worker commits before integrating. Record reproducible commands, revision and limits in each track checkpoint. All generated full-size frames, dependency caches and downloaded originals stay external. Keep small original frames sufficient to review the new scene in Git. Independent reviewer should exercise the public entry, inspect pixels, provenance, scope, prerequisites and combined diff. Remote review/check state and merge belong here.
