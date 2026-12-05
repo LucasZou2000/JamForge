@@ -38,6 +38,7 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | Choose a quick cartoon hand for a prop at the gameplay camera | [Round fist and short thumb](records/character-round-grip.md) |
 | Try the Skills on a separate brief | [Fishing commission and lantern apprentice](records/production-sunny-transfer.md) |
 | Study the user-supplied films, games and open renderers | [Valley flight and reference audit](records/style-valley-flight.md) |
+| Leave construction space inside a rounded toy landscape | [Choo-Choo World and its art breakdown](records/style-wooden-railway.md) |
 
 ## Japanese sunny cartoon assets
 

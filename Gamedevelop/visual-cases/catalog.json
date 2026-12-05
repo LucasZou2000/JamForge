@@ -753,5 +753,12 @@
     "title": "A rounded cartoon fist and short thumb at the gameplay camera",
     "symptoms": "Finger detail disappears at follow camera distance. A wrist-bound hand needs to read as holding a small prop when raised.",
     "aliases": ["round fist", "short thumb", "quick cartoon grip", "mitten hand", "finger detail", "圆拳", "短拇指", "卡通小手", "分指细节", "握道具", "游戏视距"]
+  },
+  {
+    "id": "style-wooden-railway",
+    "area": "style",
+    "title": "Choo-Choo World and the open centre of a wooden toy railway",
+    "symptoms": "A toy diorama feels busy and its track gets lost among trees. Plan the playable centre, sculpt consistent soft forms and bake static scenery.",
+    "aliases": ["Choo Choo World", "Lusion", "wooden railway", "toy train", "clay diorama", "木质玩具火车", "小火车", "铁路沙盘", "黏土玩具", "铺轨留白"]
   }
 ]

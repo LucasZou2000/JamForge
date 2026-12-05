@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-05",
+  "layout": "https://choochooworld.com/?DATA=DFFBHFIJB/0/D",
+  "browser": "158.0.8127.108",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "cssViewport": [
+    1280,
+    800
+  ],
+  "method": "Fresh headless Chrome contexts using Metal, with audio muted. Start time is the completed click relative to navigation. After dismissing the guide and starting the train, sample 3 s at rest and 3.2 s during a pointer drag. Count animation intervals containing a WebGL draw. Same-origin transfer is the CDP encoded byte total completed by the end of each sample, including transfer overhead.",
+  "runs": [
+    {
+      "devicePixelRatio": 1,
+      "drawingBuffer": [
+        1280,
+        800
+      ],
+      "startClickMs": 12071,
+      "sameOriginRequests": 319,
+      "sameOriginTransferBytes": 8214443,
+      "largestResponsesBytes": {
+        "/assets/audio/bgm.mp3": 1318235,
+        "/assets/audio/cricket.mp3": 1269572,
+        "/assets/models/terrain.glb": 778022,
+        "/assets/textures/terrain/hires/terrainScene_diffuse.webp": 598368,
+        "/index.cdf5916b.js": 383766
+      },
+      "still": {
+        "elapsedMs": 3000,
+        "framesWithDraws": 181,
+        "drawIntervalP95Ms": 16.7,
+        "drawIntervalMaxMs": 16.8,
+        "drawCalls": 24065
+      },
+      "orbit": {
+        "elapsedMs": 3200,
+        "framesWithDraws": 193,
+        "drawIntervalP95Ms": 16.7,
+        "drawIntervalMaxMs": 16.8,
+        "drawCalls": 24928
+      }
+    },
+    {
+      "devicePixelRatio": 2,
+      "drawingBuffer": [
+        1920,
+        1200
+      ],
+      "startClickMs": 20581,
+      "sameOriginRequests": 321,
+      "sameOriginTransferBytes": 8214030,
+      "largestResponsesBytes": {
+        "/assets/audio/bgm.mp3": 1318235,
+        "/assets/audio/cricket.mp3": 1269540,
+        "/assets/models/terrain.glb": 778017,
+        "/assets/textures/terrain/hires/terrainScene_diffuse.webp": 598396,
+        "/index.cdf5916b.js": 383750
+      },
+      "still": {
+        "elapsedMs": 3000,
+        "framesWithDraws": 181,
+        "drawIntervalP95Ms": 16.7,
+        "drawIntervalMaxMs": 16.8,
+        "drawCalls": 24071
+      },
+      "orbit": {
+        "elapsedMs": 3200,
+        "framesWithDraws": 193,
+        "drawIntervalP95Ms": 16.7,
+        "drawIntervalMaxMs": 16.8,
+        "drawCalls": 24836
+      }
+    }
+  ]
+}
