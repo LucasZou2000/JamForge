@@ -1,9 +1,12 @@
 import * as T from 'three';
 import { Armature, Sculpt, blend } from '../../actor-mesh.js';
+import { addRoundHand } from '../../prototype-hand.js';
 import { shellSurface, band, stormTail } from './garment-fit.js';
 
 // Coordinates are metres, +Z faces the viewer. Origin is the centre of the hem at the waist.
-export function apprentice({ refitStrap = false } = {}) {
+export function apprentice({ refitStrap = false, handStyle = 'round' } = {}) {
+  const round = handStyle === 'round';
+  const grip = new T.Vector3(0.54, round ? 0.187 : 0.21, round ? 0.076 : 0.17);
   const r = new Armature(),
     a = new Sculpt(r);
   const ink = 0x263743,
@@ -21,7 +24,7 @@ export function apprentice({ refitStrap = false } = {}) {
   r.joint('shoulder', 'coat', [0.3, 0.83, 0.015]);
   r.joint('elbow', 'shoulder', [0.44, 0.52, 0.035]);
   r.joint('hand', 'elbow', [0.53, 0.23, 0.065]);
-  r.joint('hanger', 'hand', [0.54, 0.21, 0.17]);
+  r.joint('hanger', 'hand', grip.toArray());
   r.joint('elbowMiddle', 'shoulder', [0.44, 0.52, 0.035]);
   const waist = 'coat',
     h = 'head',
@@ -154,7 +157,19 @@ export function apprentice({ refitStrap = false } = {}) {
     ],
     oil,
   );
-  oval([-0.367, 0.4, 0.151], [0.08, 0.072, 0.07], skin);
+  const freeHandStart = a.index.length;
+  if (round) {
+    addRoundHand(a, {
+      pose: 'relaxed',
+      center: [-0.367, 0.4, 0.151],
+      bone: waist,
+      color: skin,
+      mirror: true,
+    });
+  } else {
+    oval([-0.367, 0.4, 0.151], [0.08, 0.072, 0.07], skin);
+  }
+  const freeHandEnd = a.index.length;
   const rows = [
     [0.29, 0.815, 0.018, 0.114],
     [0.335, 0.746, 0.02, 0.132],
@@ -246,47 +261,57 @@ export function apprentice({ refitStrap = false } = {}) {
     }
   }
   const sleeveEnd = a.index.length;
-  path(
-    [
-      [0.523, 0.27, 0.063, 0.058, 0.053],
-      [0.53, 0.251, 0.093, 0.057, 0.053],
-      [0.54, 0.237, 0.129, 0.05, 0.049],
-      [0.543, 0.218, 0.151, 0.045, 0.036],
-    ],
-    skin,
-    wrist,
-    14,
-  );
-  for (let k = 0; k < 3; k++) {
-    const x = 0.518 + k * 0.018;
+  if (round) {
+    addRoundHand(a, { pose: 'grip', center: [0.536, 0.223, 0.076], bone: wrist, color: skin });
+  } else {
     path(
       [
-        [x, 0.233, 0.147, 0.0175],
-        [x + 0.004, 0.226, 0.168, 0.017],
-        [x + 0.006, 0.209, 0.183, 0.015],
-        [x + 0.006, 0.196, 0.177, 0.014],
-        [x + 0.005, 0.197, 0.164, 0.011],
+        [0.523, 0.27, 0.063, 0.058, 0.053],
+        [0.53, 0.251, 0.093, 0.057, 0.053],
+        [0.54, 0.237, 0.129, 0.05, 0.049],
+        [0.543, 0.218, 0.151, 0.045, 0.036],
+      ],
+      skin,
+      wrist,
+      14,
+    );
+    for (let k = 0; k < 3; k++) {
+      const x = 0.518 + k * 0.018;
+      path(
+        [
+          [x, 0.233, 0.147, 0.0175],
+          [x + 0.004, 0.226, 0.168, 0.017],
+          [x + 0.006, 0.209, 0.183, 0.015],
+          [x + 0.006, 0.196, 0.177, 0.014],
+          [x + 0.005, 0.197, 0.164, 0.011],
+        ],
+        skin,
+        wrist,
+        10,
+      );
+    }
+    path(
+      [
+        [0.504, 0.24, 0.129, 0.022],
+        [0.505, 0.221, 0.151, 0.022],
+        [0.515, 0.208, 0.167, 0.016],
       ],
       skin,
       wrist,
       10,
     );
   }
-  path(
-    [
-      [0.504, 0.24, 0.129, 0.022],
-      [0.505, 0.221, 0.151, 0.022],
-      [0.515, 0.208, 0.167, 0.016],
-    ],
-    skin,
-    wrist,
-    10,
-  );
   // The frame's y-axis stays vertical as the hand rises, like a freely hanging lamp.
-  const cx = 0.54,
-    cz = 0.21,
-    lower = -0.052;
-  const regions = { sleeve: [sleeveIndices, sleeveEnd], hand: [sleeveEnd, a.index.length] };
+  const cx = round ? 0.57 : 0.54,
+    cz = round ? 0.205 : 0.21,
+    lower = round ? -0.012 : -0.052;
+  const hingeRadius = round ? 0.08 : 0.103;
+  const hingeY = (round ? 0.116 : 0.099) + lower;
+  const regions = {
+    sleeve: [sleeveIndices, sleeveEnd],
+    hand: [sleeveEnd, a.index.length],
+    freeHand: [freeHandStart, freeHandEnd],
+  };
   const lampStart = a.index.length;
   const LP = (spec, c, n = 8) =>
     lat(
@@ -298,10 +323,12 @@ export function apprentice({ refitStrap = false } = {}) {
   const loop = [];
   for (let i = 0; i <= 16; i++) {
     const t = (Math.PI * i) / 16;
+    const height = Math.sin(t);
+    // The crown sits inside the palm. Incline the handle toward the hinges so the turning sleeve clears it.
     loop.push([
-      cx + 0.103 * Math.cos(t),
-      0.099 + lower + (0.111 - lower) * Math.sin(t),
-      cz - 0.001 - (cz - 0.001 - 0.17) * Math.sin(t),
+      T.MathUtils.lerp(cx, grip.x, height) + hingeRadius * Math.cos(t),
+      T.MathUtils.lerp(hingeY, grip.y, height),
+      T.MathUtils.lerp(cz - 0.001, grip.z, height),
       0.01,
     ]);
   }
@@ -309,8 +336,10 @@ export function apprentice({ refitStrap = false } = {}) {
   regions.bail = [lampStart, a.index.length];
   // Bail endpoints seat in drilled hinge ears on both sides of the cap.
   for (const side of [-1, 1]) {
-    oval([cx + side * 0.103, 0.099 + lower, cz - 0.001], [0.014, 0.019, 0.019], ink, lamp, 14);
-    oval([cx + side * 0.104, 0.099 + lower, cz + 0.011], [0.009, 0.009, 0.008], gold, lamp, 12);
+    const start = a.index.length;
+    oval([cx + side * hingeRadius, hingeY, cz - 0.001], [0.014, 0.019, 0.019], ink, lamp, 14);
+    oval([cx + side * (hingeRadius + 0.001), hingeY, cz + 0.011], [0.009, 0.009, 0.008], gold, lamp, 12);
+    regions[side < 0 ? 'leftHinge' : 'rightHinge'] = [start, a.index.length];
   }
   const lampHardwareEnd = a.index.length;
   LP(
@@ -321,6 +350,7 @@ export function apprentice({ refitStrap = false } = {}) {
     ],
     ink,
   );
+  regions.cap = [lampHardwareEnd, a.index.length];
   LP(
     [
       [-0.143, 0.103],
@@ -543,7 +573,7 @@ export function apprentice({ refitStrap = false } = {}) {
       hingeCenterToBailEndpointM: Math.max(
         ...[0, 16].map((i) =>
           new T.Vector3(...loop[i].slice(0, 3)).distanceTo(
-            new T.Vector3(cx + (i === 0 ? 0.103 : -0.103), 0.099 + lower, cz - 0.001),
+            new T.Vector3(cx + (i === 0 ? hingeRadius : -hingeRadius), hingeY, cz - 0.001),
           ),
         ),
       ),

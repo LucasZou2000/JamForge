@@ -746,5 +746,12 @@
       "提灯把手没接上",
       "抬手穿帮"
     ]
+  },
+  {
+    "id": "character-round-grip",
+    "area": "character",
+    "title": "A rounded cartoon fist and short thumb at the gameplay camera",
+    "symptoms": "Finger detail disappears at follow camera distance. A wrist-bound hand needs to read as holding a small prop when raised.",
+    "aliases": ["round fist", "short thumb", "quick cartoon grip", "mitten hand", "finger detail", "圆拳", "短拇指", "卡通小手", "分指细节", "握道具", "游戏视距"]
   }
 ]

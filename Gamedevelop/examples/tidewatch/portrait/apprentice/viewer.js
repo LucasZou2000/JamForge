@@ -5,9 +5,19 @@ renderer.setPixelRatio(1);
 renderer.outputColorSpace = T.SRGBColorSpace;
 document.body.prepend(renderer.domElement);
 const scene = new T.Scene();
-const actor = apprentice();
+const hand = document.getElementById('hand');
+const view = document.getElementById('view');
+if (new URLSearchParams(location.search).get('hand') === 'detailed') hand.value = 'detailed';
+const models = new Map();
+function selectHand() {
+  if (!models.has(hand.value)) models.set(hand.value, apprentice({ handStyle: hand.value }));
+  return models.get(hand.value);
+}
+let actor = selectHand();
 scene.add(actor.model);
 const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 30);
+const gameCamera = new T.PerspectiveCamera();
+const target = new T.Vector3();
 const sky = new T.HemisphereLight(0xfff6da, 0x889bb3, 2.1);
 scene.add(sky);
 for (const [c, p, i] of [
@@ -20,14 +30,12 @@ for (const [c, p, i] of [
 }
 const canvas = renderer.domElement;
 const play = document.getElementById('play');
-const zoom = document.getElementById('zoom');
 const timeline = document.getElementById('phase');
 const output = document.querySelector('output');
 const duration = Number(timeline.max);
 let phase = 0;
 let angle = 0.22;
 let compact = false;
-let close = false;
 let playing = false;
 let last = 0;
 let frame;
@@ -40,18 +48,45 @@ function lift(t) {
 
 function draw() {
   const aspect = innerWidth / innerHeight;
-  const height = compact ? Math.max(2.12, 1.95 / aspect) : Math.max(2.43, 2.05 / aspect);
-  camera.top = height / (close && !compact ? 3.05 : 2);
-  camera.bottom = -camera.top;
-  camera.right = camera.top * aspect;
-  camera.left = -camera.right;
-  camera.updateProjectionMatrix();
-  const x = compact ? 0.21 : 0.18;
-  const y = compact ? 0.696 : 0.7;
-  camera.position.set(x + 5 * Math.sin(angle), y + 0.48, 5 * Math.cos(angle));
-  camera.lookAt(x, y, 0);
   actor.pose(lift(phase));
-  renderer.render(scene, camera);
+  let activeCamera = camera;
+  if (!compact && view.value === 'game') {
+    // Match the unobstructed starting follow camera in Tidewatch's opening square.
+    const zoom = 5.9,
+      pitch = 0.07;
+    gameCamera.aspect = aspect;
+    gameCamera.fov = T.MathUtils.clamp(T.MathUtils.radToDeg(2 * Math.atan(0.34 / aspect)), 57, 75);
+    gameCamera.updateProjectionMatrix();
+    target.set(0.26 * Math.cos(angle), 1.3, -0.26 * Math.sin(angle));
+    gameCamera.position
+      .set(
+        Math.sin(angle) * Math.cos(pitch) * zoom,
+        Math.sin(pitch) * zoom + 0.45,
+        Math.cos(angle) * Math.cos(pitch) * zoom,
+      )
+      .add(target);
+    gameCamera.lookAt(target);
+    activeCamera = gameCamera;
+  } else {
+    let height = compact ? Math.max(2.12, 1.95 / aspect) : Math.max(2.43, 2.05 / aspect);
+    target.set(compact ? 0.21 : 0.18, compact ? 0.696 : 0.7, 0);
+    if (!compact && view.value === 'grip') {
+      actor.model.skeleton.getBoneByName('hanger').getWorldPosition(target);
+      target.y -= 0.055;
+      height = Math.max(0.5, 0.5 / aspect);
+    } else if (!compact && view.value === 'free') {
+      target.set(-0.37, 0.39, 0.15);
+      height = Math.max(0.43, 0.43 / aspect);
+    }
+    camera.top = height / 2;
+    camera.bottom = -camera.top;
+    camera.right = camera.top * aspect;
+    camera.left = -camera.right;
+    camera.updateProjectionMatrix();
+    camera.position.set(5 * Math.sin(angle), 0.48, 5 * Math.cos(angle)).add(target);
+    camera.lookAt(target);
+  }
+  renderer.render(scene, activeCamera);
   timeline.value = phase;
   output.textContent =
     phase < 0.42 || phase >= 3.14 ? '守望' : phase < 1.35 ? '举灯' : phase < 2.08 ? '示意' : '收灯';
@@ -97,11 +132,13 @@ document.getElementById('spin').onclick = () => {
   angle += Math.PI / 2;
   draw();
 };
-zoom.onclick = () => {
-  close = !close;
-  zoom.setAttribute('aria-pressed', String(close));
+hand.onchange = () => {
+  scene.remove(actor.model);
+  actor = selectHand();
+  scene.add(actor.model);
   draw();
 };
+view.onchange = draw;
 play.onclick = () => setPlaying(!playing);
 document.getElementById('restart').onclick = () => {
   phase = 0;
@@ -120,8 +157,6 @@ window.study = {
     phase = T.MathUtils.clamp(t, 0, duration);
     angle = a;
     compact = small;
-    close = false;
-    zoom.setAttribute('aria-pressed', 'false');
     document.body.classList.toggle('capture', small);
     draw();
   },

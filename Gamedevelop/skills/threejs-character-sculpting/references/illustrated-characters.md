@@ -18,6 +18,8 @@ Choose a painted mark for internal plane detail (an envelope seal or cheek color
 
 For a strap that goes over the shoulder, follow its entire path around the dressed body. Fit it against the outside of each garment it crosses. An inlaid stripe can share the fabric surface. At a grip, check both ends of the handle and seat its hinge in the attached part. Pause halfway through the gesture and turn the camera sideways to reveal narrow gaps that disappear in a front view.
 
+For an early cartoon grip, try a rounded fist and a short opposing thumb on the wrist. Place the held part inside the closed hand so its two sides emerge below the knuckles. Check the silhouette at playing distance, then orbit the lifted arm to see where the sleeve meets the tool. For pointing, opening the palm or operating a small control, draw that gesture at its intended size before choosing the finger geometry or rig.
+
 ## Poses with an exit
 
 Keep separate variables for travel, one-shot phase and time spent blending. A travelling actor can cast while its legs continue their stride. Distance resolved by gameplay or physics is a useful phase input; raw movement intent keeps the feet moving at a wall. At high render rates a fixed-step simulation can deliver zero travel on alternate frames. Smooth the measured speed before deriving the gait amplitude; accumulate the actual distance for stride phase. Re-entry after a teleport needs an explicit policy.

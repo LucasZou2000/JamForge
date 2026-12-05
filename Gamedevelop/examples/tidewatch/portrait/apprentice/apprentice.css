@@ -47,7 +47,8 @@ footer {
   gap: 6px;
   width: min(330px, 90vw);
 }
-button {
+button,
+select {
   cursor: pointer;
   background: #213239bb;
   color: #f8edda;
@@ -69,8 +70,23 @@ input {
   accent-color: #e9ba71;
   cursor: pointer;
 }
-button[aria-pressed='true'] {
-  border-color: #e9ba71;
+footer .options {
+  display: flex;
+  gap: 12px;
+}
+footer .options label {
+  gap: 5px;
+}
+select {
+  font: inherit;
+}
+@media (max-height: 520px) and (min-width: 640px) {
+  footer {
+    width: auto;
+    grid-template-columns: auto auto;
+    align-items: center;
+    bottom: 10px;
+  }
 }
 output {
   letter-spacing: 0.1em;

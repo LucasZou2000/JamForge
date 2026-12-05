@@ -35,6 +35,7 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | Refine the back silhouette, face and action handoffs on an articulated courier | [Courier sculpt and locomotion](records/character-courier-handoff.md) |
 | Decide whether a directional face shadow map helps at this camera | [Same-mesh face lighting comparison](records/render-face-threshold.md) |
 | Repair a floating cape stripe, buried sling or disconnected lantern handle | [Lantern apprentice connections](records/character-lantern-connections.md) |
+| Choose a quick cartoon hand for a prop at the gameplay camera | [Round fist and short thumb](records/character-round-grip.md) |
 | Try the Skills on a separate brief | [Fishing commission and lantern apprentice](records/production-sunny-transfer.md) |
 | Study the user-supplied films, games and open renderers | [Valley flight and reference audit](records/style-valley-flight.md) |
 

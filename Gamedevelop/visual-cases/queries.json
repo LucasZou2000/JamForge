@@ -98,5 +98,7 @@
   ["换一个作者批量制作时，钓鱼委托和提灯学徒能保持风格一致吗", null, "production-sunny-transfer"],
   ["independent author batch production of a fishing commission and a lantern apprentice", null, "production-sunny-transfer"],
   ["斜挎带穿模，提灯把手没接到灯盖，侧面能看到空隙", null, "character-lantern-connections"],
-  ["my cape trim floats and the strap clips through the shoulder as the character lifts the lantern", null, "character-lantern-connections"]
+  ["my cape trim floats and the strap clips through the shoulder as the character lifts the lantern", null, "character-lantern-connections"],
+  ["正常游戏视距下小角色用圆拳和短拇指握道具够用吗", null, "character-round-grip"],
+  ["How much finger detail reads on a small cartoon fist at the follow camera?", null, "character-round-grip"]
 ]

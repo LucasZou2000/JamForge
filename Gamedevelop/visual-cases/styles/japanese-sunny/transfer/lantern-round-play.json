@@ -1,0 +1,176 @@
+{
+  "browser": "158.0.8127.108",
+  "cameras": [
+    {
+      "width": 1152,
+      "height": 720,
+      "camera": [
+        0.21284303911193742,
+        2.522662813596558,
+        19.885550901494348
+      ],
+      "fov": 57,
+      "samples": {
+        "detailed": {
+          "triangles": 12472,
+          "vertices": 7174,
+          "bones": 7,
+          "hand": {
+            "vertices": 246,
+            "triangles": 472,
+            "bounds": [
+              634,
+              359,
+              653,
+              373
+            ]
+          },
+          "freeHand": {
+            "vertices": 86,
+            "triangles": 168,
+            "bounds": [
+              506,
+              405,
+              525,
+              423
+            ]
+          },
+          "body": [
+            491,
+            274,
+            665,
+            469
+          ],
+          "sceneDraws": 206
+        },
+        "round": {
+          "triangles": 12408,
+          "vertices": 7138,
+          "bones": 7,
+          "hand": {
+            "vertices": 172,
+            "triangles": 336,
+            "bounds": [
+              635,
+              356,
+              653,
+              372
+            ]
+          },
+          "freeHand": {
+            "vertices": 124,
+            "triangles": 240,
+            "bounds": [
+              506,
+              405,
+              527,
+              423
+            ]
+          },
+          "body": [
+            491,
+            274,
+            670,
+            469
+          ],
+          "sceneDraws": 206
+        }
+      },
+      "gripComparison": {
+        "pixelBounds": [
+          634,
+          356,
+          653,
+          373
+        ],
+        "pixelsChangedByMoreThan8": 173
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "camera": [
+        0.20610263278357674,
+        2.522662813596558,
+        19.885550901494348
+      ],
+      "fov": 72.69088827133223,
+      "samples": {
+        "detailed": {
+          "triangles": 12472,
+          "vertices": 7174,
+          "bones": 7,
+          "hand": {
+            "vertices": 246,
+            "triangles": 472,
+            "bounds": [
+              246,
+              421,
+              262,
+              433
+            ]
+          },
+          "freeHand": {
+            "vertices": 86,
+            "triangles": 168,
+            "bounds": [
+              135,
+              461,
+              152,
+              476
+            ]
+          },
+          "body": [
+            122,
+            348,
+            273,
+            516
+          ],
+          "sceneDraws": 168
+        },
+        "round": {
+          "triangles": 12408,
+          "vertices": 7138,
+          "bones": 7,
+          "hand": {
+            "vertices": 172,
+            "triangles": 336,
+            "bounds": [
+              246,
+              418,
+              262,
+              433
+            ]
+          },
+          "freeHand": {
+            "vertices": 124,
+            "triangles": 240,
+            "bounds": [
+              135,
+              461,
+              153,
+              476
+            ]
+          },
+          "body": [
+            122,
+            348,
+            277,
+            516
+          ],
+          "sceneDraws": 168
+        }
+      },
+      "gripComparison": {
+        "pixelBounds": [
+          246,
+          418,
+          262,
+          433
+        ],
+        "pixelsChangedByMoreThan8": 129
+      }
+    }
+  ],
+  "errors": []
+}

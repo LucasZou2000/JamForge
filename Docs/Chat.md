@@ -2,9 +2,9 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
-## 2026-12-05 — Prototype character art at play distance
+## 2026-12-05 — Round cartoon grip and material library handoff
 
-The owner prioritizes rapid early iteration. Treat the lantern apprentice’s detailed contact study as an example for close shots. Compare simpler wrist-bound hand shapes at gameplay distance before carrying any finger-detail requirement into the character Skill. [Hand trial](Work/sunny-courier/actors.md#next-trial--prototype-hands-at-the-gameplay-camera)
+The owner selected the upper Original hand in the five-pose comparison. The wrist-bound round fist and short thumb are the saved prototype. Further hand refinement is paused until a tutorial review. [Character checkpoint](Work/sunny-courier/actors.md#prototype-hands-at-the-gameplay-camera) · [Expanded material library and review coverage](Work/visual-asset-scouting/Assets.md)
 
 ## 2026-12-05 — Keep the original lantern apprentice style and repair the model
 

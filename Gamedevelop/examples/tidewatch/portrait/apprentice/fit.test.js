@@ -49,16 +49,32 @@ function crosses(a, b) {
   );
 }
 
-test('the sling stays outside the clothing and the raised lantern stays in the hand and clear of the sleeve', () => {
-  const { model, pose, measure } = apprentice();
-  const { repairs } = measure();
+test('the sling stays on the clothing', () => {
+  const { repairs } = apprentice().measure();
   assert.equal(repairs.strapCovered, 0, 'part of the front of the sling is buried');
   assert.ok(repairs.strapRadialP95M < 0.013, 'the sling stands off the clothing');
-  for (let lift = 0; lift <= 100; lift++) {
-    pose(lift / 100);
-    const vertices = new Map();
-    const region = (name) => trianglesFor(model, name, vertices);
-    assert.equal(crosses(region('lamp'), region('sleeve')), false, 'sleeve collision at ' + lift + '%');
-    assert.ok(crosses(region('bail'), region('hand')), 'lost grip at ' + lift + '%');
-  }
 });
+
+for (const handStyle of ['detailed', 'round']) {
+  test(handStyle + ' grip stays on the bail through the lift with a clear sleeve', () => {
+    const { model, pose } = apprentice({ handStyle });
+    // The bail, hinge ears and cap are rigid on the same bone.
+    pose(0);
+    const rest = new Map();
+    for (const hinge of ['leftHinge', 'rightHinge']) {
+      const ear = trianglesFor(model, hinge, rest);
+      assert.ok(crosses(ear, trianglesFor(model, 'cap', rest)), hinge + ' detached from cap');
+      assert.ok(crosses(ear, trianglesFor(model, 'bail', rest)), hinge + ' detached from handle');
+    }
+    for (let lift = 0; lift <= 100; lift++) {
+      pose(lift / 100);
+      const vertices = new Map();
+      const region = (name) => trianglesFor(model, name, vertices);
+      const sleeve = region('sleeve');
+      const hand = region('hand');
+      assert.equal(crosses(region('lamp'), sleeve), false, 'sleeve collision at ' + lift + '%');
+      assert.ok(crosses(region('bail'), hand), 'lost grip at ' + lift + '%');
+      assert.ok(crosses(hand, sleeve), 'open wrist at ' + lift + '%');
+    }
+  });
+}

@@ -16,10 +16,25 @@
       <p>Harbour signal keeper</p>
     </header>
     <footer>
+      <div class="options">
+        <label>手型
+          <select id="hand">
+            <option value="round">圆拳 · 短拇指</option>
+            <option value="detailed">分指对照</option>
+          </select>
+        </label>
+        <label>镜头
+          <select id="view">
+            <option value="body">全身</option>
+            <option value="game">游戏视距</option>
+            <option value="grip">持灯手</option>
+            <option value="free">空手</option>
+          </select>
+        </label>
+      </div>
       <div class="controls">
         <button id="play" type="button">暂停</button>
         <button id="spin" type="button">转动 90°</button>
-        <button id="zoom" type="button" aria-pressed="false">近看</button>
         <button id="restart" type="button">重播</button>
       </div>
       <label for="phase">抬灯动作 <output for="phase">守望</output></label>

@@ -46,11 +46,13 @@ PORTRAIT_FILES = (
     "portrait/apprentice/viewer.js", "portrait/apprentice/apprentice.js", "portrait/apprentice/garment-fit.js",
     "portrait/apprentice/fit.test.js", "portrait/review.mjs", "actors.js", "actor-courier.js", "actor-humanoid.js", "actor-beast.js", "actor-mesh.js",
 )
+HAND_STUDY_FILES = ("prototype-hand.js", "portrait/apprentice/hand-study.mjs")
 
 
 def family_files(tree):
     if posixpath.join(GAME_SOURCE, "portrait/index.html") in tree:
-        return GALLERY_FILES + PORTRAIT_FILES
+        hands = HAND_STUDY_FILES if posixpath.join(GAME_SOURCE, "prototype-hand.js") in tree else ()
+        return GALLERY_FILES + PORTRAIT_FILES + hands
     return GALLERY_FILES
 
 

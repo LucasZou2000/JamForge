@@ -1,6 +1,6 @@
 # Sunny harbor character and interface brief
 
-The owner selected the first lantern apprentice as the visual reference: a rounded head, small dark eyes with a light dot, a small nose, a yellow rain hat and a split green cape. The selection is about the drawing style. Treat connections between the costume, hands and tools as separate modeling work. Use the [selected apprentice poses](transfer/lantern-poses.jpg) beside the new asset at the same screen height.
+The owner selected the first lantern apprentice as the visual reference: a rounded head, small dark eyes with a light dot, a small nose, a yellow rain hat and a split green cape. The selection is about the drawing style. Treat connections between the costume, hands and tools as separate modeling work. Use the [selected apprentice poses](transfer/lantern-poses.jpg) beside the new asset at the same screen height. The [round fist and short thumb](../../records/character-round-grip.md) show the hand the owner chose for this supporting character.
 
 | Cue to carry | Where the next artist has latitude |
 | --- | --- |

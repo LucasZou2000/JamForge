@@ -18,11 +18,6 @@ The study captures front, side and follow views, matched portraits, and eight ac
 
 **Source study.** Arc System Works technical artist Junya Motomura compares the consequences of editing normals in a paired face image on slide 21. The choice of solid hair masses and cheek-conforming eye strokes here is an original implementation for a freely moving camera. The source describes a fighting-game pipeline with authored normals and per-character lighting. [Guilty Gear Xrd art direction, slides 16–21 and 26–29](https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf)
 
+## Prototype hands at the gameplay camera
 
-## Next trial — prototype hands at the gameplay camera
-
-The owner prioritizes fast early asset iteration. The [lantern apprentice](../../../Gamedevelop/visual-cases/records/character-lantern-connections.md) provides a checked close-up grip and a comparison model. Its individually shaped fingers are fixed to the wrist.
-
-Try a rounded palm with a separate thumb silhouette and a single curved mass for the four fingers. Build a relaxed pose and a grip pose on the existing wrist. For the grip, leave a small opening for the prop and place its socket in that opening. The same wrist can drive both hand shapes. No individual finger animation is needed for this trial.
-
-Use the same lantern, lighting and lift as the existing study. First compare the silhouettes at the actual game camera. Turn the actor and pause halfway up and at full lift to see if the handle reads as held and stays clear of the cuff. Record authoring time, triangle count and whether the extra finger detail is visible at that distance. If an interaction depends on a particular finger, such as pointing, try a dedicated silhouette for that gesture. This comparison remains open.
+The owner chose the rounded fist in the upper Original row and paused hand refinement to revisit tutorials later. The current preview uses that palm and short thumb, with a fitted lantern handle. Its hand selector retains the fingered comparison. The [five stages of the lift and gameplay measurements](../../../Gamedevelop/visual-cases/records/character-round-grip.md) document the checkpoint. An offline copy is at `~/Downloads/JamForge-SunnyCourier-20261205/圆拳存档/Lantern-Apprentice.html`.
