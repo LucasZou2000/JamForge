@@ -1,6 +1,6 @@
 # Source comparisons
 
-For an interaction with two independently triggered copies, examine how each source binds the same animation channels. These Three.js examples were read from the local r186 intake. The original press uses the r185 runtime recorded in its package lock.
+For an interaction with two independently triggered copies, examine how each source binds the same animation channels. These Three.js examples were read from the local r186 intake. The original ticket press uses the r185 runtime recorded in its package lock.
 
 | Intake and question | Observation and transfer limit | Pinned source |
 | --- | --- | --- |
@@ -10,14 +10,8 @@ For an interaction with two independently triggered copies, examine how each sou
 
 These HTML files carry the Three.js authors' MIT license. The A12 GLB credits Tomás Laulhé and modifications by Don McCurdy under CC0 1.0, SHA-256 `047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319`. All example geometry, the clip and the captured press images here are original. The Three.js runtime and Playwright are obtained through the example's lockfile. [Three.js license](https://github.com/mrdoob/three.js/blob/r186/LICENSE) · [RobotExpressive model notice](https://github.com/mrdoob/three.js/blob/r186/examples/models/gltf/RobotExpressive/README.md)
 
-## Comparing imported walk clips
+## Imported walk clips and sprite timing
 
-The local comparison read the first and last VEC3 samples from the glTF `translation` channel on the node named `root` and the last input timestamp. Deltas below are in that node's authored parent coordinates. A bind-pose and contact check on the target character still determines retargeting fit.
+The Quaternius Standard and KayKit Medium walk clips were sampled in their root's authored parent frame using the last and first VEC3 samples. The source-measurement case includes the GLB members, endpoint table, license ledger and a Python probe for both original archives. [Root motion measurements and replay](../records/motion-root-ownership.md)
 
-| Intake | GLB and walk clip | Observed root track |
-| --- | --- | --- |
-| A01, Quaternius Universal Animation Library Standard | `Unreal-Godot/UAL1_Standard.glb`, `Walk_Loop` | 41 keys, 1.333 s, endpoint delta (0, 0, 0). |
-| A01, same archive and clip | `Unreal-Godot/UAL1_Standard_RM.glb`, `Walk_Loop` | 41 keys, 1.333 s, endpoint delta (0, 0, +1.30). |
-| A02, KayKit Character Animations Free 1.1 | `Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb`, `Walking_A` | 2 root keys, 1.067 s, endpoint delta (0, 0, 0). Its hips use a separate 33-key translation track. |
-
-The original A01 ZIP has SHA-256 `cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724` and the original A02 ZIP has SHA-256 `65882f31f905ad2e953819648a59287cdeab8f623908d5ef701971d3758be20f`. The respective archive licenses credit Quaternius and Kay Lousberg and identify CC0 1.0. The Skill ships these observations and source links. [Quaternius Standard release](https://quaternius.itch.io/universal-animation-library) · [KayKit Free 1.1 release](https://kaylousberg.itch.io/kaykit-character-animations)
+For V13's 18-frame FireBlast, a 15 fps timeline selected frame four at 0.2 s for both 30 and 60 simulation updates per second. Advancing once per update selected frames seven and thirteen at the same elapsed time. This was a timing comparison on one fire strip. The full source collection contains the third-party frames. The survey records the named members, permissions, harness and matched 0.2 s render. [Appearance source and replay](../../../Docs/Work/visual-survey/appearance.md) · [Capture script](../../../Docs/Work/visual-survey/appearance-probe.mjs)

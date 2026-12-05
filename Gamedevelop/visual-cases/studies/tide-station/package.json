@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "preview": "python3 serve.py",
-    "capture": "node ../../scripts/capture.mjs views.json"
+    "capture": "node capture.mjs views.json"
   },
   "dependencies": {
     "three": "0.185.0"

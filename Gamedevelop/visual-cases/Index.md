@@ -1,6 +1,6 @@
 # Portable visual case library
 
-Choose a symptom below or search in English or Chinese. Read the case before opening a source pack. Six original browser experiments run from this folder. A seventh experiment measures original asset files with Python. Companion records point to the independent animation, building and spatial-batch fixtures.
+Choose a symptom below or search in English or Chinese. The library contains six small browser comparisons, a Python root-motion probe, and editable studies of a tide station, a ticket press and spatially batched beacons. Each record identifies its source, evidence and replay requirements. The whole-map game has its own package.
 
 | Case | Use when |
 | --- | --- |
@@ -12,6 +12,9 @@ Choose a symptom below or search in English or Chinese. Read the case before ope
 | [render-repeated-posts](records/render-repeated-posts.md) | Many copies of one mesh each cost a draw call. |
 | [render-spatial-batches](records/render-spatial-batches.md) | An empty view submits every instance because the global bound remains visible. |
 | [kit-open-threshold](records/kit-open-threshold.md) | A modular opening needs proof at body scale after assembly. |
+| [model-interior-sightlines](records/model-interior-sightlines.md) | A roofed room hides its fittings or exit, or an isolated building loses contact after placement. |
+| [model-cutaway-occlusion](records/model-cutaway-occlusion.md) | A cutaway beam conceals the bench or label being inspected. This field trial keeps its final image. |
+| [world-gdd-route](records/world-gdd-route.md) | A delivery brief needs a blockout, a return landmark and a contract for the building kit. |
 | [motion-press-contact](records/motion-press-contact.md) | Interacting with one prop moves its neighbour or misses contact. |
 | [motion-rig-compatibility](records/motion-rig-compatibility.md) | The feet move correctly but an attached prop or garment fails on another actor. |
 | [model-export-anchors](records/model-export-anchors.md) | An optimized car loses wheel sockets or reverses the chase camera. |
@@ -33,15 +36,18 @@ The first two queries retrieve the return-sightline and repeated-post cases. The
 
 ## Run one comparison
 
-Use the working directory for the replay you need. ZIP paths are relative to the folder where you extract the named archive.
+Start in `Gamedevelop/visual-cases/` in the checkout or extract `visual-cases.zip` and enter `visual-cases/`. Choose the directory for the study. Each browser study installs its own locked dependencies with `npm ci`.
 
-| Replay | From the JamForge checkout | From an exported ZIP |
+| Replay | Working directory | Entry point |
 | --- | --- | --- |
-| Case search, browser lab and root-motion probe | `Gamedevelop/visual-cases/` | Extract `visual-cases.zip` and enter `visual-cases/`. The root-motion probe also reads the two original animation ZIPs named in its case. |
-| Building kit and whole-map route | `Gamedevelop/examples/ochre-fold/` | Extract `ochre-fold.zip` and enter `ochre-fold/`. The kit inspector and game share this directory. |
-| Independent ticket press | `Gamedevelop/skills/threejs-animation/assets/ticket-press/` | Extract `threejs-animation.zip` and enter `threejs-animation/assets/ticket-press/`. The Skill guidance is under `threejs-animation/references/`. |
+| Six browser comparisons | Library root | Interactive viewer and capture commands below |
+| [Tide station](records/model-interior-sightlines.md) | `studies/tide-station/` | Start `npm run preview`, then run `npm run capture -- NEW_DIRECTORY` in another shell in the same directory. |
+| [Ticket press](records/motion-press-contact.md) | `studies/ticket-press/` | Run `npm test` for contacts and independent playback, or `npm run capture` for the timed browser study. |
+| [Spatially batched beacons](records/render-spatial-batches.md) | `studies/beacons/` | Run `npm run capture -- NEW_DIRECTORY` for four cameras and three submission modes. |
+| [Root-motion probe](records/motion-root-ownership.md) | Library root | Pass the two original animation archives to `python3 lab/root_travel.py`. |
+| [Building kit and whole-map route](records/world-gdd-route.md) | `Gamedevelop/examples/ochre-fold/` in the checkout, or `ochre-fold/` from the separate `ochre-fold.zip` | Run `node inspect-kit.mjs` for the kit or `npm start` for the playable route after `npm ci`. |
 
-For the six browser comparisons, use the first row. With Node 18+ and npm, install the locked dependencies. For the interactive viewer, run a local server from this folder and open [the lab](http://127.0.0.1:8148/lab/). Choose a case, condition and camera. The nav refreshes the scene with an independent pose on each selection.
+For the six browser comparisons, use Node 18+ and npm. For the interactive viewer, run a local server from the library root and open the lab. Choose a case, condition and camera. The viewer refreshes the scene with an independent pose on each selection. [Local lab](http://127.0.0.1:8148/lab/)
 
 ```sh
 npm ci
@@ -56,8 +62,6 @@ npm run capture -- /tmp/visual-all-cases
 ```
 
 The [capture runner](lab/capture.mjs) saves full-size matched PNGs, a smaller labeled pair and measurements. Assertions verify the camera match, 640 × 360 drawing buffer, behaviors of each experiment, observed pixel changes and browser errors. The [nine captured pairs](evidence/results.json) include both directions on terrain and sightlines. The report pins the render-source hashes. The first lab milestone was `cbde81206c0890f5c523d1b4bda188d2541dc978`. The final sightline pair sets the eye exactly 1.62 m above the surface. Timings for lights and repeated geometry use a warmed 24-pose lateral traverse, 48 samples and a synchronous one-pixel readback. The stored result identifies the browser and software renderer. Re-run on the target machine to obtain its costs.
-
-The root-motion probe reads the two original CC0 packages named in its case. The press and building replays require their named companion package or the JamForge checkout. All case measurements, search data, browser reproductions and compact comparison images here remain readable after copying this folder alone.
 
 ## Source coverage
 

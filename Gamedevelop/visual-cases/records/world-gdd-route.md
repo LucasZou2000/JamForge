@@ -1,4 +1,6 @@
-# Worked example · Ochre Fold
+# Turn a delivery brief into a readable out-and-back route
+
+`world-gdd-route` · world · worked decision with a separately packaged playable example
 
 **GDD excerpt.** Pick up a route card inside a pottery dispatch room, follow the quarry cart track to a survey signal and return the signed card. The rising chalk cut should feel like part of the same working landscape. A newcomer must recognize the way back.
 
@@ -16,3 +18,9 @@
 **Early correction.** A centreline through the grey doorway cleared the body yet a lateral sample clipped the jamb on the curve. Extend the straight threshold approach before turning into the yard. Keep both the pass/fail measurement and a real first-person doorway image. A passing centreline cannot tell you whether the departing player actually sees the turn.
 
 **Comparison.** Freeze the terrain, seed, cameras and light. Change one family of repeated props from shared individual draws to instanced batches. Compare the crossing image and submissions at the same pose. A lower call count alone cannot predict a player's frame rate.
+
+## Replay and scope
+
+The Ochre Fold example contains the original JamForge blockout, building kit, game and captures. In the checkout enter `Gamedevelop/examples/ochre-fold/`, or extract the separate `ochre-fold.zip` and enter `ochre-fold/`. Run `npm ci` and `npm start`. Walk with WASD, turn with the arrow keys, and press E at the desk and signal. The [playable example](http://127.0.0.1:8146/) begins in the roofed dispatch office.
+
+The verified route covers 73.24 m in each direction and five room-to-road links. The source hash report binds the collision samples, the interaction sequence and the matched route views to the served files. Those checks establish clearance and visibility along this route. A first-time player's route choice still needs a playthrough. The brief-to-route workflow originated in revision `567d63620508b7380ef3b50f925879c98057a6a4`. [Route frames and controls](../../examples/ochre-fold/Review.md) · [Recorded comparisons](../../examples/ochre-fold/evidence/runs.json)
