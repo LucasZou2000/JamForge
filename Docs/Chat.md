@@ -4,7 +4,7 @@ Durable cross-session memory for agents. English entries, newest first. Read thi
 
 ## 2026-12-05 — Complete candidate review and external trial
 
-The owner requested a review of every visual candidate, including alternatives, with cross-Skill findings. Run separable work in parallel with the independently handed-off MiniMax trial. The [work index](Work/visual-survey/Index.md) tracks ownership and evidence.
+The owner requested a review of every visual candidate, including alternatives, with cross-Skill findings. Run separable work in parallel with the independently handed-off MiniMax trial. The [work index](Work/visual-survey/Index.md) records all 228 reviews and their evidence level. The current catalog includes a separate render profiling Skill. The [MiniMax test](../Gamedevelop/test/visual-suite-v2/prompt.md) pins the earlier three-Skill release so its outcomes can be evaluated against the version actually supplied.
 
 ## 2026-12-05 — Visual world production
 
