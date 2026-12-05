@@ -13,15 +13,20 @@ function masonry() {
   const buffers = new Map();
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
   const drum = new THREE.CylinderGeometry(1, 1, 1, 12, 1);
+  const roundWindow = new THREE.CylinderGeometry(1, 1, 1, 48, 1);
   const ball = new THREE.SphereGeometry(1, 14, 8);
   const transform = new THREE.Object3D();
   const p = new THREE.Vector3(), n = new THREE.Vector3(), normalMatrix = new THREE.Matrix3();
   const tint = new THREE.Color();
   const up = new THREE.Vector3(0, 1, 0);
 
+  function batch(glow) {
+    if (!buffers.has(glow)) buffers.set(glow, { pos: [], norm: [], rgb: [], index: [] });
+    return buffers.get(glow);
+  }
+
   function add(geometry, xyz, scale, orientation, hex, glow = false) {
-    let data = buffers.get(glow);
-    if (!data) buffers.set(glow, data = { pos: [], norm: [], rgb: [], index: [] });
+    const data = batch(glow);
     transform.position.fromArray(xyz);
     transform.scale.fromArray(scale);
     if (orientation.isQuaternion) transform.quaternion.copy(orientation);
@@ -56,15 +61,22 @@ function masonry() {
     const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
     const length = start.distanceTo(end), center = start.clone().lerp(end, 0.5);
     const q = new THREE.Quaternion().setFromUnitVectors(up, end.sub(start).normalize());
-    add(square ? unitBox : drum, center.toArray(), [radius, length, radius], q, color);
+    const tube = radius > .45 ? roundWindow : drum;
+    add(square ? unitBox : tube, center.toArray(), [radius, length, radius], q, color);
   }
   function sheet(a, b, c, d, color) {
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3));
-    geometry.setIndex([0, 1, 2, 0, 2, 3]);
-    geometry.computeVertexNormals();
-    add(geometry, zero, [1, 1, 1], zero, color);
-    geometry.dispose();
+    const data = batch(false), start = data.pos.length / 3;
+    // Cross the diagonals to average both triangle normals on the shallow tile pans.
+    p.set(c[0] - a[0], c[1] - a[1], c[2] - a[2]);
+    n.set(d[0] - b[0], d[1] - b[1], d[2] - b[2]);
+    p.cross(n).normalize();
+    tint.setHex(color);
+    for (const vertex of [a, b, c, d]) {
+      data.pos.push(...vertex);
+      data.norm.push(p.x, p.y, p.z);
+      data.rgb.push(tint.r, tint.g, tint.b);
+    }
+    data.index.push(start, start + 1, start + 2, start, start + 2, start + 3);
   }
   function finish() {
     const group = new THREE.Group();
@@ -85,7 +97,7 @@ function masonry() {
       mesh.receiveShadow = !glow;
       group.add(mesh);
     }
-    unitBox.dispose(); drum.dispose(); ball.dispose();
+    unitBox.dispose(); drum.dispose(); roundWindow.dispose(); ball.dispose();
     return group;
   }
   return { box, sphere, rod, sheet, finish };
@@ -178,7 +190,7 @@ function lantern(b, x, y, z) {
   b.rod([x, 2.43, z], [x, y + .3, z], .014, C.ink);
   b.sphere(x, y, z, .19, .285, .19, 0xffc77c, [0, 0, 0], true);
   for (const t of [-.76, -.4, 0, .4, .76]) {
-    const r = Math.sqrt(1 - t * t) * .191;
+    const r = Math.sqrt(1 - t * t) * .202;
     b.rod([x, y + .28 * t, z], [x, y + .28 * t + .012, z], r, 0xc78e5b);
   }
   for (const sign of [-1, 1]) {
@@ -267,8 +279,14 @@ function facade(b) {
   box(0, .469, 0, 5.33, .043, 3.39, C.cedar);
   box(0, 1.49, -.92, 5.22, 1.99, .075, 0x8e6149);
   box(0, 1.64, -.85, 3.94, .049, .28, C.cedarLight);
-  box(.88, .87, -.24, 2.97, .72, .31, C.beam);
-  box(.88, 1.245, -.23, 3.04, .074, .42, C.cedarLight);
+  box(.88, .807, .53, 2.97, .62, .31, C.beam);
+  box(.88, 1.145, .54, 3.04, .076, .42, C.cedarLight);
+  // Tins sit at the front of the serving counter and remain visible under the split curtain.
+  for (const [x, color, h] of [[.04, 0x839e8f, .22], [.29, 0xcb9268, .19], [.54, 0xb5bfa0, .205]]) {
+    rod([x, 1.18, .62], [x, 1.18 + h, .62], .086, color);
+    rod([x, 1.18 + h, .62], [x, 1.204 + h, .62], .09, C.brass);
+    box(x, 1.26, .707, .068, .071, .012, C.ivory);
+  }
   for (const x of [-.57, -.22, .12, 1.30, 1.89]) {
     sphere(x, 1.75, -.82, .073, .089, .062, x > 0 ? 0xcbd8bc : 0x829a7d);
   }
