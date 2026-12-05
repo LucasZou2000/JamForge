@@ -454,7 +454,7 @@
   {
     "id": "character-joint-weights",
     "area": "modeling",
-    "title": "Shape a skinned character joint and verify the bend in its bind pose",
+    "title": "Shape a skinned character joint and verify the bend against its bind pose",
     "symptoms": "A sculpted character looks right at rest but the elbow collapses, tears or bends like rigid tubes when posed. Inspect topology loops, skin weights, bones and bind matrices under a controlled bend.",
     "aliases": [
       "skinning",

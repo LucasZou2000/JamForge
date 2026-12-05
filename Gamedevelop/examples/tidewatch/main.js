@@ -61,9 +61,12 @@ sky.frustumCulled = false;
 scene.add(sky);
 const world = createWorld(scene);
 const storageKey = 'jamforge.tidewatch.v1';
+let checkpoint = null;
+let saveConflict = false;
 let saved = null;
 try {
-  saved = JSON.parse(localStorage.getItem(storageKey));
+  checkpoint = localStorage.getItem(storageKey);
+  saved = JSON.parse(checkpoint);
 } catch {}
 const game = createGame(world.canStand.bind(world), saved);
 const player = createActor('player'),
@@ -167,8 +170,16 @@ function emit(effect) {
   sparks.push({ mesh, age: 0, type: effect.type });
 }
 function save() {
+  if (saveConflict) return;
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ ...game.save(), cameraYaw: yaw }));
+    if (localStorage.getItem(storageKey) !== checkpoint) {
+      saveConflict = true;
+      return;
+    }
+    const next = JSON.stringify({ ...game.save(), cameraYaw: yaw });
+    if (next === checkpoint) return;
+    localStorage.setItem(storageKey, next);
+    checkpoint = next;
   } catch {}
 }
 let yaw = Number.isFinite(saved?.cameraYaw) ? saved.cameraYaw : 0,
@@ -242,6 +253,7 @@ const hud = createHUD(document.querySelector('#hud'), perform);
 function refreshUI() {
   const snapshot = game.snapshot(yaw);
   setRange(snapshot.viewDistance);
+  if (saveConflict) snapshot.message = '其他页面已保存进度 · 刷新此页以继续存档';
   hud.render(snapshot);
 }
 const keys = new Set();

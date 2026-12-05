@@ -9,7 +9,10 @@ const ui = createHUD(document.getElementById('hud'), (action) => game.act(action
 const renderHud = () => ui.render(game.snapshot(cameraYaw));
 renderHud();
 // Call renderHud after an action or from the game's presentation tick.
-window.addEventListener('pagehide', () => ui.destroy(), { once: true });
+// In a component, call ui.destroy() when its viewport is removed.
+window.addEventListener('pagehide', (event) => {
+  if (!event.persisted) ui.destroy();
+});
 ```
 
 | Snapshot fields | Meaning |

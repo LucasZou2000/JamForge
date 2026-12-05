@@ -56,6 +56,13 @@ try {
   page.on('console', (m) => {
     if (m.type() === 'error') errors.push(m.text());
   });
+  async function ensureReady(tab) {
+    try {
+      await tab.waitForSelector('#play[data-ready="true"]');
+    } catch (e) {
+      throw new Error('Game startup failed: ' + await tab.locator('#boot').textContent() + ' / ' + errors.join(' | '), { cause: e });
+    }
+  }
   const initialBodies = new Map();
   function recordResponse(response) {
     const pathname = new URL(response.url()).pathname;
@@ -64,7 +71,7 @@ try {
   }
   page.on('response', recordResponse);
   await page.goto(url);
-  await page.waitForSelector('#play[data-ready="true"]');
+  await ensureReady(page);
   page.off('response', recordResponse);
   for (const file of Object.keys(pins)) assert.equal(await initialBodies.get(file), pins[file], file);
   assert.equal(await page.evaluate(() => typeof window.tidewatchReview), 'undefined');
@@ -72,7 +79,7 @@ try {
   await page.goto('about:blank');
   await page.clock.install({ time: new Date('2026-12-05T00:00:00Z') });
   await page.goto(url + '?review');
-  await page.waitForSelector('#play[data-ready="true"]');
+  await ensureReady(page);
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 400)));
   const probe = () => page.evaluate(() => window.tidewatchReview());
   const step = (ms = 120) => page.clock.fastForward(ms);
@@ -229,7 +236,7 @@ try {
   await page.screenshot({ path: join(out, 'return.jpg'), type: 'jpeg', quality: 88 });
   await page.clock.resume();
   await page.reload();
-  await page.waitForSelector('#play[data-ready="true"]');
+  await ensureReady(page);
   await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 400)));
   assert.equal((await record('restore after reload')).state.quest, 'complete');
   await turnTo(0);
@@ -251,6 +258,20 @@ try {
   assert.equal(revived.state.dead, false);
   assert.equal(revived.state.zone, '潮望城');
   assert.equal(revived.state.quest, 'complete');
+  // Two ordinary tabs share the slot. A stale tab closing must preserve the newer checkpoint.
+  const shared = await browser.newContext();
+  const activePage = await shared.newPage();
+  const stalePage = await shared.newPage();
+  await activePage.goto(url);
+  await ensureReady(activePage);
+  await stalePage.goto(url);
+  await ensureReady(stalePage);
+  await activePage.keyboard.press('v');
+  const savedRange = (tab) => tab.evaluate(() => JSON.parse(localStorage.getItem('jamforge.tidewatch.v1')).viewDistance);
+  assert.equal(await savedRange(activePage), 145);
+  await stalePage.goto('about:blank');
+  assert.equal(await savedRange(activePage), 145);
+  await shared.close();
   let offline = null;
   if (process.argv[3]) {
     const mobile = await browser.newContext({
@@ -266,14 +287,14 @@ try {
     handset.on('pageerror', (e) => errors.push(String(e)));
     const file = pathToFileURL(resolve(process.argv[3])).href;
     await handset.goto(file);
-    await handset.waitForSelector('#play[data-ready="true"]');
+    await ensureReady(handset);
     await handset.screenshot({ path: join(out, 'phone.jpg'), type: 'jpeg', quality: 86 });
     await handset.locator('button[data-action="journal"]').first().tap();
     await handset.locator('.tw-paper-actions [data-part="primary"]').tap();
     await handset.goto('about:blank');
     await handset.clock.install();
     await handset.goto(file + '?review');
-    await handset.waitForSelector('#play[data-ready="true"]');
+    await ensureReady(handset);
     await handset.clock.pauseAt(new Date(await handset.evaluate(() => Date.now() + 400)));
     const box = await handset.locator('#stick').boundingBox();
     assert.ok(box);
@@ -329,6 +350,7 @@ try {
         mode: 'normal public keyboard controls; review clock drives display time; software WebGL; no frame-time claim',
         skinned: initial.skinned,
         trace,
+        staleTabPreservedSave: true,
         servedSha256: pins,
         offline,
         errors,
