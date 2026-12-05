@@ -86,6 +86,18 @@ const finishPicture = /* glsl */`
                mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y) - 0.5;
   }
 
+  // Pigment settles on the darker side of a painted boundary, including a
+  // roof joint or window lattice whose depth barely changes.
+  float pigmentEdge(vec3 center) {
+    vec2 dx = vec2(pixel.x, 0.0);
+    vec2 dy = vec2(0.0, pixel.y);
+    vec3 around = 0.25 * (texture2D(picture, uvScreen + dx).rgb + texture2D(picture, uvScreen - dx).rgb
+                        + texture2D(picture, uvScreen + dy).rgb + texture2D(picture, uvScreen - dy).rgb);
+    vec3 weights = vec3(0.2126, 0.7152, 0.0722);
+    float value = dot(center, weights);
+    return smoothstep(0.10, 0.72, dot(around - center, weights) / (value + 0.055));
+  }
+
   void main() {
     vec4 source = texture2D(picture, uvScreen);
     float sky = step(0.999999, texture2D(depthMap, uvScreen).x);
@@ -105,9 +117,11 @@ const finishPicture = /* glsl */`
       float sun = smoothstep(0.20, 0.88, value);
 
       // Preserve local material colours through the warm light and lavender shade.
-      c = mix(vec3(value), c, mix(1.115, 0.94, paper));
-      c *= mix(vec3(0.96, 0.99, 1.09), vec3(1.065, 1.018, 0.91), sun);
-      c += shadow * mix(vec3(0.012, 0.016, 0.030), vec3(0.031, 0.022, 0.051), paper);
+      c = mix(vec3(value), c, mix(1.18, 0.89, paper));
+      float clearContrast = mix(0.68, 1.045, smoothstep(0.035, 0.60, value));
+      c *= mix(clearContrast, 1.0, paper);
+      c *= mix(vec3(0.93, 0.99, 1.10), vec3(1.045, 1.018, 0.975), sun);
+      c += shadow * mix(vec3(0.004, 0.008, 0.019), vec3(0.035, 0.022, 0.055), paper);
 
       // Shallow tonal shelves in paint. Keep sky gradients continuous.
       float tone = sqrt(max(value, 0.0));
@@ -117,15 +131,16 @@ const finishPicture = /* glsl */`
       c *= 1.0 + (shaped - tone) * mix(0.64, 1.28, paper) * (1.0 - sky);
 
       float edge = contour();
-      vec3 ink = c * vec3(0.40, 0.42, 0.49) + vec3(0.006, 0.008, 0.014);
-      c = mix(c, ink, edge * mix(0.42, 0.59, paper));
+      vec3 ink = c * vec3(0.29, 0.34, 0.42) + vec3(0.004, 0.007, 0.014);
+      c = mix(c, ink, edge * mix(0.53, 0.60, paper));
       if (paper > 0.5) {
         vec2 sheet = gl_FragCoord.xy / density;
         float tooth = hash(floor(sheet)) - 0.5;
         float fibre = mottling(sheet * vec2(0.17, 0.48));
         float wash = mottling(sheet * 0.035);
-        c = c * vec3(1.012, 0.986, 0.94) + vec3(0.013, 0.008, 0.003);
-        c += (0.011 * tooth + 0.019 * fibre + 0.024 * wash) * (0.22 + 0.78 * sqrt(max(value, 0.0)));
+        c = c * vec3(1.012, 0.956, 0.887) + vec3(0.037, 0.016, 0.014);
+        c = mix(c, c * vec3(0.45, 0.41, 0.53), 0.55 * pigmentEdge(source.rgb));
+        c += (0.018 * tooth + 0.029 * fibre + 0.039 * wash) * (0.22 + 0.78 * sqrt(max(value, 0.0)));
       }
       gl_FragColor.rgb = clamp(c, 0.0, 1.0);
     }
