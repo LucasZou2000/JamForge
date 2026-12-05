@@ -94,6 +94,7 @@ if (output) {
     '/three.module.js':fileURLToPath(import.meta.resolve('three')),
     '/actors.js':path.join(directory,'actors.js'),
     '/actor-mesh.js':path.join(directory,'actor-mesh.js'),
+    '/actor-courier.js':path.join(directory,'actor-courier.js'),
     '/actor-beast.js':path.join(directory,'actor-beast.js'),
     '/actor-humanoid.js':path.join(directory,'actor-humanoid.js')
   };

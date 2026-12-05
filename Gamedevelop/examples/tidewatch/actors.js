@@ -10,17 +10,17 @@ function envelope(t, start, peak, hold, end) {
   return ease(t,start,peak) * (1-ease(t,hold,end));
 }
 
-function humanoidPose(rig, warden, state, elapsed, clock) {
+function humanoidPose(rig, warden, state, elapsed, clock, gaitPhase, gaitWeight) {
   const b = rig.named;
   const walking = state === 'walk';
-  const stride = walking ? Math.sin(elapsed*9.8) : 0;
-  const lift = walking ? 1-Math.cos(elapsed*19.6) : 0;
+  const stride = Math.sin(gaitPhase) * gaitWeight;
+  const lift = (1 - Math.cos(gaitPhase * 2)) * gaitWeight;
   const motionTime = state === 'dead' ? Math.min(elapsed,.65) : clock;
   const breath = Math.sin(motionTime*2.35);
   const wind = state === 'attack' ? envelope(elapsed,0,.095,.12,.23) : 0;
-  const cut = state === 'attack' ? envelope(elapsed,.09,.225,.27,.49) : 0;
-  const channel = state === 'cast' ? envelope(elapsed,0,.17,.27,.53) : 0;
-  const release = state === 'cast' ? envelope(elapsed,.20,.33,.42,.65) : 0;
+  const cut = state === 'attack' ? envelope(elapsed,.085,.205,.24,.411) : 0;
+  const channel = state === 'cast' ? envelope(elapsed,0,.125,.18,.335) : 0;
+  const release = state === 'cast' ? envelope(elapsed,.125,.245,.28,.418) : 0;
   const recoil = state === 'hit' ? envelope(elapsed,0,.06,.1,.32) : 0;
   const fall = state === 'dead' ? ease(elapsed,0,.65) : 0;
   b.Pelvis.position.copy(rig.rest.Pelvis);
@@ -30,7 +30,7 @@ function humanoidPose(rig, warden, state, elapsed, clock) {
   b.Chest.rotation.set(-.025*breath-.14*cut-.12*fall,-.11*stride+.28*wind-.34*cut+.1*release,-.1*channel+.09*recoil);
   b.Head.rotation.set(.025*breath+.1*lift-.06*cut+.16*recoil-.04*fall,
     .085*Math.sin(motionTime*.79)+.14*stride-.12*wind+.19*cut,-.045*channel-.12*fall);
-  b.Cape.rotation.set(-.05-.035*breath-.16*lift-.11*cut+.41*fall,.055*stride,-.035*stride);
+  b.Cape.rotation.set(-.05-.035*breath-.16*lift-.23*cut+.41*fall,.055*stride,-.035*stride);
   if (b.Braid) b.Braid.rotation.set(-.035-.10*lift-.09*recoil+.55*fall,.16*stride+.06*Math.sin(motionTime*1.5),.05*stride);
 
   for (const [s,side] of sides) {
@@ -41,13 +41,13 @@ function humanoidPose(rig, warden, state, elapsed, clock) {
     b['Foot.'+side].rotation.set(.037-.21*lead+.32*swing+.12*fall,0,0);
     const carrying = warden && s===1;
     const arm = b['Arm.'+side], elbow = b['Elbow.'+side], hand = b['Hand.'+side];
-    const reach = s===1 ? .91*cut-.21*wind : .14*wind-.26*cut;
+    const reach = s===1 ? 1.16*cut-.33*wind : .14*wind-.26*cut;
     const restArm = carrying ? (walking ? .35 : 0) : (s===1 ? -.10 : -.15);
     const restElbow = carrying ? (walking ? .43 : .018) : (warden ? .52 : (s===1 ? .22 : .32));
     arm.rotation.set(restArm+(carrying ? -.13 : -.42)*lead+.022*breath+reach+.48*channel+.9*release+.34*recoil+(s>0 ? .22 : .02)*fall,
       s*(-.11*channel-.16*release)+.13*cut,
       s*((carrying ? 0 : .023)+.32*channel+.24*release+.09*recoil+.35*fall)
-      +(s===1 ? .96*wind-.31*cut : -.18*cut));
+      +(s===1 ? 1.02*wind-.50*cut : -.18*cut));
     elbow.rotation.set(restElbow+.25*Math.max(0,-lead)+.23*wind+.12*cut+.8*channel-.2*release+.42*recoil+.18*fall,0,0);
     hand.rotation.set(.025*lead-.12*wind+.13*cut-.16*channel,0,s*.12*channel);
   }
@@ -124,7 +124,11 @@ export function createActor(kind) {
   const contacts=footContacts(rig,isBeast), scratch=new THREE.Vector3();
   let current = 'idle', elapsed = 0, clock = 0, transitioning = false, removed = false;
 
-  function update(dt, state = 'idle') {
+  // Resolved planar travel lets an action keep the locomotion layer while it occupies the torso.
+  // Standalone previews without a moving root can still sample the two-argument walk state.
+  let gaitPhase = 0;
+  let gaitSpeed = 0;
+  function update(dt, state = 'idle', travelMetres) {
     if (removed) return;
     if (!states.has(state)) state = 'idle';
     if (!Number.isFinite(dt) || dt < 0) dt = 0;
@@ -138,7 +142,23 @@ export function createActor(kind) {
     elapsed += dt;
     clock += dt;
     if (isBeast) beastPose(rig,state,elapsed,clock);
-    else humanoidPose(rig,kind === 'warden',state,elapsed,clock);
+    else {
+      let phase = elapsed * 9.8;
+      let weight = state === 'walk' ? 1 : 0;
+      if (kind === 'player') {
+        if (dt > 0) {
+          const supplied = Number.isFinite(travelMetres);
+          const distance = supplied ? Math.max(0, travelMetres) : weight * 4.1 * dt;
+          const step = state === 'dead' || distance > .13 + dt * 13 ? 0 : distance;
+          gaitPhase = (gaitPhase + step * Math.PI * 2 / 2.6) % (Math.PI * 2);
+          const speed = step / dt;
+          gaitSpeed += (speed - gaitSpeed) * (1 - Math.exp(-dt * 17));
+        }
+        phase = gaitPhase;
+        weight = state === 'dead' ? 0 : ease(gaitSpeed, 0, 4.1);
+      }
+      humanoidPose(rig,kind === 'warden',state,elapsed,clock,phase,weight);
+    }
     if (transitioning) {
       const progress = ease(elapsed,0,state === 'hit' ? .045 : .085);
       if (progress < 1) {

@@ -1,9 +1,10 @@
 import {MathUtils} from 'three';
+import {sculptCourier} from './actor-courier.js';
 import {Armature, Sculpt, blend} from './actor-mesh.js';
 
 const {smoothstep} = MathUtils;
 const ink = '#172b39', boot = '#563d38', edge = '#efc870', brass = '#b67a38';
-const tide = '#2aa7a4', pale = '#b9e5cc', coral = '#ce653d';
+const tide = '#2aa7a4', pale = '#b9e5cc';
 const front = [0,0,-1], back = [0,0,1];
 
 function armature(warden) {
@@ -32,15 +33,15 @@ function torsoSkin(p) {
   return blend('Spine','Chest',smoothstep(p.y,1.19,1.39));
 }
 
-function limbs(mesh, warden, s, side) {
-  const ax = warden ? .285 : .26;
+function wardenLimbs(mesh, s, side) {
+  const ax = .285;
   const arm = 'Arm.'+side, elbow = 'Elbow.'+side, hand = 'Hand.'+side;
   const thigh = 'Thigh.'+side, knee = 'Knee.'+side, foot = 'Foot.'+side;
-  const trouser = warden ? '#39495b' : '#395665';
+  const trouser = '#39495b';
   const skin = p => blend(elbow,arm,smoothstep(p.y,1.069,1.222));
   const legSkin = p => blend(knee,thigh,smoothstep(p.y,.38,.53));
-  const sleeve = warden ? '#24495b' : '#315f69';
-  const leather = warden ? '#62483a' : boot;
+  const sleeve = '#24495b';
+  const leather = '#62483a';
   mesh.lathe([
     [.22,.061,.066,s*.147,.012],[.315,.083,.081,s*.148,.021],
     [.398,.082,.079,s*.148,0],[.432,.08,.084,s*.148,-.009],
@@ -57,12 +58,12 @@ function limbs(mesh, warden, s, side) {
   mesh.lathe([[0,.093,.149,s*.147,-.058],[.016,.106,.18,s*.147,-.069],
     [.041,.106,.177,s*.147,-.069]],ink,foot);
   mesh.lathe([[.317,.087,.088,s*.147,.012],[.338,.098,.096,s*.147,.009],
-    [.369,.093,.09,s*.147,.005]],warden ? brass : '#ae7048',knee);
+    [.369,.093,.09,s*.147,.005]],brass,knee);
   mesh.plate([[s*.147,.35,-.09],[s*.203,.298,-.069],[s*.186,.16,-.076],
     [s*.146,.122,-.092],[s*.114,.178,-.079],[s*.1,.282,-.07]],front,.021,
-  warden ? '#66838a' : '#8c5941',knee);
+  '#66838a',knee);
   mesh.lathe([[.459,.086,.092,s*.147,-.015],[.479,.093,.098,s*.147,-.014],
-    [.502,.093,.096,s*.146,-.01]],warden ? '#626e70' : '#70857c',legSkin,{sides:12});
+    [.502,.093,.096,s*.146,-.01]],'#626e70',legSkin,{sides:12});
   mesh.sweep([[s*.111,.247,-.076,.012],[s*.145,.233,-.087,.011],
     [s*.19,.217,-.066,.01]],edge,knee,{sides:5});
 
@@ -78,40 +79,38 @@ function limbs(mesh, warden, s, side) {
     [1.056,.085,.086,s*(ax+.113),-.004],[1.087,.084,.085,s*(ax+.103),0]],
   leather,elbow);
   mesh.lathe([[1.055,.085,.086,s*(ax+.114),-.004],[1.074,.089,.091,s*(ax+.109),-.002],
-    [1.092,.084,.085,s*(ax+.102),0]],warden ? edge : brass,elbow);
-  mesh.oval([s*(ax+.147),.891,-.045],[.065,.09,.066],warden ? '#465667' : '#79513d',hand);
+    [1.092,.084,.085,s*(ax+.102),0]],edge,elbow);
+  mesh.oval([s*(ax+.147),.891,-.045],[.065,.09,.066],'#465667',hand);
   mesh.oval([s*(ax+.11),.886,-.086],[.03,.051,.035],leather,hand,8);
 
-  const pauldron = warden ? '#61818b' : (side === 'L' ? '#477b7a' : '#38686b');
-  const radius = warden ? .153 : (side === 'L' ? .146 : .123);
+  const pauldron = '#61818b';
+  const radius = .153;
   mesh.lathe([[1.347,radius,.117,s*(ax+.007),.004],[1.377,radius+.009,.137,s*(ax+.008),.002],
     [1.422,radius,.14,s*ax,0],[1.468,radius*.84,.115,s*(ax-.009),0],
     [1.492,radius*.5,.071,s*(ax-.025),0]],pauldron,arm,{sides:10});
   mesh.lathe([[1.353,radius+.003,.123,s*(ax+.008),.003],[1.37,radius+.013,.14,s*(ax+.008),.002],
     [1.382,radius+.007,.139,s*(ax+.007),.002]],edge,arm,{sides:10});
-  if (warden || side === 'L') {
-    // Overlapping lamellae extend from the shoulder and leave the elbow free.
-    for (const [dy,dz,scale] of [[.011,-.026,1],[.046,.051,.82]]) {
-      const h=1.32+dy, x=ax+.025;
-      mesh.plate([[s*(x-.036),h+.144,dz-.051],[s*(x+.048),h+.165,dz-.057],
-        [s*(x+.106*scale),h+.11,dz-.024],[s*(x+.149*scale),h+.014,dz+.045],
-        [s*(x+.096*scale),h-.029,dz+.075],[s*(x+.041),h+.028,dz+.055]],
-      [s,.2,.12],.022,warden ? '#72918e' : '#498883',arm);
-      mesh.sweep([[s*(x+.099*scale),h+.115,dz-.023,.008],[s*(x+.149*scale),h+.015,dz+.047,.009],
-        [s*(x+.095*scale),h-.028,dz+.078,.006]],edge,arm,{sides:6,across:[0,0,1]});
-    }
-    mesh.plate([[s*(ax-.055),1.465,-.075],[s*(ax+.046),1.46,-.09],
-      [s*(ax+.1),1.409,-.099],[s*(ax+.039),1.372,-.131],[s*(ax-.044),1.412,-.111]],
-    [s*.3,.25,-1],.018,warden ? '#8eaca6' : tide,arm);
+  // Overlapping lamellae extend from the shoulder and leave the elbow free.
+  for (const [dy,dz,scale] of [[.011,-.026,1],[.046,.051,.82]]) {
+    const h=1.32+dy, x=ax+.025;
+    mesh.plate([[s*(x-.036),h+.144,dz-.051],[s*(x+.048),h+.165,dz-.057],
+      [s*(x+.106*scale),h+.11,dz-.024],[s*(x+.149*scale),h+.014,dz+.045],
+      [s*(x+.096*scale),h-.029,dz+.075],[s*(x+.041),h+.028,dz+.055]],
+    [s,.2,.12],.022,'#72918e',arm);
+    mesh.sweep([[s*(x+.099*scale),h+.115,dz-.023,.008],[s*(x+.149*scale),h+.015,dz+.047,.009],
+      [s*(x+.095*scale),h-.028,dz+.078,.006]],edge,arm,{sides:6,across:[0,0,1]});
   }
+  mesh.plate([[s*(ax-.055),1.465,-.075],[s*(ax+.046),1.46,-.09],
+    [s*(ax+.1),1.409,-.099],[s*(ax+.039),1.372,-.131],[s*(ax-.044),1.412,-.111]],
+  [s*.3,.25,-1],.018,'#8eaca6',arm);
 }
 
-function cape(mesh, warden) {
-  const fabric = warden ? '#2c536b' : '#167d80';
+function wardenCape(mesh) {
+  const fabric = '#2c536b';
   const cloth = p => blend('Cape','Chest',smoothstep(p.y,1.19,1.43));
   // The two leaves overlap at the shoulders and part below the belt.
   for (const s of [-1,1]) {
-    const tip = warden ? .536 : (s < 0 ? .705 : .773);
+    const tip = .536;
     const leaf = [
       [s*.019,1.446,.115],[s*.199,1.444,.098],[s*.237,1.343,.123],
       [s*.189,1.032,.199],[s*.224,tip+.06,.248],[s*.119,tip,.26],
@@ -120,11 +119,11 @@ function cape(mesh, warden) {
     mesh.plate(leaf,back,.025,fabric,cloth);
     mesh.sweep([[s*.193,1.015,.205,.005,.009],[s*.219,tip+.067,.253,.005,.009],
       [s*.121,tip+.014,.266,.005,.009],[s*.074,tip+.089,.251,.004,.007]],
-    warden ? brass : pale,cloth,{sides:6,across:[0,0,1]});
+    brass,cloth,{sides:6,across:[0,0,1]});
   }
   mesh.plate([[-.134,1.46,.102],[.134,1.46,.102],[.217,1.375,.129],[.171,1.259,.166],
     [.077,1.104,.195],[0,1.065,.205],[-.077,1.104,.195],[-.171,1.259,.166],
-    [-.217,1.375,.129]],back,.023,warden ? '#315f73' : '#248b88',cloth);
+    [-.217,1.375,.129]],back,.023,'#315f73',cloth);
   const y = 1.267;
   const z = .203;
   // A compass rose with two rising wave wings reads from the follow camera.
@@ -136,12 +135,12 @@ function cape(mesh, warden) {
   mesh.plate([[0,y+.078,z-.013],[.046,y+.005,z+.014],[0,y-.08,z+.017],
     [-.046,y+.005,z+.014]],back,.013,edge,cloth);
   mesh.plate([[0,y+.046,z+.007],[.022,y+.004,z+.032],[0,y-.044,z+.034],
-    [-.022,y+.004,z+.032]],back,.006,warden ? tide : '#cf663a',cloth);
+    [-.022,y+.004,z+.032]],back,.006,tide,cloth);
 }
 
-function jacket(mesh, warden) {
-  const widen = warden ? 1.08 : 1;
-  const cloth = warden ? '#294359' : '#277b80';
+function wardenJacket(mesh) {
+  const widen = 1.08;
+  const cloth = '#294359';
   mesh.lathe([
     [.735,.213*widen,.129],[.769,.238*widen,.142],[.916,.218*widen,.137],
     [1.027,.175*widen,.125],[1.105,.173*widen,.126],[1.214,.199*widen,.145],
@@ -151,61 +150,45 @@ function jacket(mesh, warden) {
     if (row < 2) p.y += .025*Math.cos(2*theta)+.018*Math.sin(theta);
   }});
   mesh.lathe([[.969,.192*widen,.143],[.982,.201*widen,.15],
-    [1.053,.188*widen,.139],[1.062,.181*widen,.135]],warden ? boot : coral,torsoSkin);
+    [1.053,.188*widen,.139],[1.062,.181*widen,.135]],boot,torsoSkin);
   mesh.plate([[-.074,1.049,-.136],[.06,1.048,-.136],[.064,.988,-.153],
     [0,.963,-.157],[-.073,.986,-.148]],front,.016,edge,torsoSkin);
   mesh.plate([[-.038,1.037,-.158],[.027,1.035,-.158],[.032,1.005,-.169],
     [-.005,.985,-.172],[-.042,1.01,-.164]],front,.006,'#28636a',torsoSkin);
-  const panel = warden ? '#546f79' : '#369396';
+  const panel = '#546f79';
   mesh.plate([[-.205,1.371,-.08],[-.133,1.444,-.074],[0,1.43,-.116],
     [.133,1.444,-.074],[.205,1.371,-.08],[.168,1.235,-.125],
     [0,1.114,-.149],[-.168,1.235,-.125]],front,.035,panel,torsoSkin);
   for (const s of [-1,1]) {
     mesh.plate([[s*.023,1.355,-.15],[s*.105,1.399,-.119],[s*.174,1.399,-.083],
-      [s*.12,1.344,-.134],[s*.047,1.309,-.159]],front,.008,warden ? edge : pale,'Chest');
+      [s*.12,1.344,-.134],[s*.047,1.309,-.159]],front,.008,edge,'Chest');
     mesh.plate([[s*.024,.968,-.148],[s*.178,.961,-.105],[s*.211,.764,-.088],
       [s*.129,.682,-.119],[s*.039,.75,-.155]],front,.01,panel,'Pelvis');
     mesh.plate([[s*.035,.779,-.161],[s*.124,.713,-.13],[s*.202,.785,-.096],
       [s*.206,.763,-.095],[s*.13,.681,-.127],[s*.04,.744,-.159]],front,.005,
-    warden ? brass : pale,'Pelvis');
+    brass,'Pelvis');
   }
-  if (warden) {
-    for (const [s,side] of [[1,'R'],[-1,'L']]) {
-      const flap = p => blend('Thigh.'+side,'Pelvis',smoothstep(p.y,.62,.96));
-      mesh.plate([[s*.032,.94,-.144],[s*.184,.943,-.106],[s*.22,.793,-.098],
-        [s*.209,.531,-.115],[s*.148,.46,-.146],[s*.055,.543,-.167]],
-      front,.018,'#32546a',flap);
-      mesh.sweep([[s*.207,.571,-.123,.006,.011],[s*.205,.531,-.123,.007,.011],
-        [s*.148,.471,-.152,.007,.011],[s*.059,.549,-.174,.006,.011]],
-      edge,flap,{sides:6,across:[0,0,1]});
-      mesh.plate([[s*.134,.684,-.159],[s*.163,.631,-.157],[s*.132,.568,-.173],
-        [s*.109,.625,-.174]],front,.006,brass,flap);
-    }
+  for (const [s,side] of [[1,'R'],[-1,'L']]) {
+    const flap = p => blend('Thigh.'+side,'Pelvis',smoothstep(p.y,.62,.96));
+    mesh.plate([[s*.032,.94,-.144],[s*.184,.943,-.106],[s*.22,.793,-.098],
+      [s*.209,.531,-.115],[s*.148,.46,-.146],[s*.055,.543,-.167]],
+    front,.018,'#32546a',flap);
+    mesh.sweep([[s*.207,.571,-.123,.006,.011],[s*.205,.531,-.123,.007,.011],
+      [s*.148,.471,-.152,.007,.011],[s*.059,.549,-.174,.006,.011]],
+    edge,flap,{sides:6,across:[0,0,1]});
+    mesh.plate([[s*.134,.684,-.159],[s*.163,.631,-.157],[s*.132,.568,-.173],
+      [s*.109,.625,-.174]],front,.006,brass,flap);
   }
-  if (!warden) {
-    mesh.sweep([[-.183,1.428,-.102,.043,.013],[-.105,1.343,-.16,.043,.013],
-      [.007,1.232,-.177,.042,.013],[.13,1.09,-.131,.041,.013],[.176,1.015,-.083,.042,.013]],
-    boot,torsoSkin,{sides:6,across:[1,0,0]});
-    mesh.oval([-.123,1.356,-.165],[.028,.027,.012],edge,'Chest',8);
-    mesh.oval([-.123,1.356,-.176],[.014,.014,.006],tide,'Chest',8);
-    mesh.oval([.182,.921,.053],[.084,.099,.075],'#9a6840','Pelvis');
-    mesh.plate([[.12,.973,.075],[.21,.98,.077],[.253,.952,.054],[.228,.918,.112],
-      [.166,.907,.13],[.12,.939,.102]],[.4,.15,1],.006,'#c18b4e','Pelvis');
-  }
-  cape(mesh,warden);
+  wardenCape(mesh);
   mesh.lathe([[1.424,.196,.127],[1.447,.21,.137],[1.484,.151,.12],
-    [1.518,.129,.106]],warden ? '#263c4a' : coral,'Chest');
-  if (!warden) {
-    mesh.sweep([[-.116,1.453,.099,.05,.024],[-.131,1.381,.137,.044,.02],
-      [-.111,1.316,.164,.032,.016],[-.155,1.26,.18,.009,.007]],'#e58446','Cape');
-  }
+    [1.518,.129,.106]],'#263c4a','Chest');
 }
 
-function face(mesh, warden) {
-  const skin = warden ? '#a66f51' : '#c98a65';
-  const shadow = warden ? '#794e42' : '#995846';
-  const hair = warden ? '#d6d4bb' : '#392d36';
-  const strand = warden ? '#a6b2ab' : '#664345';
+function wardenFace(mesh) {
+  const skin = '#a66f51';
+  const shadow = '#794e42';
+  const hair = '#d6d4bb';
+  const strand = '#a6b2ab';
   mesh.lathe([[1.461,.076,.068],[1.491,.08,.071],[1.565,.082,.072,0,-.012],
     [1.602,.088,.076,0,-.017]],skin,p => blend('Chest','Head',smoothstep(p.y,1.485,1.559)));
   mesh.lathe([[1.537,.061,.061,0,-.038],[1.565,.11,.099,0,-.038],
@@ -214,66 +197,40 @@ function face(mesh, warden) {
   for (const s of [-1,1]) {
     mesh.oval([s*.146,1.657,-.007],[.039,.06,.032],skin,'Head',8);
     mesh.oval([s*.163,1.659,-.031],[.02,.036,.011],shadow,'Head',8);
-    if (!warden) mesh.oval([s*.165,1.61,-.012],[.012,.018,.012],edge,'Head',8);
     const eyeY = 1.686;
     mesh.plate([[s*.028,eyeY,-.159],[s*.053,eyeY+.014,-.158],
       [s*.096,eyeY+.01,-.139],[s*.105,eyeY+.002,-.133],
       [s*.078,eyeY-.01,-.15],[s*.046,eyeY-.008,-.161]],front,.003,'#eee6cc','Head');
-    mesh.oval([s*.066,eyeY+.001,-.158],[.013,.013,.007],warden ? '#514735' : '#246165','Head',8);
+    mesh.oval([s*.066,eyeY+.001,-.158],[.013,.013,.007],'#514735','Head',8);
     mesh.oval([s*.066,eyeY+.002,-.164],[.0065,.009,.003],ink,'Head',6);
     mesh.sweep([[s*.027,eyeY+.025,-.163,.009],[s*.061,eyeY+.034,-.162,.012],
-      [s*.104,eyeY+.029,-.135,.006]],warden ? strand : hair,'Head',{sides:6});
+      [s*.104,eyeY+.029,-.135,.006]],strand,'Head',{sides:6});
   }
   mesh.plate([[-.018,1.688,-.16],[.015,1.688,-.16],[.03,1.637,-.167],
     [.009,1.625,-.175],[-.026,1.634,-.164]],front,.022,skin,'Head');
   mesh.sweep([[-.041,1.603,-.139,.004],[0,1.6,-.155,.006],[.04,1.604,-.14,.004]],
     '#884e45','Head',{sides:6});
-  if (warden) {
-    mesh.lathe([[1.477,.025,.034,0,-.081],[1.51,.083,.085,0,-.056],
-      [1.55,.123,.111,0,-.041],[1.585,.144,.122,0,-.034],[1.607,.133,.119,0,-.037]],
-    hair,'Head',{sides:12,shape(p,a,row) {if(row<3)p.y+=.012*Math.cos(3*a);}});
-    for (const s of [-1,1]) {
-      mesh.sweep([[s*.005,1.627,-.163,.019,.015],[s*.038,1.618,-.164,.022,.016],
-        [s*.072,1.61,-.149,.022,.014],[s*.106,1.616,-.131,.007,.008]],hair,'Head');
-      mesh.sweep([[s*.062,1.563,-.147,.02,.013],[s*.048,1.526,-.137,.017,.011],
-        [s*.024,1.491,-.124,.006,.005]],strand,'Head');
-    }
-    mesh.lathe([[1.72,.154,.143,0,-.001],[1.75,.172,.151],[1.813,.157,.144,0,.012],
-      [1.862,.103,.101,0,.022],[1.878,.035,.045,0,.025]],'#3d6571','Head');
-    mesh.lathe([[1.711,.153,.143,0,-.01],[1.725,.179,.162,0,-.012],
-      [1.744,.169,.153,0,-.004]],edge,'Head',{sides:14});
-    for (const s of [-1,1]) {
-      mesh.plate([[s*.086,1.752,-.144],[s*.132,1.798,-.107],[s*.164,1.811,-.04],
-        [s*.158,1.759,-.067],[s*.13,1.73,-.107]],front,.011,'#e5bd69','Head');
-      mesh.plate([[s*.113,1.771,.061],[s*.177,1.879,.109],[s*.182,1.913,.162],
-        [s*.122,1.884,.137],[s*.084,1.808,.092]],[s,.3,0],.013,pale,'Head');
-    }
-    mesh.plate([[0,1.833,-.1],[.043,1.76,-.145],[0,1.706,-.173],
-      [-.043,1.76,-.145]], front,.018,edge,'Head');
-  } else {
-    mesh.lathe([[1.696,.149,.135,0,.003],[1.735,.167,.152,0,.006],
-      [1.786,.168,.153,0,.012],[1.826,.138,.133,0,.022],[1.852,.076,.08,0,.028]],
-    hair,'Head',{sides:14,shape(p,a,row) {if(row<2)p.y-=.105*Math.max(0,Math.sin(a));}});
-    mesh.plate([[-.145,1.712,-.088],[-.106,1.791,-.128],[.048,1.831,-.12],
-      [.13,1.774,-.101],[.064,1.747,-.157],[-.035,1.725,-.171],[-.115,1.697,-.124]],
-    front,.016,hair,'Head');
-    mesh.sweep([[-.109,1.762,-.122,.007],[-.066,1.795,-.132,.012],
-      [-.013,1.811,-.144,.009],[.045,1.814,-.128,.003]],'#81544d','Head',{sides:6});
-    mesh.plate([[.017,1.814,-.13],[.071,1.815,-.111],[.147,1.757,-.084],
-      [.141,1.696,-.093],[.116,1.661,-.101],[.105,1.73,-.124]],
-    front,.012,strand,'Head');
-    mesh.sweep([[-.14,1.755,-.074,.027],[-.153,1.704,-.073,.03],
-      [-.135,1.628,-.065,.01]],hair,'Head');
-    mesh.sweep([[0,1.755,.115,.084,.072],[.016,1.723,.18,.085,.068],
-      [.031,1.678,.216,.059,.055]],strand,'Head');
-    mesh.sweep([[.024,1.707,.194,.069,.062],[.033,1.676,.216,.064,.061]],edge,'Head');
-    mesh.sweep([[.033,1.68,.216,.068,.058],[.048,1.616,.231,.071,.058],
-      [.041,1.557,.233,.062,.053],[.059,1.498,.23,.048,.047],
-      [.071,1.449,.237,.037,.033]],hair,'Braid');
-    mesh.sweep([[.064,1.47,.235,.04],[.073,1.448,.238,.04]],brass,'Braid');
-    mesh.sweep([[.073,1.449,.238,.039],[.086,1.409,.244,.036],
-      [.105,1.38,.249,.007]],strand,'Braid');
+  mesh.lathe([[1.477,.025,.034,0,-.081],[1.51,.083,.085,0,-.056],
+    [1.55,.123,.111,0,-.041],[1.585,.144,.122,0,-.034],[1.607,.133,.119,0,-.037]],
+  hair,'Head',{sides:12,shape(p,a,row) {if(row<3)p.y+=.012*Math.cos(3*a);}});
+  for (const s of [-1,1]) {
+    mesh.sweep([[s*.005,1.627,-.163,.019,.015],[s*.038,1.618,-.164,.022,.016],
+      [s*.072,1.61,-.149,.022,.014],[s*.106,1.616,-.131,.007,.008]],hair,'Head');
+    mesh.sweep([[s*.062,1.563,-.147,.02,.013],[s*.048,1.526,-.137,.017,.011],
+      [s*.024,1.491,-.124,.006,.005]],strand,'Head');
   }
+  mesh.lathe([[1.72,.154,.143,0,-.001],[1.75,.172,.151],[1.813,.157,.144,0,.012],
+    [1.862,.103,.101,0,.022],[1.878,.035,.045,0,.025]],'#3d6571','Head');
+  mesh.lathe([[1.711,.153,.143,0,-.01],[1.725,.179,.162,0,-.012],
+    [1.744,.169,.153,0,-.004]],edge,'Head',{sides:14});
+  for (const s of [-1,1]) {
+    mesh.plate([[s*.086,1.752,-.144],[s*.132,1.798,-.107],[s*.164,1.811,-.04],
+      [s*.158,1.759,-.067],[s*.13,1.73,-.107]],front,.011,'#e5bd69','Head');
+    mesh.plate([[s*.113,1.771,.061],[s*.177,1.879,.109],[s*.182,1.913,.162],
+      [s*.122,1.884,.137],[s*.084,1.808,.092]],[s,.3,0],.013,pale,'Head');
+  }
+  mesh.plate([[0,1.833,-.1],[.043,1.76,-.145],[0,1.706,-.173],
+    [-.043,1.76,-.145]], front,.018,edge,'Head');
 }
 
 function handGear(mesh, warden) {
@@ -311,9 +268,16 @@ function handGear(mesh, warden) {
 export function sculptHumanoid(warden) {
   const rig = armature(warden);
   const sculpt = new Sculpt(rig);
-  jacket(sculpt,warden);
-  for (const [s,side] of [[1,'R'],[-1,'L']]) limbs(sculpt,warden,s,side);
-  face(sculpt,warden);
+  let patch;
+  if (warden) {
+    wardenJacket(sculpt);
+    for (const [s,side] of [[1,'R'],[-1,'L']]) wardenLimbs(sculpt,s,side);
+    wardenFace(sculpt);
+  } else {
+    patch = sculptCourier(sculpt);
+  }
   handGear(sculpt,warden);
-  return {rig, mesh:sculpt.bind(warden ? 'Warden uniform and tide staff' : 'Courier coat and tideglass sabre')};
+  const mesh = sculpt.bind(warden ? 'Warden uniform and tide staff' : 'Harbor courier and tideglass sabre');
+  if (patch) mesh.geometry.userData.facePatch = patch;
+  return {rig, mesh};
 }
