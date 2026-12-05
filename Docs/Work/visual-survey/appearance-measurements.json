@@ -1,0 +1,423 @@
+{
+  "verifiedIDs": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06",
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F11",
+    "F12",
+    "F13",
+    "F14",
+    "F15"
+  ],
+  "materials": {
+    "M01": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "model": "sphere_gltf"
+    },
+    "M02": {
+      "colorSize": [
+        1024,
+        512
+      ],
+      "roughnessP05P50P95": [
+        114,
+        138,
+        184
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M03": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        248,
+        255
+      ]
+    },
+    "M04": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "swatchCount": 78
+    },
+    "M06": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        83,
+        88,
+        104
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M07": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        146,
+        183,
+        230
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M08": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        97,
+        104,
+        111
+      ],
+      "channels": [
+        "Color",
+        "Displacement",
+        "Metalness",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ],
+      "metalnessRange": [
+        255,
+        255
+      ]
+    },
+    "M09": {
+      "colorSize": [
+        1024,
+        512
+      ],
+      "roughnessP05P50P95": [
+        127,
+        129,
+        144
+      ],
+      "channels": [
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M10": {
+      "colorSize": [
+        1024,
+        512
+      ],
+      "roughnessP05P50P95": [
+        120,
+        151,
+        197
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M11": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        152,
+        170,
+        185
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M12": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        8,
+        21,
+        38
+      ],
+      "channels": [
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M13": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        147,
+        154,
+        161
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Opacity",
+        "Roughness"
+      ],
+      "opacityPixelsBelow128": 6792
+    },
+    "M14": {
+      "colorSize": [
+        1024,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        190,
+        202,
+        211
+      ],
+      "channels": [
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    },
+    "M15": {
+      "colorSize": [
+        512,
+        1024
+      ],
+      "roughnessP05P50P95": [
+        226,
+        233,
+        252
+      ],
+      "channels": [
+        "AmbientOcclusion",
+        "Color",
+        "Displacement",
+        "NormalDX",
+        "NormalGL",
+        "Roughness"
+      ]
+    }
+  },
+  "packing": {
+    "input": {
+      "glbBytes": 104636,
+      "sha256": "e55cec7720744af6bdee05f0716c032dabede9d173a3629fd8af7ec58447ce1d",
+      "sceneName": "vehicle-drag-racer",
+      "reachableMeshIdsByNamedNode": {
+        "vehicle-drag-racer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "wheel-fr": [
+          1
+        ],
+        "wheel-fl": [
+          2
+        ],
+        "wheel-br": [
+          3
+        ],
+        "wheel-bl": [
+          4
+        ]
+      },
+      "meshCount": 5,
+      "nodeCount": 5,
+      "triangles": 1084,
+      "namedNodes": [
+        "vehicle-drag-racer",
+        "wheel-fr",
+        "wheel-fl",
+        "wheel-br",
+        "wheel-bl"
+      ],
+      "images": [
+        "Textures/colormap.png"
+      ]
+    },
+    "externalImageBytes": 8706,
+    "default": {
+      "glbBytes": 32800,
+      "sha256": "ea55f692d648a39681587d21b1b874e0da43864b0be087aadb13365b6223b2ab",
+      "sceneName": "vehicle-drag-racer",
+      "reachableMeshIdsByNamedNode": {},
+      "meshCount": 1,
+      "nodeCount": 1,
+      "triangles": 1084,
+      "namedNodes": [],
+      "images": [
+        "embedded"
+      ]
+    },
+    "keepNamed": {
+      "glbBytes": 35700,
+      "sha256": "2f668fc755a112a7f387502db9a8723366300873516ae9efd4b67038b3c7bacc",
+      "sceneName": "vehicle-drag-racer",
+      "reachableMeshIdsByNamedNode": {
+        "vehicle-drag-racer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "wheel-fr": [
+          1
+        ],
+        "wheel-fl": [
+          2
+        ],
+        "wheel-br": [
+          3
+        ],
+        "wheel-bl": [
+          4
+        ]
+      },
+      "meshCount": 5,
+      "nodeCount": 10,
+      "triangles": 1084,
+      "namedNodes": [
+        "vehicle-drag-racer",
+        "wheel-fr",
+        "wheel-fl",
+        "wheel-br",
+        "wheel-bl"
+      ],
+      "images": [
+        "embedded"
+      ]
+    }
+  }
+}
