@@ -227,8 +227,8 @@ function cameraFrame(dt) {
     shadowZ = p.z;
   }
 }
-function perform(id) {
-  game.act(id);
+function perform(id, picked) {
+  game.act(id, picked);
   refreshUI();
   save();
 }
@@ -286,7 +286,7 @@ function pick(x, y) {
       return;
     }
     if (root === warden.root || shards.includes(root)) {
-      perform('interact');
+      perform('interact', root === warden.root ? WARDEN : game.mobs[shards.indexOf(root)]);
       return;
     }
   }

@@ -39,6 +39,10 @@ test('one receipt per drop and turn-in, including a reload between defeat and pi
   atWarden(game);
   game.act('interact');
   assertStage(game, 'available');
+  game.act('dismiss');
+  game.act('interact', game.mobs[0]);
+  assert.equal(game.snapshot(0).dialog, null);
+  game.act('interact', WARDEN);
   game.act('interact');
   assertStage(game, 'active');
   downMob(game, 0);
@@ -67,6 +71,10 @@ test('obstacles stop movement and ranged casts; unavailable heals and cooldowns 
   g.player.z = -30;
   g.act('burst');
   const hp = g.mobs[0].hp;
+  const loaded = createGame(clear, g.save());
+  loaded.act('burst');
+  assert.equal(loaded.mobs[0].hp, hp);
+  assert.ok(loaded.snapshot(0).skills.find((s) => s.id === 'burst').cooldown > 0);
   g.act('burst');
   assert.equal(g.mobs[0].hp, hp);
   const blocked = createGame((x, z) => z > -30 || z < -31);

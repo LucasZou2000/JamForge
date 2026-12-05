@@ -65,7 +65,8 @@ export function createGame(canStand, saved = null) {
         m.z = was.z;
       }
       m.drop = !m.hp && was.drop === true;
-      m.respawn = !m.hp && !m.drop ? 24 : 0;
+      m.respawn = !m.hp && !m.drop ? clamp(finite(was.respawn, 24), 0, 26) : 0;
+      m.attackIn = clamp(finite(was.attackIn, m.attackIn), 0, 1.65);
       if (!m.hp) m.fallen = 2;
     }
   }
@@ -78,7 +79,9 @@ export function createGame(canStand, saved = null) {
   let message = '',
     messageLeft = 0,
     revision = 0;
-  const cooldowns = Object.fromEntries(SKILLS.map((s) => [s.id, 0]));
+  const cooldowns = Object.fromEntries(SKILLS.map((s) => [
+    s.id, saved?.version === 1 ? clamp(finite(saved.cooldowns?.[s.id], 0), 0, s.total) : 0,
+  ]));
   const effects = [];
   function say(text) {
     message = text;
@@ -98,8 +101,11 @@ export function createGame(canStand, saved = null) {
   }
   function interactable() {
     const item = fragment();
-    if (item && distance(player, item) < 2.7) return item;
-    return distance(player, WARDEN) < 3.1 ? WARDEN : null;
+    return canInteract(item) ? item : canInteract(WARDEN) ? WARDEN : null;
+  }
+  function canInteract(object) {
+    if (object === WARDEN) return distance(player, WARDEN) < 3.1;
+    return object?.drop && distance(player, object) < 2.7;
   }
   function lineClear(a, b) {
     const steps = Math.ceil(distance(a, b) / 0.8);
@@ -123,7 +129,8 @@ export function createGame(canStand, saved = null) {
     player.xp += amount;
     let leveled = false;
     while (player.xp >= xpNext(player.level)) {
-      player.xp -= xpNext(player.level++);
+      player.xp -= xpNext(player.level);
+      player.level++;
       player.hp = maxHp(player.level);
       leveled = true;
     }
@@ -175,9 +182,8 @@ export function createGame(canStand, saved = null) {
     playerPose = id === 'strike' ? 'attack' : 'cast';
     changed();
   }
-  function interact() {
-    const nearby = interactable();
-    if (!nearby) {
+  function interact(nearby = interactable()) {
+    if (!canInteract(nearby)) {
       dialog = null;
       say('靠近守望官或掉落物再交互');
       return;
@@ -215,7 +221,7 @@ export function createGame(canStand, saved = null) {
     dialog = { title: '守望官', text, label, action: 'interact' };
     journal = false;
   }
-  function act(id) {
+  function act(id, picked) {
     if (id === 'view') {
       viewDistance = viewDistance === 55 ? 95 : viewDistance === 95 ? 145 : 55;
       changed();
@@ -245,7 +251,7 @@ export function createGame(canStand, saved = null) {
     }
     if (id === 'interact') {
       journal = false;
-      interact();
+      interact(picked);
       return;
     }
     if (dialog || journal) return;
@@ -342,7 +348,8 @@ export function createGame(canStand, saved = null) {
       version: 1,
       player: { ...player },
       viewDistance,
-      mobs: mobs.map(({ x, z, hp, drop }) => ({ x, z, hp, drop })),
+      cooldowns: { ...cooldowns },
+      mobs: mobs.map(({ x, z, hp, drop, respawn, attackIn }) => ({ x, z, hp, drop, respawn, attackIn })),
     };
   }
   return {
