@@ -25,6 +25,7 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | [model-export-anchors](records/model-export-anchors.md) | An optimized car loses wheel sockets or reverses the chase camera. |
 | [motion-root-ownership](records/motion-root-ownership.md) | A character slips or gains the walk distance twice. |
 | [character-joint-weights](records/character-joint-weights.md) | A sculpted joint deforms poorly when its rig bends. |
+| [render-coastal-garden-looks](records/render-coastal-garden-looks.md) | A stylized finish washes out the scene or fails to match the unprocessed view at the split. |
 
 ## Search by symptom
 

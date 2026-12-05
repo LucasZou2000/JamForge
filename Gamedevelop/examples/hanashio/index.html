@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#e5f0e4"><link rel="icon" href="data:,"><title>花汐茶寮 · 庭院光色实验</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="scene" aria-label="可环绕查看的春日海边茶寮"></canvas>
+<header><span class="seal" aria-hidden="true">花<br>汐</span><div><h1>花汐茶寮</h1><p>海边庭院 · 光色实验</p></div></header>
+<nav class="cameras" aria-label="镜头"><button data-view="island" aria-pressed="true">全景</button><button data-view="porch" aria-pressed="false">廊前</button><button data-view="bridge" aria-pressed="false">桥畔</button></nav>
+<div id="divide" hidden><span>原图</span><span id="split-look">晴绘</span></div>
+<footer><nav class="looks" aria-label="渲染风格"><button data-look="raw" aria-pressed="false">原图</button><button data-look="clear" aria-pressed="true">晴绘</button><button data-look="paper" aria-pressed="false">柔彩</button></nav><button id="split" aria-pressed="false">左右对照</button><button id="pause" aria-pressed="false" aria-label="暂停动画">暂停</button></footer>
+<p id="boot" role="status">正在打开庭院…</p>
+<script type="module">import('./main.js').catch(e=>{const n=document.querySelector('#boot');n.hidden=false;n.textContent='庭院无法显示 · '+e.message;console.error(e)})</script>
+</body></html>

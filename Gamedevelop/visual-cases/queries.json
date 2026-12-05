@@ -72,5 +72,7 @@
   ["sphere cast", "controls", null],
   ["coyote time", "camera", null],
   ["人物一屈肘就折成两截，蒙皮的权重怎么分", null, "character-joint-weights"],
-  ["character elbow pinches on a bend after weight painting", null, "character-joint-weights"]
+  ["character elbow pinches on a bend after weight painting", null, "character-joint-weights"],
+  ["后期渲染把庭院暗部洗白了，如何用分屏对照看卡通描边？", null, "render-coastal-garden-looks"],
+  ["matched raw and graded garden bloom in a single split screen", null, "render-coastal-garden-looks"]
 ]

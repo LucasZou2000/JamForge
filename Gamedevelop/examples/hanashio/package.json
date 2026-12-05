@@ -1,0 +1,17 @@
+{
+  "name": "jamforge-hanashio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8193 --bind 127.0.0.1",
+    "offline": "node offline.mjs",
+    "review": "node review.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2"
+  }
+}

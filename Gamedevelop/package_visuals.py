@@ -26,6 +26,8 @@ OPTIONAL_SOURCES = [
     "Gamedevelop/skills/threejs-render-profiling",
     "Gamedevelop/skills/threejs-character-sculpting",
     "Gamedevelop/examples/tidewatch",
+    "Gamedevelop/skills/threejs-stylized-rendering",
+    "Gamedevelop/examples/hanashio",
 ]
 LINK_OR_CODE = re.compile(
     r"""

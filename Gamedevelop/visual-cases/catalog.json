@@ -473,5 +473,26 @@
       "肘部拓扑",
       "权重渐变"
     ]
+  },
+  {
+    "id": "render-coastal-garden-looks",
+    "area": "rendering",
+    "title": "Compare a sunny garden finish and soft painted finish from one linear color buffer",
+    "symptoms": "Postprocessing changes the camera or lifts every shadow. Compare selective depth contours, display conversion, paper grain and local bloom in a Japanese seaside courtyard. Test both halves of a fixed-frame comparison.",
+    "aliases": [
+      "screen space finishing",
+      "matched raw and graded",
+      "toon shading",
+      "posterized shade",
+      "watercolor",
+      "后处理",
+      "后期渲染",
+      "三渲二",
+      "日式清新",
+      "分屏对照",
+      "柔彩插画",
+      "泛光晕染",
+      "卡通描边"
+    ]
   }
 ]
