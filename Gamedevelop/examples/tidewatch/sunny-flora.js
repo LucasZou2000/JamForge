@@ -52,6 +52,16 @@ function leaf(p, x, y, z, angle, length, width, droop, color) {
   }
 }
 
+// At route distance the leaf midrib is still useful, but its serrations are subpixel.
+function leafFar(p, x, y, z, angle, length, width, droop, color) {
+  const q = p.at(x, y, z, angle);
+  const tip = [0, droop, length],
+    left = [-width, length * 0.065, length * 0.42],
+    right = [width, length * 0.065, length * 0.42];
+  q.face([[0, 0, 0], left, tip], color);
+  q.face([[0, 0, 0], tip, right], blend(color, 0xd2dc86, 0.16));
+}
+
 // Each four-sepal floret lies tangent to its dome. Its outer corners turn up from
 // the small heart rather than following a flat billboard when the player circles it.
 function flower(p, x, y, z, yaw, tilt, radius, color) {
@@ -133,7 +143,48 @@ function mophead(p, x, y, z, radius, hue, rng) {
   }
 }
 
-export function makeHydrangea(p) {
+function hydrangeaFarHead(p, x, y, z, r, hue) {
+  const levels = [
+    [-0.38, 0.69],
+    [-0.1, 1.0],
+    [0.33, 0.87],
+    [0.6, 0.52],
+    [0.71, 0.14],
+  ];
+  p.rings(
+    x,
+    y,
+    z,
+    levels.map(([dy, radius]) => [r * dy, r * radius]),
+    9,
+    [blend(hue, 0x7975a8, 0.32), hue, blend(hue, 0xe8e6ff, 0.23), blend(hue, 0xe8e6ff, 0.34)],
+  );
+  // A handful of two-tone marks replaces individual sepals in the distant silhouette.
+  for (let i = 0; i < 9; i++) {
+    const angle = 2.39996 * i,
+      up = 0.12 + i / 12,
+      side = Math.sqrt(1 - up * up);
+    const q = p.at(
+      x + r * side * Math.cos(angle),
+      y + r * up * 0.69,
+      z + r * side * Math.sin(angle),
+      Math.PI / 2 - angle,
+    );
+    const width = r * 0.14;
+    q.face(
+      [
+        [-width, 0, 0],
+        [0, width, 0.02 * r],
+        [width, 0, 0],
+        [0, -width, -0.04 * r],
+      ],
+      blend(hue, 0xe8e6ff, 0.52),
+    );
+  }
+}
+
+function hydrangea(p, far) {
+  const drawLeaf = far ? leafFar : leaf;
   const rng = random(2207);
   const heads = [
     [-0.33, 0.48, 0.16, 0.24, 0x697fc9],
@@ -149,7 +200,7 @@ export function makeHydrangea(p) {
     const a = Math.atan2(x, z);
     for (let i = 0; i < 5; i++) {
       const f = i / 5;
-      leaf(
+      drawLeaf(
         p,
         x * 0.88,
         bend[1] + f * 0.14,
@@ -161,15 +212,24 @@ export function makeHydrangea(p) {
         blend(0x366b4d, 0x6f9b57, rng()),
       );
     }
-    leaf(p, x * 0.64, 0.18, z * 0.64, a + 0.25, 0.37, 0.14, -0.11, 0x418665);
-    leaf(p, x * 0.55, 0.12, z * 0.55, a + 1.8, 0.3, 0.13, -0.086, 0x559060);
-    mophead(p, x, y, z, r, hue, rng);
+    drawLeaf(p, x * 0.64, 0.18, z * 0.64, a + 0.25, 0.37, 0.14, -0.11, 0x418665);
+    drawLeaf(p, x * 0.55, 0.12, z * 0.55, a + 1.8, 0.3, 0.13, -0.086, 0x559060);
+    if (far) hydrangeaFarHead(p, x, y, z, r, hue);
+    else mophead(p, x, y, z, r, hue, rng);
   }
+}
+
+export function makeHydrangea(p) {
+  hydrangea(p, false);
+}
+
+export function makeHydrangeaFar(p) {
+  hydrangea(p, true);
 }
 
 // Lobed shelves follow the branch tips. Their lower edges sag and rise in different
 // places, preserving the opening underneath the main fork and the outer leaves.
-function leafClump(p, x, y, z, w, h, d, shade, rng) {
+function leafClump(p, x, y, z, w, h, d, shade, rng, far) {
   const lobes = 9,
     phase = rng();
   const loops = [[], [], []];
@@ -193,22 +253,30 @@ function leafClump(p, x, y, z, w, h, d, shade, rng) {
     bottom = [x, y - h * 0.45, z];
   for (let i = 0; i < lobes; i++) {
     const n = (i + 1) % lobes;
-    p.face([bottom, loops[0][i], loops[0][n]], shade);
-    for (let j = 0; j < 2; j++) {
-      p.face(
-        [loops[j][i], loops[j + 1][i], loops[j + 1][n], loops[j][n]],
-        blend(shade, 0x9abb60, (j ? 0.24 : 0.06) + rng() * 0.09),
-      );
+    const lower = blend(shade, 0x9abb60, 0.06 + rng() * 0.09);
+    const upper = blend(shade, 0x9abb60, 0.24 + rng() * 0.09);
+    const lit = blend(shade, 0xb0c477, 0.38 + rng() * 0.07);
+    if (far) {
+      // Retain the irregular perimeter and its exact seed across the change of detail.
+      const fringe = (q) => [x + (q[0] - x) * 1.075, q[1] - 0.025 * h, z + (q[2] - z) * 1.075];
+      const edge = fringe(loops[1][i]),
+        nextEdge = fringe(loops[1][n]);
+      p.face([bottom, edge, nextEdge], [shade, lower, lower]);
+      p.face([edge, roof, nextEdge], [upper, lit, upper]);
+    } else {
+      p.face([bottom, loops[0][i], loops[0][n]], shade);
+      p.face([loops[0][i], loops[1][i], loops[1][n], loops[0][n]], lower);
+      p.face([loops[1][i], loops[2][i], loops[2][n], loops[1][n]], upper);
+      p.face([loops[2][i], roof, loops[2][n]], lit);
     }
-    p.face([loops[2][i], roof, loops[2][n]], blend(shade, 0xb0c477, 0.38 + rng() * 0.07));
   }
 }
 
-function citrusCrown(p, x, y, z, w, h, d, seed) {
+function citrusCrown(p, x, y, z, w, h, d, seed, far) {
   const rng = random(seed);
   // Five to seven unequal rosettes follow each branch. Drooping sprays interrupt
   // the outside edge, keeping small apertures when adjacent branches overlap.
-  leafClump(p, x - w * 0.15, y + h * 0.11, z - d * 0.13, w * 0.82, h * 0.99, d * 0.82, 0x438359, rng);
+  leafClump(p, x - w * 0.15, y + h * 0.11, z - d * 0.13, w * 0.82, h * 0.99, d * 0.82, 0x438359, rng, far);
   const count = 6,
     phase = rng() * TAU;
   for (let i = 0; i < count; i++) {
@@ -220,22 +288,18 @@ function citrusCrown(p, x, y, z, w, h, d, seed) {
       ez = z + 0.61 * d * sa,
       ey = y + h * (rng() * 0.43 - 0.27);
     const shade = blend(0x397f59, 0x79a34e, rng() * 0.5);
-    leafClump(p, ex, ey, ez, w * 0.53 * k, h * 0.66 * k, d * 0.62 * k, shade, rng);
+    leafClump(p, ex, ey, ez, w * 0.53 * k, h * 0.66 * k, d * 0.62 * k, shade, rng, far);
     const tipX = ex + w * 0.31 * ca,
       tipZ = ez + d * 0.35 * sa,
       heading = Math.PI / 2 - a;
     for (let j = -1; j <= 1; j++) {
-      leaf(
-        p,
-        tipX,
-        ey + h * 0.07,
-        tipZ,
-        heading + 0.61 * j,
-        0.24 + 0.095 * rng(),
-        0.071,
-        -0.14 - 0.09 * rng(),
-        blend(0x4d9059, 0x98b467, 0.18 + 0.5 * rng()),
-      );
+      const length = 0.24 + 0.095 * rng(),
+        droop = -0.14 - 0.09 * rng(),
+        tint = blend(0x4d9059, 0x98b467, 0.18 + 0.5 * rng());
+      if (!far || j === 0) {
+        const drawLeaf = far ? leafFar : leaf;
+        drawLeaf(p, tipX, ey + h * 0.07, tipZ, heading + 0.61 * j, length, 0.071, droop, tint);
+      }
     }
   }
 }
@@ -263,7 +327,23 @@ function mandarin(p, x, y, z, r) {
   );
 }
 
-export function makeMikanTree(p) {
+function mandarinFar(p, x, y, z, r) {
+  const top = [x, y + r * 0.78, z],
+    bottom = [x, y - r * 0.8, z];
+  const rim = Array.from({ length: 6 }, (_, i) => [
+    x + 1.12 * r * Math.cos((i * TAU) / 6),
+    y,
+    z + 1.12 * r * Math.sin((i * TAU) / 6),
+  ]);
+  for (let i = 0; i < 6; i++) {
+    const j = (i + 1) % 6;
+    p.face([rim[i], top, rim[j]], 0xf6a038);
+    p.face([rim[i], rim[j], bottom], 0xe48a2e);
+  }
+}
+
+function mikan(p, far) {
+  const fruit = far ? mandarinFar : mandarin;
   const trunk = 0x795a45;
   bough(
     p,
@@ -275,7 +355,7 @@ export function makeMikanTree(p) {
       [-0.1, 2.3, -0.02, 0.077],
       [0.03, 3.14, -0.12, 0.024],
     ],
-    8,
+    far ? 5 : 8,
     trunk,
   );
   for (const [a, reach] of [
@@ -292,7 +372,7 @@ export function makeMikanTree(p) {
         [dx * 0.16, 0.1, dz * 0.14, 0.094],
         [dx * 0.055, 0.31, dz * 0.062, 0.066],
       ],
-      6,
+      far ? 4 : 6,
       trunk,
     );
   }
@@ -315,10 +395,10 @@ export function makeMikanTree(p) {
         [x * 0.89, y - 0.33, z, 0.055],
         [x, y + 0.05, z, 0.018],
       ],
-      6,
+      far ? 4 : 6,
       trunk,
     );
-    citrusCrown(p, x, y, z, w, h, d, 1931 + i * 71);
+    citrusCrown(p, x, y, z, w, h, d, 1931 + i * 71, far);
     const rng = random(304 + i * 7);
     for (let f = 0; f < 4; f++) {
       const a = i * 0.73 + f * 2.38,
@@ -334,12 +414,29 @@ export function makeMikanTree(p) {
         [fx - 0.045 * ca, fy + 0.2, fz - 0.045 * sa, 0.014],
         [fx, fy + size * 0.82, fz, 0.009],
       ];
-      bough(p, sprig, 4, 0x647a49);
-      mandarin(p, fx, fy, fz, size);
+      if (far) {
+        const [tx, ty, tz] = sprig[0];
+        p.face(
+          [
+            [tx - 0.012, ty, tz],
+            [tx + 0.012, ty, tz],
+            [fx, fy + size * 0.6, fz],
+          ],
+          0x647a49,
+        );
+      } else bough(p, sprig, 4, 0x647a49);
+      fruit(p, fx, fy, fz, size);
       if (f === i % 4) {
-        mandarin(p, fx + 0.12, fy + 0.09, fz - 0.045, size * 0.81);
-        leaf(p, fx, fy + 0.19, fz, Math.PI / 2 - a + 0.7, 0.17, 0.042, -0.11, 0x669656);
+        fruit(p, fx + 0.12, fy + 0.09, fz - 0.045, size * 0.81);
+        if (!far) leaf(p, fx, fy + 0.19, fz, Math.PI / 2 - a + 0.7, 0.17, 0.042, -0.11, 0x669656);
       }
     }
   }
+}
+
+export function makeMikanTree(p) {
+  mikan(p, false);
+}
+export function makeMikanTreeFar(p) {
+  mikan(p, true);
 }
