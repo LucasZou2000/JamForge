@@ -10,15 +10,15 @@
     "errors": [],
     "sourceSha256": {
       "index.html": "0c8a09e3381ce649231c6b67d2b7f01b164045013f1b1fcd64c2b8967e6373fd",
-      "main.js": "f31033f2716f357c358d3ea70b2f17973b9bcb8b042c9fda11ac4016f5646df7",
-      "land.js": "bfae1f19c544fececb9131e7d4a11dc826afd08c1e9b7731b5c802a2da9ecf8f",
+      "main.js": "b3f8a92da297c8ef08a1a1a52158645383910724118d1fd617e35fbd36ccf30d",
+      "land.js": "4fcc3c5ebd21edce41519043fd9ffd61aa77b1410c99eba0c0a1f0549022c821",
       "blockout.js": "fd158d2aae06956bf7393a3452cdd0d6498659ae8609c652ca99f255d42bc2b6",
       "settlement.js": "95df1ae56c304886ee33a8c00b06894aac05dba8a56e74b9bae2c15bcd29fb43",
-      "landscape.js": "12710d845a102549045fb9de95386415853506c8151c34c062b73a03ce28d269",
+      "landscape.js": "2ebce12a542576abdc2887686793cb11018984e649e06d219758ce965718317a",
       "kit.js": "6a5cd4fb456c2f35cc41aa93bdd710fa2c11b1428abd0795e617118b2ea2792d",
       "node_modules/three/build/three.module.js": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
       "node_modules/three/build/three.core.js": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
-      "capture.mjs": "a3f1b84534c2251313d31056ed0259f11222ae817a7daf5b8c4f36a8a01532d3"
+      "capture.mjs": "f5cadece0603462367512ccb6db55bee8cdff66dd83f13098da8bfd5138f7942"
     },
     "signal": {
       "approaches": [
@@ -46,6 +46,10 @@
         "x": -24,
         "z": 8,
         "yaw": 0,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -54,6 +58,10 @@
         "x": -15,
         "z": 6.6,
         "yaw": -0.26,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -62,6 +70,10 @@
         "x": -15.7,
         "z": 20.9,
         "yaw": 3.02,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -70,6 +82,10 @@
         "x": -5.9,
         "z": 17.8,
         "yaw": 2.68,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -78,6 +94,10 @@
         "x": -28.9,
         "z": 18.1,
         "yaw": 1.94,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       }
@@ -106,6 +126,27 @@
       3
     ],
     "views": {
+      "workshopPath": {
+        "position": [
+          -1,
+          7.2,
+          8.5
+        ],
+        "quaternion": [
+          -0.10857521083867769,
+          0.8913483440385218,
+          0.30497126665119006,
+          0.3173359098625466
+        ],
+        "fov": 47,
+        "viewport": [
+          1100,
+          640
+        ],
+        "calls": 47,
+        "triangles": 274076,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
       "overview": {
         "position": [
           -41,
@@ -124,7 +165,7 @@
           640
         ],
         "calls": 71,
-        "triangles": 333090,
+        "triangles": 333066,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "opposite": {
@@ -145,7 +186,7 @@
           640
         ],
         "calls": 71,
-        "triangles": 333090,
+        "triangles": 333066,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "interior": {
@@ -166,7 +207,7 @@
           640
         ],
         "calls": 25,
-        "triangles": 209252,
+        "triangles": 209228,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "outward": {
@@ -187,7 +228,7 @@
           640
         ],
         "calls": 44,
-        "triangles": 282946,
+        "triangles": 282922,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "cutaway": {
@@ -208,7 +249,7 @@
           640
         ],
         "calls": 27,
-        "triangles": 205618,
+        "triangles": 205594,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "threshold": {
@@ -229,7 +270,7 @@
           640
         ],
         "calls": 29,
-        "triangles": 227916,
+        "triangles": 227892,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "yardOut": {
@@ -250,7 +291,7 @@
           640
         ],
         "calls": 25,
-        "triangles": 184204,
+        "triangles": 184180,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "yardHome": {
@@ -271,7 +312,7 @@
           640
         ],
         "calls": 65,
-        "triangles": 332776,
+        "triangles": 332752,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "hollowOut": {
@@ -292,7 +333,7 @@
           640
         ],
         "calls": 16,
-        "triangles": 128346,
+        "triangles": 128322,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "hollowHome": {
@@ -313,7 +354,7 @@
           640
         ],
         "calls": 67,
-        "triangles": 332956,
+        "triangles": 332932,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "signal": {
@@ -334,7 +375,7 @@
           640
         ],
         "calls": 14,
-        "triangles": 128166,
+        "triangles": 128142,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       },
       "returnYard": {
@@ -355,15 +396,15 @@
           640
         ],
         "calls": 30,
-        "triangles": 212816,
+        "triangles": 212792,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       }
     },
     "routeTiming": {
       "samples": 45,
       "warmupPoses": 15,
-      "medianMs": 103,
-      "p95Ms": 162.20000004768372
+      "medianMs": 127.30000019073486,
+      "p95Ms": 291.7000000476837
     },
     "playableEntry": {
       "start": "Collect the survey card from the dispatch desk.",
@@ -382,15 +423,15 @@
     "errors": [],
     "sourceSha256": {
       "index.html": "0c8a09e3381ce649231c6b67d2b7f01b164045013f1b1fcd64c2b8967e6373fd",
-      "main.js": "f31033f2716f357c358d3ea70b2f17973b9bcb8b042c9fda11ac4016f5646df7",
-      "land.js": "bfae1f19c544fececb9131e7d4a11dc826afd08c1e9b7731b5c802a2da9ecf8f",
+      "main.js": "b3f8a92da297c8ef08a1a1a52158645383910724118d1fd617e35fbd36ccf30d",
+      "land.js": "4fcc3c5ebd21edce41519043fd9ffd61aa77b1410c99eba0c0a1f0549022c821",
       "blockout.js": "fd158d2aae06956bf7393a3452cdd0d6498659ae8609c652ca99f255d42bc2b6",
       "settlement.js": "95df1ae56c304886ee33a8c00b06894aac05dba8a56e74b9bae2c15bcd29fb43",
-      "landscape.js": "12710d845a102549045fb9de95386415853506c8151c34c062b73a03ce28d269",
+      "landscape.js": "2ebce12a542576abdc2887686793cb11018984e649e06d219758ce965718317a",
       "kit.js": "6a5cd4fb456c2f35cc41aa93bdd710fa2c11b1428abd0795e617118b2ea2792d",
       "node_modules/three/build/three.module.js": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
       "node_modules/three/build/three.core.js": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
-      "capture.mjs": "a3f1b84534c2251313d31056ed0259f11222ae817a7daf5b8c4f36a8a01532d3"
+      "capture.mjs": "f5cadece0603462367512ccb6db55bee8cdff66dd83f13098da8bfd5138f7942"
     },
     "signal": {
       "approaches": [
@@ -418,6 +459,10 @@
         "x": -24,
         "z": 8,
         "yaw": 0,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -426,6 +471,10 @@
         "x": -15,
         "z": 6.6,
         "yaw": -0.26,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -434,6 +483,10 @@
         "x": -15.7,
         "z": 20.9,
         "yaw": 3.02,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -442,6 +495,10 @@
         "x": -5.9,
         "z": 17.8,
         "yaw": 2.68,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -450,6 +507,10 @@
         "x": -28.9,
         "z": 18.1,
         "yaw": 1.94,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       }
@@ -496,15 +557,15 @@
           640
         ],
         "calls": 1180,
-        "triangles": 128346,
+        "triangles": 128322,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       }
     },
     "routeTiming": {
       "samples": 45,
       "warmupPoses": 15,
-      "medianMs": 193.09999990463257,
-      "p95Ms": 355.2999999523163
+      "medianMs": 142.5,
+      "p95Ms": 221.09999990463257
     }
   },
   "noShadows": {
@@ -518,15 +579,15 @@
     "errors": [],
     "sourceSha256": {
       "index.html": "0c8a09e3381ce649231c6b67d2b7f01b164045013f1b1fcd64c2b8967e6373fd",
-      "main.js": "f31033f2716f357c358d3ea70b2f17973b9bcb8b042c9fda11ac4016f5646df7",
-      "land.js": "bfae1f19c544fececb9131e7d4a11dc826afd08c1e9b7731b5c802a2da9ecf8f",
+      "main.js": "b3f8a92da297c8ef08a1a1a52158645383910724118d1fd617e35fbd36ccf30d",
+      "land.js": "4fcc3c5ebd21edce41519043fd9ffd61aa77b1410c99eba0c0a1f0549022c821",
       "blockout.js": "fd158d2aae06956bf7393a3452cdd0d6498659ae8609c652ca99f255d42bc2b6",
       "settlement.js": "95df1ae56c304886ee33a8c00b06894aac05dba8a56e74b9bae2c15bcd29fb43",
-      "landscape.js": "12710d845a102549045fb9de95386415853506c8151c34c062b73a03ce28d269",
+      "landscape.js": "2ebce12a542576abdc2887686793cb11018984e649e06d219758ce965718317a",
       "kit.js": "6a5cd4fb456c2f35cc41aa93bdd710fa2c11b1428abd0795e617118b2ea2792d",
       "node_modules/three/build/three.module.js": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
       "node_modules/three/build/three.core.js": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
-      "capture.mjs": "a3f1b84534c2251313d31056ed0259f11222ae817a7daf5b8c4f36a8a01532d3"
+      "capture.mjs": "f5cadece0603462367512ccb6db55bee8cdff66dd83f13098da8bfd5138f7942"
     },
     "signal": {
       "approaches": [
@@ -554,6 +615,10 @@
         "x": -24,
         "z": 8,
         "yaw": 0,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -562,6 +627,10 @@
         "x": -15,
         "z": 6.6,
         "yaw": -0.26,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -570,6 +639,10 @@
         "x": -15.7,
         "z": 20.9,
         "yaw": 3.02,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -578,6 +651,10 @@
         "x": -5.9,
         "z": 17.8,
         "yaw": 2.68,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -586,6 +663,10 @@
         "x": -28.9,
         "z": 18.1,
         "yaw": 1.94,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       }
@@ -632,7 +713,7 @@
           640
         ],
         "calls": 65,
-        "triangles": 332776,
+        "triangles": 332752,
         "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
       }
     }
@@ -648,13 +729,13 @@
     "errors": [],
     "sourceSha256": {
       "index.html": "0c8a09e3381ce649231c6b67d2b7f01b164045013f1b1fcd64c2b8967e6373fd",
-      "main.js": "f31033f2716f357c358d3ea70b2f17973b9bcb8b042c9fda11ac4016f5646df7",
-      "land.js": "bfae1f19c544fececb9131e7d4a11dc826afd08c1e9b7731b5c802a2da9ecf8f",
+      "main.js": "b3f8a92da297c8ef08a1a1a52158645383910724118d1fd617e35fbd36ccf30d",
+      "land.js": "4fcc3c5ebd21edce41519043fd9ffd61aa77b1410c99eba0c0a1f0549022c821",
       "blockout.js": "fd158d2aae06956bf7393a3452cdd0d6498659ae8609c652ca99f255d42bc2b6",
       "settlement.js": "95df1ae56c304886ee33a8c00b06894aac05dba8a56e74b9bae2c15bcd29fb43",
       "node_modules/three/build/three.module.js": "bbf5ed13fe4373f5bd38b14ea8e62e9f157327da5638edc6d3863e08b167c9c7",
       "node_modules/three/build/three.core.js": "78b2c4218834ca8670547ed2315bfc21a00ff4dc3403bbffc8c31493d31d14de",
-      "capture.mjs": "a3f1b84534c2251313d31056ed0259f11222ae817a7daf5b8c4f36a8a01532d3"
+      "capture.mjs": "f5cadece0603462367512ccb6db55bee8cdff66dd83f13098da8bfd5138f7942"
     },
     "signal": {
       "approaches": [
@@ -682,6 +763,10 @@
         "x": -24,
         "z": 8,
         "yaw": 0,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -690,6 +775,10 @@
         "x": -15,
         "z": 6.6,
         "yaw": -0.26,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -698,6 +787,10 @@
         "x": -15.7,
         "z": 20.9,
         "yaw": 3.02,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -706,6 +799,10 @@
         "x": -5.9,
         "z": 17.8,
         "yaw": 2.68,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       },
@@ -714,6 +811,10 @@
         "x": -28.9,
         "z": 18.1,
         "yaw": 1.94,
+        "connectorFailures": [
+          [],
+          []
+        ],
         "passage": true,
         "sillError": 0
       }
@@ -742,6 +843,27 @@
       3
     ],
     "views": {
+      "workshopPath": {
+        "position": [
+          -1,
+          7.2,
+          8.5
+        ],
+        "quaternion": [
+          -0.10857521083867769,
+          0.8913483440385218,
+          0.30497126665119006,
+          0.3173359098625466
+        ],
+        "fov": 47,
+        "viewport": [
+          1100,
+          640
+        ],
+        "calls": 22,
+        "triangles": 44444,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+      },
       "overview": {
         "position": [
           -41,
@@ -1006,8 +1128,8 @@
     "noShadows": {
       "view": "yardHome",
       "comparedPixels": 704000,
-      "changedRGBPixels": 52762,
-      "meanAbsoluteChannelDifference": 2.7616311553030304
+      "changedRGBPixels": 51640,
+      "meanAbsoluteChannelDifference": 2.7353593750000003
     }
   }
 }
