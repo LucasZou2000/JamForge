@@ -254,5 +254,73 @@
       "追车镜头反了",
       "导出后车轮不转"
     ]
+  },
+  {
+    "id": "code-camera-boom-clearance",
+    "area": "camera",
+    "title": "Keep a third-person camera clear of a thin door frame",
+    "symptoms": "The chase camera clips through a wall when backing into a doorway. The camera pokes into a narrow jamb because its pivot-to-eye ray misses the off-axis bracket or post beside the boom.",
+    "aliases": [
+      "sphere cast",
+      "swept ball",
+      "camera collision",
+      "near plane corners",
+      "raycast",
+      "camera arm",
+      "wall clipping",
+      "第三人称镜头",
+      "相机穿墙",
+      "跟随镜头撞门框",
+      "相机摇臂",
+      "近裁剪面",
+      "中心射线漏检",
+      "球体扫掠",
+      "贴墙穿帮"
+    ]
+  },
+  {
+    "id": "code-fixed-step-jump",
+    "area": "controls",
+    "title": "Let a ledge jump use the same grace period on different displays",
+    "symptoms": "A player walking off a ledge can still jump on a slow monitor but misses the input on a high refresh display. An early button press goes missing just before landing.",
+    "aliases": [
+      "fixed timestep",
+      "physics tick",
+      "coyote time",
+      "jump buffer",
+      "grounded",
+      "input edge",
+      "platformer",
+      "跳跃容错",
+      "土狼时间",
+      "离地宽限",
+      "落地前按跳",
+      "起跳吞输入",
+      "高刷跳不起来",
+      "固定物理步长",
+      "跳跃缓冲"
+    ]
+  },
+  {
+    "id": "code-atlas-action-clock",
+    "area": "animation",
+    "title": "Sample a sprite atlas at the elapsed time of the action",
+    "symptoms": "A flipbook plays too fast on a high refresh monitor. The sprite skips a long held cell after a dropped frame, or pauses twice at a ping-pong endpoint.",
+    "aliases": [
+      "spritesheet timing",
+      "per-frame duration",
+      "draw counter",
+      "flipbook animation",
+      "unequal frame holds",
+      "sprite effect",
+      "图集播放",
+      "精灵动画",
+      "序列帧",
+      "帧时长",
+      "掉帧闪烁",
+      "往返播放",
+      "回弹端点",
+      "高刷新率特效变快"
+    ]
   }
 ]

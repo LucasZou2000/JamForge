@@ -27,5 +27,16 @@
   ["同名骨骼但衣服变形，逆绑定矩阵有差异", null, "motion-rig-compatibility"],
   ["walk works but hand slot is absent on another skeleton", null, "motion-rig-compatibility"],
   ["导出后车轮不转，车头轴向和追车镜头反了", null, "model-export-anchors"],
-  ["vehicle wheel node merge lost after gltfpack", null, "model-export-anchors"]
+  ["vehicle wheel node merge lost after gltfpack", null, "model-export-anchors"],
+  ["back up to a door jamb and the camera pokes through the wall", null, "code-camera-boom-clearance"],
+  ["人物贴着门框走时跟随镜头会钻进墙里", null, "code-camera-boom-clearance"],
+  ["who owns collision when my chase camera squeezes around a pillar?", "camera", "code-camera-boom-clearance"],
+  ["走出平台边缘才按跳，在高刷屏上总是跳不起来", null, "code-fixed-step-jump"],
+  ["I tapped jump a moment before touching down and the input disappeared", null, "code-fixed-step-jump"],
+  ["the jump window shrinks on a faster monitor", null, "code-fixed-step-jump"],
+  ["帧率一高火花的序列帧就飞快，停留的那一格也看不清", null, "code-atlas-action-clock"],
+  ["the bright sprite cell flashes past on a faster monitor", null, "code-atlas-action-clock"],
+  ["loop sticks at the turnaround on a ping-pong sprite sheet", null, "code-atlas-action-clock"],
+  ["sphere cast", "controls", null],
+  ["coyote time", "camera", null]
 ]
