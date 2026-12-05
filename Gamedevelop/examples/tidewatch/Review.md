@@ -22,6 +22,29 @@ Open [the local game](http://127.0.0.1:8191/). To create a single-file build, ru
 
 The playable slice has one quest, one enemy species with three lairs, three skills, and a city with exterior streets and harbor landmarks. Progress survives defeat and page reload. Ranged attacks require both reach and an unobstructed line to the target.
 
+## Sunny harbor street
+
+From the opening compass rose, turn left toward the bream over the indigo awning. Look under the canopy for trays of fish and a smaller ice crate. Across the square the coral mailbox sits by the Warden. Follow the fruit trees, hydrangeas and teal-roofed lanterns toward the north gate. The [six-asset collection](../../visual-cases/styles/japanese-sunny/Index.md) uses the same model factories as the game. Open the [gallery](gallery.html) to orbit a specimen or step back eight metres.
+
+| Earlier square | Sunny square |
+| --- | --- |
+| ![Original market and gate](evidence/sunny/square-baseline.jpg) | ![Indigo fish stall, coral mailbox and trees flanking the gate](evidence/sunny/square-sunny.jpg) |
+
+The sunny finish shifts opaque highlights toward warm daylight and shadow toward blue in the existing material pass. The sky, water, effects and HUD keep their individual treatments. Geometry and procedural pigment supply the detail. Static props share the existing scenery batches. Repeated plants instance one detailed and one simplified mesh per species. The player leaving a tree switches it to the distant form beyond 24 m and restores its full canopy within 22 m. The two thresholds keep it stable if the player hovers between them. [Market camera](evidence/sunny/market-sunny.jpg) · [Portrait camera](evidence/sunny/portrait-sunny.jpg)
+
+### Performance on the playable route
+
+Chrome 158 on an Apple M2 used ANGLE Metal and DPR 1. At 1152 × 720 the opening square went from 121 draw submissions and 132,404 triangles to 125 and 180,571. Median synchronized render time went from 2.4 to 2.7 ms, and p95 from 5.7 to 7.2 ms. Against the sunny full-detail control, the two plant levels removed 9,619 triangles at this camera and added two submissions. The measurements cover the opening, market, return approach and a 390 × 844 viewport emulated on the same Mac. Time includes a GPU readback. [Stationary samples, build hashes and poses](evidence/sunny/stationary.json)
+
+During normal keyboard movement, each build crossed the gate and both plant thresholds twice in each direction. Each 80 m round trip supplied two walking segments. Across 1,572 animation-frame intervals per build, both medians were 16.7 ms. The earlier build reached 16.8 ms at p95 and the sunny build reached 16.7 ms. Neither had a walking interval above 33 ms. Loading and the camera turn are outside those intervals. Physical handset performance remains unmeasured. [Walking intervals and positions](evidence/sunny/walking.json)
+
+To repeat the comparison, build the original entry from commit `cb60113` and the current entry into separate offline files. Run each command with an unused output directory.
+
+```sh
+node sunny-benchmark.mjs /path/to/baseline.html /path/to/sunny.html /new/stationary
+node sunny-walk-profile.mjs /path/to/baseline.html /path/to/sunny.html /new/walking
+```
+
 ## Reuse and production findings
 
 - The [game rules](game.js) own targets, combat, cooldowns and receipts for drops and quest rewards. An injected collision query makes these rules executable in Node. The [HUD contract](hud-contract.md) explains how to mount the same presenter over another game and route its action IDs.
@@ -40,7 +63,9 @@ CHROME_PATH="/path/to/chrome" npm run review -- /new/capture/directory /absolute
 
 The browser replay uses regular player controls and a read-only probe on the review URL. The ordinary game entry has no review global. The second path enables an additional disconnected file replay in a 390 × 844 touch viewport. Supply a Chrome executable or install the project's matching Playwright Chromium browser with `npx playwright install chromium`. The [world](../../../Docs/Work/tidewatch/world.md), [actors](../../../Docs/Work/tidewatch/actors.md) and [interface](../../../Docs/Work/tidewatch/interface.md) checkpoints document the specialist checks.
 
-## Recorded playthrough
+The [sunny playthrough](evidence/sunny/playthrough.json) verifies the same quest, rewards, reload, defeat and revival with the new scenery. The disconnected portrait replay used touch controls in the shipped sunny HTML.
+
+## Original recorded playthrough
 
 The desktop run starts with 77 HP at level one. The courier crossed the gate, recovered both fragments, reached level two, turned in the quest and reloaded with 39 of 68 XP. Back in the moor the courier took damage, healed, fell and revived in the city with the completed quest. A second tab closing preserved the active tab's newer save.
 

@@ -3,11 +3,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const output = process.argv[2];
 if (!output) throw new Error('Usage: npm run offline -- NEW_FILE.html');
+const gallery = process.argv[3] === 'gallery';
+const entry = gallery ? 'gallery' : 'main';
+const page = gallery ? 'gallery' : 'index';
+const stylesheet = gallery ? 'gallery' : 'hud';
 const root = fileURLToPath(new URL('.', import.meta.url));
 const [bundle, source, css, notice] = await Promise.all([
   build({
     absWorkingDir: root,
-    entryPoints: ['main.js'],
+    entryPoints: [entry + '.js'],
     bundle: true,
     minify: true,
     legalComments: 'inline',
@@ -15,13 +19,13 @@ const [bundle, source, css, notice] = await Promise.all([
     format: 'iife',
     write: false,
   }),
-  readFile(new URL('index.html', import.meta.url), 'utf8'),
-  readFile(new URL('hud.css', import.meta.url), 'utf8'),
+  readFile(new URL(page + '.html', import.meta.url), 'utf8'),
+  readFile(new URL(stylesheet + '.css', import.meta.url), 'utf8'),
   readFile(new URL('node_modules/three/LICENSE', import.meta.url), 'utf8'),
 ]);
 const js = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = source
-  .replace(/<link\b[^>]*href="\.\/hud\.css"[^>]*>/, () => '<style>' + css + '</style>')
+  .replace(/<link\b[^>]*href="\.\/(?:hud|gallery)\.css"[^>]*>/, () => '<style>' + css + '</style>')
   .replace(/<script type="importmap">[\s\S]*?<\/script>/, '')
   .replace(
     /<script type="module">[\s\S]*?<\/script>/,

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "python3 -m http.server 8191 --bind 127.0.0.1",
-    "test": "node --test game.test.js world-route.test.js",
+    "test": "node --test game.test.js world-route.test.js world-plants.test.js",
     "review": "node review.mjs",
     "offline": "node offline.mjs"
   },

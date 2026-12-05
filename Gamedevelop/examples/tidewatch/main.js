@@ -2,6 +2,7 @@ import * as T from 'three';
 import { createWorld } from './world.js';
 import { createActor } from './actors.js';
 import { createHUD } from './hud.js';
+import { applySunnyFinish, daylight } from './sunny-light.js';
 import { createGame, WARDEN } from './game.js';
 
 const canvas = document.querySelector('#play');
@@ -13,9 +14,9 @@ renderer.shadowMap.type = T.PCFShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.08;
+renderer.toneMappingExposure = daylight.exposure;
 const scene = new T.Scene();
-const horizon = new T.Color(0xc8d5cf);
+const horizon = new T.Color(0xd0e7e6);
 scene.background = horizon;
 scene.fog = new T.Fog(horizon, 46, 95);
 function fieldOfView(aspect) {
@@ -24,8 +25,8 @@ function fieldOfView(aspect) {
 }
 const aspect = innerWidth / innerHeight;
 const camera = new T.PerspectiveCamera(fieldOfView(aspect), aspect, 0.08, 95);
-const ambient = new T.HemisphereLight(0xfff2d6, 0x949b9c, 1.65);
-const sun = new T.DirectionalLight(0xffe3b3, 2.3);
+const ambient = new T.HemisphereLight(daylight.sky, daylight.ground, daylight.skyIntensity);
+const sun = new T.DirectionalLight(daylight.sun, daylight.sunIntensity);
 sun.position.set(-38, 60, 28);
 sun.target.position.set(0, 0, -14);
 sun.castShadow = true;
@@ -43,13 +44,21 @@ const sky = new T.Mesh(
     depthWrite: false,
     uniforms: {
       low: { value: horizon },
-      high: { value: new T.Color(0x5795b0) },
+      high: { value: new T.Color(0x4fa9c5) },
       sunward: { value: new T.Vector3(-0.56, 0.42, -0.72).normalize() },
     },
     vertexShader:
       'varying vec3 v; void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: `uniform vec3 low,high,sunward; varying vec3 v;
- void main(){vec3 dir=normalize(v);float h=smoothstep(-.05,.84,dir.y);vec3 c=mix(low,high,h);
+ float cloud(vec2 p, vec2 at, vec2 r) { return 1.-smoothstep(.89,1.,length((p-at)/r)); }
+ void main(){vec3 dir=normalize(v);float h=smoothstep(-.065,.65,dir.y);vec3 c=mix(low,high,h);
+ // Overlapping lobes preserve a long, quiet lower edge behind the playable skyline.
+ vec2 p=vec2(atan(dir.x,-dir.z),dir.y);
+ float bank=max(cloud(p,vec2(-.44,.215),vec2(.24,.035)),cloud(p,vec2(-.47,.242),vec2(.113,.057)));
+ bank=max(bank,cloud(p,vec2(-.36,.233),vec2(.075,.046)));
+ float east=max(cloud(p,vec2(.43,.16),vec2(.29,.025)),cloud(p,vec2(.48,.183),vec2(.13,.045)));
+ east=max(east,cloud(p,vec2(.37,.177),vec2(.092,.03)));
+ c=mix(c,vec3(.88,.94,.92),.82*max(bank,east));
  float ray=max(dot(dir,sunward),0.);c+=vec3(.58,.38,.14)*pow(ray,22.)+vec3(.8,.67,.40)*smoothstep(.9982,.9989,ray);
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
@@ -59,7 +68,8 @@ const sky = new T.Mesh(
 sky.renderOrder = -100;
 sky.frustumCulled = false;
 scene.add(sky);
-const world = createWorld(scene);
+const reviewParams = new URLSearchParams(location.search);
+const world = createWorld(scene, { fullPlants: reviewParams.has('review') && reviewParams.has('fullPlants') });
 const storageKey = 'jamforge.tidewatch.v1';
 let checkpoint = null;
 let saveConflict = false;
@@ -72,6 +82,13 @@ const game = createGame(world.canStand.bind(world), saved);
 const player = createActor('player'),
   warden = createActor('warden');
 const enemies = game.mobs.map(() => createActor('beast'));
+const actorMaterials = new Set();
+for (const actor of [player, warden, ...enemies]) {
+  actor.root.traverse((part) => {
+    if (part.isMesh && part.material.isMeshStandardMaterial) actorMaterials.add(part.material);
+  });
+}
+for (const material of actorMaterials) applySunnyFinish(material);
 scene.add(player.root, warden.root, ...enemies.map((m) => m.root));
 warden.root.position.set(WARDEN.x, world.heightAt(WARDEN.x, WARDEN.z), WARDEN.z);
 warden.root.rotation.y = Math.PI * 0.78;
@@ -237,7 +254,7 @@ function cameraFrame(dt) {
   camera.position.copy(focus).addScaledVector(proposed, followDistance);
   camera.lookAt(focus);
   sky.position.copy(camera.position);
-  world.updateView?.(p.x, p.z);
+  if (world.updateView(p.x, p.z)) renderer.shadowMap.needsUpdate = true;
   if (Math.hypot(p.x - shadowX, p.z - shadowZ) > 12) {
     renderer.shadowMap.needsUpdate = true;
     shadowX = p.x;

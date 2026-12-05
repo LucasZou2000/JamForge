@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Sunny Japanese cartoon production direction
+
+The owner selected the sunny finish for the next Japanese cartoon assets and their use in the playable RPG. The [harbor street collection](../Gamedevelop/visual-cases/styles/japanese-sunny/Index.md) keeps six individually searchable examples with portraits, source and revision pairs. Keep adding worked examples to the BM25 library as the family develops. The [soft painted garden](../Gamedevelop/examples/hanashio/Review.md) remains available as a historical replay.
+
 ## 2026-12-05 — Garden art direction and external returns
 
 The owner wants to develop a coherent family of fresh Japanese cartoon assets before expanding to other styles. The [garden trial](Work/hanashio/Index.md) and its [viewer](../Gamedevelop/examples/hanashio/Review.md) use one portable rendering Skill and a shared profile for two finishes. Keep full cases and their evidence in the searchable library. Attribute external trial defects to the returned artifact. A single model's execution errors can provide useful examples without establishing new restrictions for every author.

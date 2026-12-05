@@ -1,0 +1,242 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1152,
+    720
+  ],
+  "mode": "normal public keyboard controls; review clock drives display time; software WebGL; no frame-time claim",
+  "skinned": 5,
+  "trace": [
+    {
+      "name": "city entry",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "available",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 125,
+      "triangles": 180571
+    },
+    {
+      "name": "short view",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "available",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 55,
+      "draws": 70,
+      "triangles": 137367
+    },
+    {
+      "name": "quest accepted",
+      "position": [
+        1.3658945989920148,
+        12.227438734341314
+      ],
+      "zone": "潮望城",
+      "quest": "active",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 121,
+      "triangles": 179252
+    },
+    {
+      "name": "through north gate",
+      "position": [
+        0.07188918942063227,
+        -13.56823334189672
+      ],
+      "zone": "琥珀荒原",
+      "quest": "active",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 95,
+      "triangles": 130487
+    },
+    {
+      "name": "first fragment",
+      "position": [
+        0.07188918942063227,
+        -27.59823334189671
+      ],
+      "zone": "琥珀荒原",
+      "quest": "active",
+      "level": 1,
+      "xp": 22,
+      "loot": 1,
+      "hp": 70,
+      "range": 95,
+      "draws": 75,
+      "triangles": 72214
+    },
+    {
+      "name": "second fragment",
+      "position": [
+        -4.600908122920468,
+        -35.52436398757104
+      ],
+      "zone": "琥珀荒原",
+      "quest": "ready",
+      "level": 2,
+      "xp": 4,
+      "loot": 2,
+      "hp": 89,
+      "range": 95,
+      "draws": 64,
+      "triangles": 55320
+    },
+    {
+      "name": "reward delivered",
+      "position": [
+        1.7001820914848194,
+        11.068295274267605
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 48,
+      "triangles": 97082
+    },
+    {
+      "name": "restore after reload",
+      "position": [
+        1.7001820914848194,
+        11.068295274267605
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 48,
+      "triangles": 97082
+    },
+    {
+      "name": "enemy damage",
+      "position": [
+        3.749716752287088,
+        -43.95049561031365
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 68,
+      "range": 95,
+      "draws": 50,
+      "triangles": 44651
+    },
+    {
+      "name": "level two heal",
+      "position": [
+        3.749716752287088,
+        -43.95049561031365
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 52,
+      "triangles": 45323
+    },
+    {
+      "name": "defeat",
+      "position": [
+        3.749716752287088,
+        -43.95049561031365
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 0,
+      "range": 95,
+      "draws": 50,
+      "triangles": 44651
+    },
+    {
+      "name": "revival in city",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 208,
+      "triangles": 345228
+    }
+  ],
+  "staleTabPreservedSave": true,
+  "servedSha256": {
+    "actor-beast.js": "eab73278bffec33caa13e79ee3e860ae6ff52b7ac653bc6632c6f2e62c8c28e5",
+    "actor-humanoid.js": "b2fc108f9af129adae6493686ad957387146a848de410de2af1aef8c272e9ea7",
+    "actor-mesh.js": "e1743a9e831db80d993eb66b9c1b240165410092426c79d02ca550b36d43d419",
+    "actors.js": "387418d173d8b48c101f546dca110e8d2d6aaa31fed187ea940f4e1ec6e70683",
+    "game.js": "c08066bcb39ec29444429d769ad9b8a1c7612b0230e0bec5a05967ba77550b51",
+    "hud.css": "00361ba2c6c60f905c2eb2217be4918d6e1a9158d71d071e2dc78b41f4fd7d59",
+    "hud.js": "875aadbd1557e155a4967fc5a6149b99825b03b209f67ba24677e87c627d3aa1",
+    "index.html": "ab285ea706bf622c038841353a084757c31940c85b1aa735a973216139c14168",
+    "main.js": "83a01f48d165cf15261f9366b39eb991a3acf9c2f2f45cb5a7620ed070d1eff8",
+    "sunny-flora.js": "773a2ce588a9a02623029a4ffb2e155f55142e9b77d6fa98652794cb8eb6dcaa",
+    "sunny-light.js": "c03ff9866194e79b43e0a68c1d80f275b640963717a6bcf688d503b3c66989da",
+    "sunny-market.js": "b563d999859cdf42c704b19627fcfbb18d4737246eebe1cc625ea2898fafffd6",
+    "sunny-post.js": "eace4efd6fc16aaf30dd1187ec39f40359e5448563d5d05bc97520476a384d7a",
+    "world-art.js": "28416f7c1b047ea1c0eab9b09a4b512a75ecacf243b218c1bd0d9acd2da23579",
+    "world-ground.js": "4dfa8a26ac5b8b2c14c7f6c8546f3f6ebce103851c537afa2eacf7bf20d7adf4",
+    "world-moor.js": "1a7ddc3a3860f2edd1d23d9da5d8586653f1a7de3555f3f278d4ce59f4227fa2",
+    "world-town.js": "19987d81ea1354da2328ebe48271b1067ba55eb757b1e8de562c5dc96b09797c",
+    "world.js": "acb4efface8820e585eb8fe6274bd0d27e344e267519f8e68b2b24d315c46a21"
+  },
+  "offline": {
+    "viewport": [
+      390,
+      844
+    ],
+    "network": "offline",
+    "htmlSha256": "fb56d958dc3f25d3865daac3964d0421c049a2f18dcbd860f557a50d20214ccd",
+    "requestSchemes": [
+      "file"
+    ],
+    "touchTravelMetres": 2.091428571428551,
+    "combatFrameNDC": {
+      "player": -0.44618896778783884,
+      "warden": -0.1950808430346506,
+      "target": -0.2764838069078771
+    }
+  },
+  "errors": []
+}

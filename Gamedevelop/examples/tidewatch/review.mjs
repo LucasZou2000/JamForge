@@ -12,7 +12,8 @@ await mkdir(out);
 const root = fileURLToPath(new URL('./', import.meta.url));
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const pins = {};
-for (const file of (await readdir(root)).filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js')).sort()) {
+const isGameAsset = (file) => /\.(js|html|css)$/.test(file) && !file.endsWith('.test.js') && !file.startsWith('gallery.');
+for (const file of (await readdir(root)).filter(isGameAsset).sort()) {
   pins[file] = digest(await readFile(join(root, file)));
 }
 const offlineHash = process.argv[3] ? digest(await readFile(process.argv[3])) : null;

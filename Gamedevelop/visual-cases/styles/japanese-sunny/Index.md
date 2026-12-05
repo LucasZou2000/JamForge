@@ -2,11 +2,16 @@
 
 The Tidewatch harbor uses indigo cloth and teal roof tile against warm cedar. Coral-red objects guide the walk from the fish stall to the postal box, while pale gold appears on fabric edges, brass and lantern panes. The street gained six assets in this pass. Compare their silhouettes at a standing player's distance, then orbit close enough to read the catch, the painted sail and the shapes of the flowers. The earlier soft painted finish remains available in the [Hanashio garden comparison](../../records/render-coastal-garden-looks.md).
 
+| Market | Street fixtures | Planting |
+| --- | --- | --- |
+| ![Indigo fish stall](evidence/stall.jpg) | ![Coral pillar mailbox](evidence/post.jpg) | ![Mikan tree](evidence/mikan.jpg) |
+| ![Crate of fish and ice](evidence/crate.jpg) | ![Cedar harbor lantern](evidence/lantern.jpg) | ![Hydrangea clump](evidence/flowers.jpg) |
+
 ## Open the gallery
 
 In the checkout, install dependencies in `Gamedevelop/examples/tidewatch/` with `npm ci`, serve that folder locally and open [gallery.html](../../../examples/tidewatch/gallery.html). Select a specimen, switch between its close and street views, and drag to orbit. To build a standalone gallery, run `npm run offline -- /absolute/path/to/HarborGallery.html gallery` with a new output filename. This HTML file opens directly in a WebGL 2 browser.
 
-The exported case library contains an editable gallery under `styles/japanese-sunny/source/`, together with the three asset modules, shared geometry, daylight settings and the files needed to run it. The image pairs below show model revisions with matching views within each pair. The gallery portraits isolate the finished assets in common daylight.
+The exported case library contains an editable gallery under `styles/japanese-sunny/source/`, together with the three asset modules, shared geometry, daylight settings and the files needed to run it. The image pairs below show model revisions with matching views within each pair. The gallery portraits isolate the finished assets in common daylight. The [gallery measurements](evidence/gallery.json) list dimensions, triangle counts, camera distances and portrait framing. See the [playable square and route measurements](../../../examples/tidewatch/Review.md#sunny-harbor-street) for the same models under the game camera.
 
 ## Market
 
@@ -42,6 +47,6 @@ The near tree measures 4.00 × 3.87 × 2.58 m and uses 7,718 triangles. The dist
 
 The near clump measures 1.29 × 0.85 × 0.99 m. Its detailed mesh uses 4,010 triangles. The distant mesh uses 655 and keeps all five heads. [Portrait](evidence/flowers.jpg) · [Case](../../records/style-sunny-hydrangea.md) · [makeHydrangea and makeHydrangeaFar](../../../examples/tidewatch/sunny-flora.js)
 
-Follow the canopy's lower edge and look at how the blue flowers sit below the tree. The pair shows an art revision. See the two plant records for the differences between near and distant geometry. [First planting pass](evidence/flora-before.jpg) · [Revised planting](evidence/flora-after.jpg)
+Follow the canopy's lower edge and look at how the blue flowers sit below the tree. The pair shows an art revision. See the two plant records for the differences between near and distant geometry. [First planting pass](evidence/flora-before.jpg) · [Revised planting](evidence/flora-after.jpg) · [Near and distant meshes from the same 22 m camera](evidence/plant-distance.jpg)
 
 All counts above come from the finished geometry index, measured on one specimen emitted into one empty scenery cell. Size triples are width × height × depth. The game can batch static geometry sharing a cell and material. Shadow submission, postprocessing and visibility also affect the cost of a playable frame.

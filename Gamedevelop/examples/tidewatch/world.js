@@ -4,8 +4,8 @@ import { buildTown } from './world-town.js';
 import { buildMoor } from './world-moor.js';
 
 /** Build the original Tidewatch harbour and moor into a caller-owned, lit Three.js scene. */
-export function createWorld(scene) {
-  const art = new WorldArt(scene);
+export function createWorld(scene, options) {
+  const art = new WorldArt(scene, options);
   buildGround(art);
   buildTown(art);
   buildMoor(art);
@@ -26,7 +26,7 @@ export function createWorld(scene) {
       art.setViewDistance(metres);
     },
     updateView(x, z) {
-      art.updateView(x, z);
+      return art.updateView(x, z);
     },
     dispose() {
       art.dispose();

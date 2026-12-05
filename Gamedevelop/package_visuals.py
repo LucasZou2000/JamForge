@@ -29,6 +29,16 @@ OPTIONAL_SOURCES = [
     "Gamedevelop/skills/threejs-stylized-rendering",
     "Gamedevelop/examples/hanashio",
 ]
+CASE_LIBRARY = "Gamedevelop/visual-cases"
+SUNNY_FAMILY = "styles/japanese-sunny"
+GAME_SOURCE = "Gamedevelop/examples/tidewatch"
+# The gallery imports the same editable files as the game. Ship them inside the
+# standalone library too, without keeping a second set of model sources in Git.
+GALLERY_FILES = (
+    "gallery.html", "gallery.css", "gallery.js", "gallery-review.mjs", "offline.mjs",
+    "sunny-market.js", "sunny-flora.js", "sunny-post.js", "sunny-light.js", "world-art.js",
+    "package.json", "package-lock.json",
+)
 LINK_OR_CODE = re.compile(
     r"""
       ^[ ]{0,3} (?P<fence>(?P<marker>[`~])(?P=marker){2,}) [^\n]*\n
@@ -74,16 +84,22 @@ def relocate_links(content, source, relative, revision, exported, tree):
         target = posixpath.normpath(posixpath.join(origin, unquote(url.path)))
         if target not in tree:
             raise ValueError(f"{source}/{relative} links to {href!r}, missing at {revision}")
-        for directory in exported:
-            if target == directory or target.startswith(directory + "/"):
-                if directory == source:
-                    return match.group(0)
-                packaged_target = posixpath.join(posixpath.basename(directory), posixpath.relpath(target, directory))
-                link = quote(posixpath.relpath(packaged_target, packaged_origin))
-                break
+        if (source == CASE_LIBRARY
+                and posixpath.join(CASE_LIBRARY, SUNNY_FAMILY, "Index.md") in tree
+                and posixpath.dirname(target) == GAME_SOURCE and posixpath.basename(target) in GALLERY_FILES):
+            gallery_target = posixpath.join(posixpath.basename(source), SUNNY_FAMILY, "source", posixpath.basename(target))
+            link = quote(posixpath.relpath(gallery_target, packaged_origin))
         else:
-            page = "tree" if tree[target][1] == "tree" else "blob"
-            link = f"https://github.com/LucasZou2000/JamForge/{page}/{revision}/{quote(target)}"
+            for directory in exported:
+                if target == directory or target.startswith(directory + "/"):
+                    if directory == source:
+                        return match.group(0)
+                    packaged_target = posixpath.join(posixpath.basename(directory), posixpath.relpath(target, directory))
+                    link = quote(posixpath.relpath(packaged_target, packaged_origin))
+                    break
+            else:
+                page = "tree" if tree[target][1] == "tree" else "blob"
+                link = f"https://github.com/LucasZou2000/JamForge/{page}/{revision}/{quote(target)}"
         href = link + href[len(url.path):]
         if angled:
             href = f"<{href}>"
@@ -108,6 +124,16 @@ def write_package(output, source, revision, sources, tree):
             item.external_attr = int(mode, 8) << 16
             content = relocate_links(git("cat-file", "blob", blob), source, relative, revision, sources, tree)
             archive.writestr(item, content, compress_type=ZIP_DEFLATED)
+
+        if source == CASE_LIBRARY and posixpath.join(source, SUNNY_FAMILY, "Index.md") in tree:
+            for filename in GALLERY_FILES:
+                path = posixpath.join(GAME_SOURCE, filename)
+                if path not in tree or tree[path][1] != "blob":
+                    raise ValueError(f"Missing sunny gallery source at {revision}: {path}")
+                destination = posixpath.join(posixpath.basename(source), SUNNY_FAMILY, "source", filename)
+                item = ZipInfo(destination)
+                item.external_attr = 0o100644 << 16
+                archive.writestr(item, git("cat-file", "blob", tree[path][2]), compress_type=ZIP_DEFLATED)
 
 
 def export_packages(destination, revision):

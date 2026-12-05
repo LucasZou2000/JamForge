@@ -1,5 +1,6 @@
 """Exercise the search and export CLIs from a consumer's working directory."""
 
+import importlib.util
 import json
 import shutil
 import subprocess
@@ -69,6 +70,18 @@ class SearchTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_case_library_links_use_its_own_gallery_and_preserve_camera_parameters(self):
+        spec = importlib.util.spec_from_file_location("package_visuals", GAMEDEVELOP / "package_visuals.py")
+        exporter = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(exporter)
+        family_index = exporter.CASE_LIBRARY + "/" + exporter.SUNNY_FAMILY + "/Index.md"
+        gallery = exporter.GAME_SOURCE + "/gallery.html"
+        tree = {family_index: ("100644", "blob", ""), gallery: ("100644", "blob", "")}
+        source = b"[Open tree](../../../examples/tidewatch/gallery.html?asset=mikan#piece)"
+        result = exporter.relocate_links(source, exporter.CASE_LIBRARY, exporter.SUNNY_FAMILY + "/Index.md",
+                                         "fixture", [exporter.CASE_LIBRARY, exporter.GAME_SOURCE], tree)
+        self.assertEqual(result, b"[Open tree](source/gallery.html?asset=mikan#piece)")
+
     def test_a_failed_export_can_be_retried_from_the_selected_commit(self):
         with tempfile.TemporaryDirectory() as temporary:
             work = Path(temporary)

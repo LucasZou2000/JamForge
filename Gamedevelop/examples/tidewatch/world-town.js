@@ -1,5 +1,8 @@
 import { C, TAU, blend, mix, random } from './world-art.js';
 import { deckY, dock, terrain } from './world-ground.js';
+import { makeFishStall, makeIceCrate } from './sunny-market.js';
+import { makePostBox, makeHarborLantern } from './sunny-post.js';
+import { makeHydrangea, makeMikanTree, makeHydrangeaFar, makeMikanTreeFar } from './sunny-flora.js';
 
 const stones = [0x9ea59a, 0xafb2a4, 0xa3aa9f, 0xb2b2a0, 0xa4a99d, 0xb7b6a3];
 const slates = {
@@ -1115,11 +1118,31 @@ export function buildTown(art) {
   ];
   for (const args of lots) house(art, ...args);
   stall(art, 7.25, 9.05, -0.99, 3.22, C.rust, 2);
-  stall(art, -6.63, 6.4, 1.16, 3.14, C.cloth, 5);
+  const placed = (make, x, z, yaw = 0) => make(art.at(x, terrain(x, z), z, yaw));
+  placed(makeFishStall, -5.65, 7.0, 0.63);
+  art.rect(-5.65, 7.0, 3.85, 2.2, 0.63);
+  placed(makeIceCrate, -3.74, 7.2, 0.30);
+  art.rect(-3.74, 7.2, 1.05, 0.77, 0.30);
+  placed(makePostBox, 4.48, 8.0, -0.31);
+  art.circle(4.48, 8.0, 0.37);
+  const trees = [
+    [-4.4, 1.0, -0.25], [7.9, -1.1, -0.9], [-22.6, 10.5, 0.4],
+  ];
+  const flowers = [
+    [-4.15, 3.1, 0.8], [-4.85, 3.8, 2.1],
+    [5.9, 4.4, 0.12], [6.6, 3.8, 2.4],
+    [-4.95, -4.0, 0.7], [5.35, -4.1, 1.8], [-22.8, 8.7, -0.35],
+  ];
+  const grounded = ([x, z, yaw]) => [x, terrain(x, z), z, yaw];
+  art.plant('Mikan', trees.map(grounded), makeMikanTree, makeMikanTreeFar);
+  art.plant('Hydrangea', flowers.map(grounded), makeHydrangea, makeHydrangeaFar);
+  for (const [x, z] of trees) art.circle(x, z, 0.32);
+  for (const [x, z, yaw] of [[-4.75, -4.95, 0.16], [4.85, -4.95, -0.28], [-21.6, 7.18, 0.44]]) {
+    placed(makeHarborLantern, x, z, yaw);
+    art.circle(x, z, 0.38);
+  }
   stall(art, -17.0, 6.28, 2.8, 2.93, C.gold, 8);
   for (const [x, z, a] of [
-    [-5.0, -5.1, 0.48],
-    [5.0, -5.1, 2.6],
     [-5.6, 17.85, 0.27],
     [5.97, 18.52, 2.8],
     [0.37, 23.0, 1.29],

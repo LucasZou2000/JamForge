@@ -1,5 +1,7 @@
 # Hanashio Tea Garden
 
+The soft painted finish is archived at source revision `5ec3669`. To replay it from the exported viewer, open `Hanashio.html?look=paper`. With the development server running, open [the paper finish](http://127.0.0.1:8193/?look=paper). The reviewed HTML has SHA-256 `1c97ca3c69e415240a38974ad81a507b9aa1708cd7ed2c23d62e75d3d179e5e0`. New production assets use the sunny finish. [Archived measurements](evidence/measurements.json) · [Sunny harbor assets](../../visual-cases/styles/japanese-sunny/Index.md)
+
 A small coastal tea garden tests whether a Japanese illustrated look holds together when a visitor moves from a miniature overview to the tea counter, bridge and dango cart. The cart was authored from the shared family profile as a second asset. All art is original to this example. The blossom masks are drawn at runtime. The scene requires WebGL 2.
 
 ## Open the viewer

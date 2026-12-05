@@ -1,6 +1,7 @@
 // Rigid scenery is authored in metres, +Y up and local +Z towards a facade's street.
 // Every placement writes into a spatial batch. No individual slate, stone or leaf owns a draw call.
 import * as THREE from 'three';
+import { applySunnyFinish } from './sunny-light.js';
 
 export const TAU = Math.PI * 2;
 export const mix = (a, b, t) => a + (b - a) * t;
@@ -252,7 +253,7 @@ function surfaceMaterial() {
       varyings +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
-        '#include <begin_vertex>\n tidePoint=position; tideNormal=normal;',
+        '#include <begin_vertex>\n tidePoint=position; tideNormal=normal;\n #ifdef USE_INSTANCING\n tidePoint=(instanceMatrix*vec4(position,1.)).xyz; tideNormal=mat3(instanceMatrix)*normal;\n #endif\n',
       );
     shader.fragmentShader =
       'uniform sampler2D tidePigment;\n' +
@@ -299,12 +300,72 @@ function waterMaterial(clock) {
   };
   return material;
 }
+// Each repeated plant shares one vertex buffer per detail level. Keep the whole
+// population bound fixed while compacting only the visible instance matrices.
+class PlantPopulation {
+  constructor(root, material, name, placements, factories, fullDetail) {
+    this.fullDetail = fullDetail;
+    this.positions = placements;
+    this.levels = placements.map(() => -1);
+    this.matrices = placements.map(([x, y, z, yaw]) => new THREE.Matrix4().makeRotationY(yaw).setPosition(x, y, z));
+    this.meshes = factories.map((make, level) => {
+      const batch = new Batch();
+      make(new Part(batch, 0, 0, 0, 0));
+      const mesh = new THREE.InstancedMesh(batch.geometry(), material, placements.length);
+      mesh.name = name + (level === 0 ? ' near' : ' far');
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.matrices.forEach((matrix, index) => mesh.setMatrixAt(index, matrix));
+      mesh.computeBoundingSphere();
+      mesh.count = 0;
+      root.add(mesh);
+      return mesh;
+    });
+  }
+
+  update(x, z, range) {
+    let changed = false;
+    for (let i = 0; i < this.positions.length; i++) {
+      const [px, , pz] = this.positions[i];
+      const d2 = (px - x) ** 2 + (pz - z) ** 2;
+      const boundary = this.levels[i] === 0 ? 24 : 22;
+      const level = d2 > (range + 2.5) ** 2 ? -1 : (this.fullDetail || d2 <= boundary ** 2 ? 0 : 1);
+      if (this.levels[i] !== level) {
+        this.levels[i] = level;
+        changed = true;
+      }
+    }
+    if (!changed) return false;
+    for (const mesh of this.meshes) mesh.count = 0;
+    this.levels.forEach((level, i) => {
+      if (level >= 0) {
+        const mesh = this.meshes[level];
+        mesh.setMatrixAt(mesh.count++, this.matrices[i]);
+      }
+    });
+    for (const mesh of this.meshes) {
+      mesh.visible = mesh.count > 0;
+      mesh.instanceMatrix.needsUpdate = true;
+    }
+    return true;
+  }
+
+  dispose() {
+    for (const mesh of this.meshes) {
+      mesh.geometry.dispose();
+      mesh.dispose();
+    }
+  }
+}
+
 export class WorldArt {
-  constructor(scene) {
+  constructor(scene, { fullPlants = false } = {}) {
+    this.fullPlants = fullPlants;
+    this.populations = [];
     this.root = new THREE.Group();
     this.root.name = 'Tidewatch coast';
     scene.add(this.root);
-    this.material = surfaceMaterial();
+    this.material = applySunnyFinish(surfaceMaterial());
     this.seaClock = { value: 0 };
     this.waterMaterial = waterMaterial(this.seaClock);
     this.cells = new Map();
@@ -339,6 +400,9 @@ export class WorldArt {
     mesh.castShadow = cast;
     this.root.add(mesh);
     this.meshes.push(mesh);
+  }
+  plant(name, placements, near, far) {
+    this.populations.push(new PlantPopulation(this.root, this.material, name, placements, [near, far], this.fullPlants));
   }
   circle(x, z, r) {
     this.obstacles.push({ x, z, r });
@@ -377,12 +441,17 @@ export class WorldArt {
     if (!force && (x - this.viewX) ** 2 + (z - this.viewZ) ** 2 < 0.36) return;
     this.viewX = x;
     this.viewZ = z;
+    let changed = false;
+    for (const population of this.populations) {
+      if (population.update(x, z, this.distance)) changed = true;
+    }
     for (const mesh of this.meshes) {
       const b = mesh.geometry.boundingBox;
       const dx = Math.max(b.min.x - x, 0, x - b.max.x),
         dz = Math.max(b.min.z - z, 0, z - b.max.z);
       mesh.visible = dx * dx + dz * dz <= this.distance * this.distance;
     }
+    return changed;
   }
   setViewDistance(distance) {
     if (!(distance > 0)) return;
@@ -391,6 +460,7 @@ export class WorldArt {
   }
   dispose() {
     this.root.removeFromParent();
+    for (const population of this.populations) population.dispose();
     for (const mesh of this.meshes) mesh.geometry.dispose();
     this.material.dispose();
     this.waterMaterial.dispose();

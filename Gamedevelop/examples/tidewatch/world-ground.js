@@ -206,7 +206,7 @@ function sea(art) {
     }
   }
 }
-const pavements = [0xb9b29b, 0xb3ad99, 0xc2b9a1, 0xb7b09e, 0xc3baa4, 0xaca995, 0xc1b8a5];
+const pavements = [0xcac3a9, 0xc3bca5, 0xd1c7ad, 0xc5bdab, 0xd4cbb6, 0xbebba6, 0xcabfac];
 function stoneTop(art, x, z, w, d, rng) {
   const p = art.surface(x, 0, z),
     a = w / 2,

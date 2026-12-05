@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e6" />
+    <link rel="icon" href="data:," />
+    <title>晴绘 · 港街资产图鉴</title>
+    <link rel="stylesheet" href="./gallery.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./node_modules/three/build/three.module.js",
+          "three/addons/": "./node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <header>
+          <span class="seal" aria-hidden="true">晴<br />绘</span>
+          <div>
+            <h1>港街资产图鉴</h1>
+            <p>潮望城 · 日系卡通</p>
+          </div>
+        </header>
+        <nav id="catalog" aria-label="选择资产"></nav>
+      </aside>
+      <section aria-label="资产实景">
+        <canvas id="piece" aria-label="拖动环绕模型，滚轮缩放"></canvas>
+        <div class="camera" aria-label="镜头距离">
+          <button data-mode="close" aria-pressed="true">近看</button
+          ><button data-mode="street" aria-pressed="false">街对面 · 8 m</button>
+        </div>
+        <footer>
+          <div>
+            <h2 id="title"></h2>
+            <p id="detail"></p>
+          </div>
+          <span id="size"></span>
+        </footer>
+      </section>
+    </main>
+    <p id="boot" role="status">正在打开图鉴…</p>
+    <script type="module">
+      import('./gallery.js').catch((e) => {
+        const n = document.querySelector('#boot');
+        n.hidden = false;
+        n.textContent = '图鉴无法显示 · ' + e.message;
+        console.error(e);
+      });
+    </script>
+  </body>
+</html>
