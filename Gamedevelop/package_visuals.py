@@ -5,11 +5,13 @@ Usage: python3 Gamedevelop/package_visuals.py NEW_DIRECTORY [REVISION]
 
 import argparse
 import hashlib
+import os
 import posixpath
 import re
-from urllib.parse import quote
-from pathlib import Path
 import subprocess
+import tempfile
+from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,13 +23,33 @@ SOURCES = [
     "Gamedevelop/examples/ochre-fold",
 ]
 PROFILING_SKILL = "Gamedevelop/skills/threejs-render-profiling"
+LINK_OR_CODE = re.compile(
+    r"""
+      ^[ ]{0,3} (?P<fence>(?P<marker>[`~])(?P=marker){2,}) [^\n]*\n
+      .*? (?: ^[ ]{0,3} (?P=fence)(?P=marker)* [ \t]*\r?$ | \Z )  # fenced block
+    | ^(?:[ ]{4}|\t) [^\n]*                                         # indented code
+    | (?<!`) (?P<ticks>`+) (?!`) .*? (?<!`) (?P=ticks) (?!`)        # code span
+    | (?P<opening> (?<!\\)\]\( | ^[ ]{0,3}\[(?!\^)[^\]\n]+\]:[ \t]* )
+      (?P<destination> <[^>\n]+> | (?: [^()\s] | \([^()\n]*\) )+ ) (?=[)\s]|$)
+    """,
+    re.VERBOSE | re.MULTILINE | re.DOTALL,
+)
 
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def relocate_links(content, source, relative, revision, exported):
+def read_tree(revision):
+    tree = {}
+    for entry in git("ls-tree", "-r", "-t", "-z", revision).split(b"\0"):
+        if entry:
+            header, path = entry.split(b"\t", 1)
+            tree[path.decode("utf-8", "surrogateescape")] = header.decode("ascii").split()
+    return tree
+
+
+def relocate_links(content, source, relative, revision, exported, tree):
     """Map cross-package Markdown links to sibling exports and pin repository-only evidence."""
     if not relative.endswith(".md"):
         return content
@@ -35,21 +57,73 @@ def relocate_links(content, source, relative, revision, exported):
     packaged_origin = posixpath.join(posixpath.basename(source), posixpath.dirname(relative))
 
     def relocate(match):
-        href, mark, fragment = match.group(1).partition("#")
-        target = posixpath.normpath(posixpath.join(origin, href))
+        destination = match.group("destination")
+        if destination is None:
+            return match.group(0)
+        angled = destination.startswith("<")
+        href = destination[1:-1] if angled else destination
+        url = urlsplit(href)
+        if url.scheme or url.netloc or not url.path or url.path.startswith("/"):
+            return match.group(0)
+        target = posixpath.normpath(posixpath.join(origin, unquote(url.path)))
+        if target not in tree:
+            raise ValueError(f"{source}/{relative} links to {href!r}, missing at {revision}")
         for directory in exported:
             if target == directory or target.startswith(directory + "/"):
                 if directory == source:
                     return match.group(0)
                 packaged_target = posixpath.join(posixpath.basename(directory), posixpath.relpath(target, directory))
-                link = posixpath.relpath(packaged_target, packaged_origin)
+                link = quote(posixpath.relpath(packaged_target, packaged_origin))
                 break
         else:
-            git("cat-file", "-e", revision + ":" + target)
-            link = f"https://github.com/LucasZou2000/JamForge/blob/{revision}/{quote(target)}"
-        return "](" + link + mark + fragment + ")"
+            page = "tree" if tree[target][1] == "tree" else "blob"
+            link = f"https://github.com/LucasZou2000/JamForge/{page}/{revision}/{quote(target)}"
+        href = link + href[len(url.path):]
+        if angled:
+            href = f"<{href}>"
+        return match.group("opening") + href
 
-    return re.sub(r"\]\((\.\./[^)\s]+)\)", relocate, content.decode()).encode()
+    return LINK_OR_CODE.sub(relocate, content.decode()).encode()
+
+
+def write_package(output, source, revision, sources, tree):
+    if source not in tree or tree[source][1] != "tree":
+        raise ValueError(f"Missing package source at {revision}: {source}")
+    prefix = source + "/"
+    with ZipFile(output, "x") as archive:
+        for path, (mode, kind, blob) in tree.items():
+            if kind == "tree" or not path.startswith(prefix):
+                continue
+            if kind != "blob" or mode not in {"100644", "100755"}:
+                raise ValueError(f"Unexpected Git entry in {source}: {path}")
+            relative = path[len(prefix):]
+            item = ZipInfo(output.stem + "/" + relative, (1980, 1, 1, 0, 0, 0))
+            item.create_system = 3
+            item.external_attr = int(mode, 8) << 16
+            content = relocate_links(git("cat-file", "blob", blob), source, relative, revision, sources, tree)
+            archive.writestr(item, content, compress_type=ZIP_DEFLATED)
+
+
+def export_packages(destination, revision):
+    if os.path.lexists(destination):
+        raise FileExistsError(f"Destination already exists: {destination}")
+    tree = read_tree(revision)
+    sources = list(SOURCES)
+    if PROFILING_SKILL in tree:
+        sources.append(PROFILING_SKILL)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    checksums = []
+    with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
+        staging = Path(temporary) / "packages"
+        staging.mkdir()
+        for source in sources:
+            output = staging / (posixpath.basename(source) + ".zip")
+            write_package(output, source, revision, sources, tree)
+            checksums.append((hashlib.sha256(output.read_bytes()).hexdigest(), output.name))
+        if os.path.lexists(destination):
+            raise FileExistsError(f"Destination already exists: {destination}")
+        staging.rename(destination)
+    return checksums
 
 
 def main():
@@ -57,29 +131,13 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("revision", nargs="?", default="HEAD")
     args = parser.parse_args()
-    revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
-    files = {}
-    sources = list(SOURCES)
-    if git("ls-tree", "-d", revision, "--", PROFILING_SKILL):
-        sources.append(PROFILING_SKILL)
-    for source in sources:
-        entries = git("ls-tree", "-r", "-z", revision + ":" + source).split(b"\0")
-        files[source] = [entry.split(b"\t", 1) for entry in entries if entry]
-    args.destination.mkdir(parents=True, exist_ok=False)
-    for source, entries in files.items():
-        name = Path(source).name
-        output = args.destination / (name + ".zip")
-        with ZipFile(output, "x") as archive:
-            for header, relative in entries:
-                mode, kind, blob = header.decode().split()
-                if kind != "blob" or mode not in {"100644", "100755"}:
-                    raise ValueError(f"Unexpected Git entry in {source}: {relative!r}")
-                item = ZipInfo(name + "/" + relative.decode(), (1980, 1, 1, 0, 0, 0))
-                item.create_system = 3
-                item.external_attr = int(mode, 8) << 16
-                content = relocate_links(git("cat-file", "blob", blob), source, relative.decode(), revision, files)
-                archive.writestr(item, content, compress_type=ZIP_DEFLATED)
-        print(f"{hashlib.sha256(output.read_bytes()).hexdigest()}  {output.name}")
+    try:
+        revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
+        checksums = export_packages(args.destination, revision)
+    except (OSError, ValueError, subprocess.CalledProcessError) as issue:
+        parser.exit(1, f"{parser.prog}: {issue}\n")
+    for digest, name in checksums:
+        print(f"{digest}  {name}")
     print("Revision", revision)
 
 
