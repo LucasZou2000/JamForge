@@ -7,7 +7,8 @@ export const lots = [
   ['workshop', -5.9, 17.8, 2.68],
   ['store', -28.9, 18.1, 1.94],
 ];
-export const signal = [37.5, -8.4];
+export const signal = [39.3, -10];
+export const quarryApproach = [37.5, -8.4];
 const points = [
   [-24, 8],
   [-24, 9.8],
@@ -23,7 +24,7 @@ const points = [
   [20, -3.5],
   [25.8, -7.1],
   [31, -6.5],
-  signal,
+  quarryApproach,
 ];
 const curve = new T.CatmullRomCurve3(points.map(([x, z]) => new T.Vector3(x, 0, z)));
 export const trail = curve.getSpacedPoints(180);

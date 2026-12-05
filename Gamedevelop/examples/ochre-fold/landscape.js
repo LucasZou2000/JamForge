@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { ground, trail, lots, chalk, nearTrail, smooth, signal } from './land.js';
+import { ground, trail, lots, chalk, nearTrail, smooth, signal, quarryApproach } from './land.js';
 
 function seeded(seed) {
   return () => {
@@ -194,7 +194,7 @@ export function dressWorld(scene, { expanded }) {
     return (
       nearTrail(x, z) > 1.68 + pad &&
       lots.every(([, lx, lz]) => Math.hypot(x - lx, z - lz) > 4.25 + pad) &&
-      Math.hypot(x - signal[0], z - signal[1]) > 3.2 + pad &&
+      Math.hypot(x - quarryApproach[0], z - quarryApproach[1]) > 3.2 + pad &&
       Math.hypot(x + 6.9, z - 3.7) > 3.6 + pad
     );
   }
@@ -536,7 +536,7 @@ export function dressWorld(scene, { expanded }) {
       blockers.push({ x, z, r: 0.1 });
     }
   }
-  const [tx, tz] = [signal[0] + 1.8, signal[1] - 1.6],
+  const [tx, tz] = signal,
     base = ground(tx, tz);
   // Slender tripod and two swallowtails project above the far rim from the eye-height track.
   for (let i = 0; i < 3; i++) {
@@ -546,6 +546,10 @@ export function dressWorld(scene, { expanded }) {
     beam([fx, ground(fx, fz), fz], [tx, base + 5.65, tz], 0.17, 0x685033);
     blockers.push({ x: fx, z: fz, r: 0.14 });
   }
+  // The mast, sign-in desk and interaction use one survey datum.
+  blockers.push({ x: tx, z: tz, r: 0.23 });
+  add('box', tx, base + 1.12, tz + 0.08, 0.44, 0.065, 0.38, 0x805d3f);
+  add('box', tx, base + 1.16, tz + 0.12, 0.33, 0.018, 0.22, 0xf3d19c);
   add('log', tx, base + 4.5, tz, 0.21, 8.9, 0.21, 0x664b31);
   const pennant = new T.Shape();
   pennant.moveTo(0, 0);

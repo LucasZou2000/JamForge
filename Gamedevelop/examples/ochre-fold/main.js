@@ -65,7 +65,9 @@ const signalY = ground(...signal);
 const blockers = [];
 if (blockout) {
   const mast = new T.Mesh(new T.ConeGeometry(0.95, 6, 5), new T.MeshStandardMaterial({ color: 0xf6ae30 }));
+  mast.scale.set(0.23, 1, 0.23);
   mast.position.set(signal[0], signalY + 3, signal[1]);
+  blockers.push({ x: signal[0], z: signal[1], r: 0.23 });
   scene.add(mast);
 } else {
   const { dressWorld } = await import('./landscape.js');
@@ -241,6 +243,28 @@ function walkTest() {
   reset();
   return trips;
 }
+function checkSignal() {
+  const [x, z] = signal,
+    approaches = [];
+  for (const side of [-1, 1]) {
+    Object.assign(player, { x, z: z + side * 1.95, stage: 1 });
+    const clearStart = canStand(player.x, player.z);
+    const moved = advance(0, -side * 1.27);
+    interact();
+    approaches.push({
+      side,
+      clearStart,
+      moved,
+      distance: Math.hypot(player.x - x, player.z - z),
+      stage: player.stage,
+    });
+  }
+  Object.assign(player, { x: 35.2, z: -8.4, stage: 1 });
+  interact();
+  const result = { approaches, farStage: player.stage, mastBlocked: !canStand(x, z) };
+  reset();
+  return result;
+}
 function checkLots() {
   return buildings.map((b, i) => {
     const points = [0.15, 1.25, 1.98, 2.48, 2.9].map((z) => b.root.localToWorld(new T.Vector3(0, 0, z)));
@@ -289,6 +313,7 @@ if (testing) {
     names: Object.keys(views),
     walkTest,
     checkLots,
+    checkSignal,
     bench,
     routeLength,
     player,

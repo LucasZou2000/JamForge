@@ -1,17 +1,52 @@
 import { chromium } from 'playwright';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { cpus, platform, arch } from 'node:os';
 import path from 'node:path';
 const [out, mode = 'final'] = process.argv.slice(2);
 if (!out || !['final', 'expanded', 'noShadows', 'blockout'].includes(mode))
   throw Error('Usage: npm run capture -- NEW_OUTPUT_DIR [blockout|final|expanded|noShadows]');
 await mkdir(out); // reserve each run
-const browser = await chromium.launch({
-  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-  args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'],
+const sceneFiles = [
+  'index.html',
+  'main.js',
+  'land.js',
+  'blockout.js',
+  'settlement.js',
+  ...(mode === 'blockout' ? [] : ['landscape.js', 'kit.js']),
+];
+const runtimeFiles = ['three.module.js', 'three.core.js'].map((name) => 'node_modules/three/build/' + name);
+const payload = new Map();
+for (const file of [...sceneFiles, ...runtimeFiles]) {
+  payload.set('/' + file, await readFile(new URL(file, import.meta.url)));
+}
+const server = createServer((req, res) => {
+  const url = new URL(req.url, 'http://localhost');
+  const key = url.pathname === '/' ? '/index.html' : url.pathname;
+  const bytes = payload.get(key);
+  if (!bytes) {
+    res.writeHead(404).end();
+    return;
+  }
+  res
+    .writeHead(200, {
+      'Content-Type': key.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/javascript',
+      'Cache-Control': 'no-store',
+    })
+    .end(bytes);
 });
+await new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', resolve);
+});
+const origin = 'http://127.0.0.1:' + server.address().port;
+let browser;
 try {
+  browser = await chromium.launch({
+    ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
+    args: ['--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader'],
+  });
   const page = await browser.newPage({ viewport: { width: 1100, height: 640 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -21,23 +56,22 @@ try {
   page.on('response', (res) => {
     if (res.status() >= 400) errors.push(res.status() + ' ' + res.url());
   });
-  await page.goto('http://127.0.0.1:8146/?review&' + mode);
+  await page.goto(origin + '/?review&' + mode);
   await page.waitForSelector('[data-ready=true]', { timeout: 60000 });
   const report = { mode, browser: browser.version(), host: [platform(), arch(), cpus()[0].model], errors };
   report.sourceSha256 = {};
-  for (const file of [
-    'index.html',
-    'main.js',
-    'land.js',
-    'blockout.js',
-    'settlement.js',
-    'capture.mjs',
-    ...(mode === 'blockout' ? [] : ['landscape.js', 'kit.js']),
-  ]) {
-    report.sourceSha256[file] = createHash('sha256')
-      .update(await readFile(new URL(file, import.meta.url)))
-      .digest('hex');
-  }
+  for (const [key, bytes] of payload)
+    report.sourceSha256[key.slice(1)] = createHash('sha256').update(bytes).digest('hex');
+  report.sourceSha256['capture.mjs'] = createHash('sha256')
+    .update(await readFile(new URL('capture.mjs', import.meta.url)))
+    .digest('hex');
+  report.signal = await page.evaluate(() => review.checkSignal());
+  if (
+    !report.signal.mastBlocked ||
+    report.signal.farStage !== 1 ||
+    report.signal.approaches.some((a) => !a.clearStart || !a.moved || a.stage !== 2)
+  )
+    throw Error('Signal acceptance: ' + JSON.stringify(report.signal));
   report.lots = await page.evaluate(() => review.checkLots());
   report.walk = await page.evaluate(() => review.walkTest());
   // Real keyboard events and the same movement update used by animation frames.
@@ -84,7 +118,7 @@ try {
   }
   if (['final', 'expanded'].includes(mode)) report.routeTiming = await page.evaluate(() => review.bench());
   if (mode === 'final') {
-    await page.goto('http://127.0.0.1:8146/');
+    await page.goto(origin + '/');
     await page.waitForSelector('[data-ready=true]');
     const quest = page.locator('#quest');
     const start = await quest.innerText();
@@ -106,5 +140,6 @@ try {
   )
     throw Error(JSON.stringify({ errors, walk: report.walk }));
 } finally {
-  await browser.close();
+  await browser?.close();
+  await new Promise((resolve) => server.close(resolve));
 }
