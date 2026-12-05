@@ -54,3 +54,7 @@ Sections 1–11 follow the original plan numbering. Design supplements continue 
 | `Docs/Chat.md` | Global external memory (dated English entries). |
 | `AGENTS.md` | Stable project rules only. |
 | `README.md` (root) | Repository description document for humans (may be Chinese); not the index. |
+
+## Demonstrated visual workflows
+
+The [visual capability catalog](../toolkit/CATALOG.md) links the portable Skills, reproduced cases and playable survey run. See the [production record](Work/visual-world/Index.md) for source intake, track revisions and review.

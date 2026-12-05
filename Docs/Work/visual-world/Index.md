@@ -24,3 +24,7 @@ Review the worker commits before integrating. Record reproducible commands, revi
 ## Coordinator checkpoint · route blockout
 
 Built the whole 73.24 m route with the playable movement and contact code before dressing. The first blockout passed centreline travel and failed a lateral sample at the dispatch turn. Extended the straight threshold segment. Both directions now pass at the centre and at ±0.32 m with a 0.30 m radius, 1.80 m body. Maximum sampled grade 11.50%. Inspection of the four blockout poses shows a winding lane but a weak distant cone and an empty, undifferentiated return view. Next implement a silhouette signal, kiln return landmark, textured cart track and graded margins. External runs on this machine: /private/tmp/ochre-blockout and /private/tmp/ochre-blockout2. Rebuild with the example's blockout capture.
+
+## Coordinator checkpoint · placed world
+
+Verified the five rotated building placements and the full pickup/sign/return interaction with browser keyboard events at 1100 × 640. The first full cutaway showed soil flicker between flagstones. Removing the soil inside each transformed foundation restored the stone joints; the same-camera pair is in the final scene review. The returning hollow view now frames the kiln silhouettes while the outbound view frames the yellow signal. Fixed-seed grass instancing and the static shadow cache have separate consumer controls. Finish the paired captures after the kit's final source handoff. GitHub's repository web UI is signed in for reviewed integration.

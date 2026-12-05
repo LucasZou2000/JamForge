@@ -1,0 +1,12 @@
+# Toolkit capability catalog
+
+Read the GDD and identify the player action, camera and nearest useful viewing distance. For a new map start with world composition. For a standalone building, prop or motion problem, open the corresponding entry directly.
+
+| Need | Entry | Demonstrated use |
+| --- | --- | --- |
+| Turn a game brief into a route, art direction and region contracts | [World composition](../Gamedevelop/skills/threejs-world-composition/SKILL.md) | [Ochre Fold](../Gamedevelop/examples/ochre-fold/Review.md), one settlement, an inhabited dispatch room and a signposted chalk hollow |
+| Build and place an editable shell or prop | [Asset modeling](../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) | [Tide station](../Gamedevelop/skills/threejs-asset-modeling/references/tide-station.md) and [rotated pottery buildings](../Gamedevelop/examples/ochre-fold/kit.js) |
+| Give instances independent playback and bind motion to a consumer | [Animation](../Gamedevelop/skills/threejs-animation/SKILL.md) | Follow the timed, runnable example in the Skill |
+| Find a reproduced crossing, material, light or render technique | [Visual cases](../Gamedevelop/visual-cases/Index.md) | Browse the catalog or query the local BM25 index, then open the case's evidence and limits |
+
+Build portable ZIPs from a committed revision with `python3 Gamedevelop/package_visuals.py NEW_DIRECTORY` at the repository root. This produces three separate Skill folders, a case library, and the runnable example. Each ZIP extracts under its own name. Install the chosen Skill folder in the consuming agent or read its Markdown directly. Each example declares its own dependencies. Use the case library alongside any Skill.
