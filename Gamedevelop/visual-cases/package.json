@@ -1,0 +1,10 @@
+{
+  "name": "jamforge-visual-cases",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "capture": "node lab/capture.mjs"
+  },
+  "dependencies": { "three": "0.185.0" },
+  "devDependencies": { "playwright": "1.58.2" }
+}
