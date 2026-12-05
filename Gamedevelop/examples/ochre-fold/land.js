@@ -81,24 +81,26 @@ export function ground(x, z) {
   return a + b < 1 ? nw + a * (ne - nw) + b * (sw - nw) : se + (1 - a) * (sw - se) + (1 - b) * (ne - se);
 }
 // Short footpaths connect each threshold to the cart track, including rotated lots.
-const aprons = lots.slice(1).map(([, x, z, yaw]) => {
-  const start = new T.Vector2(x + 2 * Math.sin(yaw), z + 2 * Math.cos(yaw));
-  const nearest = trail.reduce((a, b) =>
-    start.distanceToSquared(new T.Vector2(a.x, a.z)) < start.distanceToSquared(new T.Vector2(b.x, b.z))
-      ? a
-      : b,
-  );
-  return [start, new T.Vector2(nearest.x, nearest.z)];
+export const lotPaths = lots.map(([, x, z, yaw], i) => {
+  if (i === 0) return trail.slice(0, 11).map((t) => new T.Vector2(t.x, t.z));
+  const ahead = (d) => new T.Vector2(x + d * Math.sin(yaw), z + d * Math.cos(yaw));
+  const landing = ahead(3.85);
+  const distance = (t) => (t.x - landing.x) ** 2 + (t.z - landing.y) ** 2;
+  const track = trail.reduce((a, b) => (distance(a) < distance(b) ? a : b));
+  return [ahead(0), ahead(2), landing, new T.Vector2(track.x, track.z)];
 });
-function apronWear(x, z) {
-  let wear = 0;
-  for (const [a, b] of aprons) {
-    const dx = b.x - a.x,
-      dz = b.y - a.y,
-      t = T.MathUtils.clamp(((x - a.x) * dx + (z - a.y) * dz) / (dx * dx + dz * dz), 0, 1);
-    wear = Math.max(wear, 1 - smooth(0.43, 1.46, Math.hypot(x - a.x - t * dx, z - a.y - t * dz)));
-  }
-  return wear;
+export function apronDistance(x, z) {
+  let nearest = Infinity;
+  for (const path of lotPaths.slice(1))
+    for (let i = 2; i < path.length; i++) {
+      const a = path[i - 1],
+        b = path[i],
+        dx = b.x - a.x,
+        dz = b.y - a.y;
+      const t = T.MathUtils.clamp(((x - a.x) * dx + (z - a.y) * dz) / (dx * dx + dz * dz), 0, 1);
+      nearest = Math.min(nearest, Math.hypot(x - a.x - t * dx, z - a.y - t * dz));
+    }
+  return nearest;
 }
 export function makeGround(blockout) {
   const pos = [],
@@ -121,7 +123,7 @@ export function makeGround(blockout) {
         .lerp(loam.setHex(0xd2c8ac), c * (0.68 + 0.23 * patch));
       dirt.setHex(0xbc916a).lerp(loam.setHex(0xdfd1ae), c);
       const road = 1 - smooth(1.32 + 0.18 * patch, 2.37 + 0.31 * patch, d);
-      col.copy(grass).lerp(dirt, Math.max(road, apronWear(x, z) * 0.88));
+      col.copy(grass).lerp(dirt, Math.max(road, (1 - smooth(0.43, 1.46, apronDistance(x, z))) * 0.88));
       if (blockout) col.setHex(road > 0.45 ? 0xc7ab85 : 0x8d9978);
       col.multiplyScalar(1 + 0.045 * patch + 0.025 * Math.sin(x * 11.1 + z * 22.5));
       pos.push(x, heights[j * (nx + 1) + i], z);

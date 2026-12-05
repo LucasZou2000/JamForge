@@ -1,5 +1,15 @@
 import * as T from 'three';
-import { ground, trail, lots, chalk, nearTrail, smooth, signal, quarryApproach } from './land.js';
+import {
+  ground,
+  trail,
+  lots,
+  chalk,
+  nearTrail,
+  smooth,
+  signal,
+  quarryApproach,
+  apronDistance,
+} from './land.js';
 
 function seeded(seed) {
   return () => {
@@ -522,6 +532,21 @@ export function dressWorld(scene, { expanded }) {
         x = t.x + side * d.z * 2.65,
         z = t.z - side * d.x * 2.65,
         y = ground(x, z);
+      if (apronDistance(x, z) < 0.85) {
+        last = null;
+        continue;
+      }
+      if (last) {
+        // Keep the fence open where a doorway path enters the cart track.
+        for (let j = 1; j < 10; j++) {
+          if (
+            apronDistance(T.MathUtils.lerp(last.x, x, j / 10), T.MathUtils.lerp(last.z, z, j / 10)) < 0.85
+          ) {
+            last = null;
+            break;
+          }
+        }
+      }
       add('box', x, y + 0.55, z, 0.13, 1.12, 0.13, 0x766342, 0.13);
       if (last)
         for (const h of [0.46, 0.85]) beam([last.x, last.y + h, last.z], [x, y + h, z], 0.08, 0x8e7954);

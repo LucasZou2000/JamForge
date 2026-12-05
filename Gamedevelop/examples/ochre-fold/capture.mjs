@@ -73,6 +73,7 @@ try {
   )
     throw Error('Signal acceptance: ' + JSON.stringify(report.signal));
   report.lots = await page.evaluate(() => review.checkLots());
+  if (report.lots.some((b) => !b.passage)) throw Error(JSON.stringify(report.lots));
   report.walk = await page.evaluate(() => review.walkTest());
   // Real keyboard events and the same movement update used by animation frames.
   await page.evaluate(() => review.enterPlay());

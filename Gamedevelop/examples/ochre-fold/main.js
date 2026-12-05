@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { lots, signal, trail, ground, makeGround, routeLength } from './land.js';
+import { lots, lotPaths, signal, trail, ground, makeGround, routeLength } from './land.js';
 import { createSettlement } from './settlement.js';
 import { createBlockKit } from './blockout.js';
 
@@ -183,6 +183,7 @@ function input(dt) {
     );
 }
 const views = {
+  workshopPath: [[-1, 7.2, 8.5], [-6.3, 0.7, 15], 47],
   overview: [[-41, 37, 48], [1, 0.6, 2], 51],
   opposite: [[49, 29, -45], [2, 1, 3], 52],
   interior: [[-24, 0.0, 8.65], [-24, 1, 6.4], 70],
@@ -266,17 +267,33 @@ function checkSignal() {
   return result;
 }
 function checkLots() {
-  return buildings.map((b, i) => {
+  const results = buildings.map((b, i) => {
     const points = [0.15, 1.25, 1.98, 2.48, 2.9].map((z) => b.root.localToWorld(new T.Vector3(0, 0, z)));
+    const legs = [lotPaths[i], [...lotPaths[i]].reverse()].map((nodes) => {
+      player.x = nodes[0].x;
+      player.z = nodes[0].y;
+      const failed = [];
+      for (let n = 1; n < nodes.length; n++) {
+        const target = nodes[n];
+        if (!advance(target.x - player.x, target.y - player.z)) {
+          failed.push([player.x, player.z]);
+          break;
+        }
+      }
+      return failed;
+    });
     return {
       variant: lots[i][0],
       x: b.x,
       z: b.z,
       yaw: b.yaw,
-      passage: points.every((v) => canStand(v.x, v.z)),
+      connectorFailures: legs,
+      passage: points.every((v) => canStand(v.x, v.z)) && legs.every((f) => f.length === 0),
       sillError: Math.abs(points[2].y - ground(points[2].x, points[2].z)),
     };
   });
+  reset();
+  return results;
 }
 function bench() {
   posed = true;
