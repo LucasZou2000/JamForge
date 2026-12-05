@@ -29,3 +29,13 @@ The four extracted Skills passed the Skill schema check. The standalone modeling
 Before inspecting search results, the coordinator prepared sixteen English and Chinese symptoms for eight case IDs. An independent reviewer supplied another six for three cases. On the initial combined 20-case catalog, the first set retrieved the intended record first for 13/16 and within the first three for 15/16. The reviewer set retrieved it first for 2/6 and within the first three for 3/6. The misses exposed missing language for a detail shot that turns with a prefab, lettering on a faceted tank, and a roof-off view still blocked by furniture or structure.
 
 The catalog now includes the missing terminology and distinguishes an occupied roofed room from a cutaway. All 22 original questions are retained verbatim in the [regression set](../../../Gamedevelop/visual-cases/queries.json). The post-edit replay is a regression result for known queries. The external model runs use their earlier catalog.
+
+## Integrated release
+
+The coordinator reviewed the [boundary PR #9](https://github.com/LucasZou2000/JamForge/pull/9), [code cases PR #10](https://github.com/LucasZou2000/JamForge/pull/10) and [tool fixes PR #11](https://github.com/LucasZou2000/JamForge/pull/11). Their reviewed branch tips are `d1df0c3`, `f29591b` and `e82b547`. The [tool checkpoint](tools.md) records the consumer failures, fixes, concurrent export check and byte-identical frozen suite rebuild.
+
+The integrated catalog contains twenty case IDs. Three earlier field or production studies became searchable and five new code comparisons cover [follow-camera clearance](../../../Gamedevelop/visual-cases/records/code-camera-boom-clearance.md), [fixed-step jump input](../../../Gamedevelop/visual-cases/records/code-fixed-step-jump.md), [atlas playback](../../../Gamedevelop/visual-cases/records/code-atlas-action-clock.md), module camera framing and markings on faceted surfaces. An independent reviewer recomputed the camera projections and polygon intersections. All three new Python probes and both Three.js calculations passed after extraction.
+
+The release export contains four Skill ZIPs totaling 21,525 bytes, the independent case library and the Ochre Fold scene. A fresh extraction passed all 72 retrieval regressions with both fresh and cached indexes. The archive check followed 165 relative documentation links and resolved 10 distinct revision-pinned repository targets. Every case record is indexed by ID and reachable from the Markdown index. Each Skill's relative links resolve within its own ZIP.
+
+The [return review](external-review.md) fixes eighteen check IDs across the four briefs and records verdict and evidence separately for each model. Results await the owner's returned archives.
