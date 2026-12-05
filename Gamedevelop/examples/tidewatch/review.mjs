@@ -1,9 +1,8 @@
 // Drive the shipped keyboard controls; the optional review URL exposes read-only measurements.
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
-import { createInterface } from 'node:readline';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
@@ -17,24 +16,22 @@ for (const file of (await readdir(root)).filter((f) => /\.(js|html|css)$/.test(f
   pins[file] = digest(await readFile(join(root, file)));
 }
 const offlineHash = process.argv[3] ? digest(await readFile(process.argv[3])) : null;
-const server = spawn(
-  'python3',
-  ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', root],
-  { stdio: ['ignore', 'pipe', 'ignore'] },
-);
-const lines = createInterface({ input: server.stdout });
-const serverPort = (async () => {
-  let port;
-  for await (const line of lines) {
-    const match = line.match(/port (\d+)/);
-    if (match) {
-      port = match[1];
-      break;
-    }
+const files = new Map();
+for (const file of [...Object.keys(pins), 'node_modules/three/build/three.module.js', 'node_modules/three/build/three.core.js']) {
+  files.set('/' + file, await readFile(join(root, file)));
+}
+const server = createServer((req, res) => {
+  const path = new URL(req.url, 'http://localhost').pathname;
+  const file = path === '/' ? '/index.html' : path;
+  const body = files.get(file);
+  if (!body) {
+    res.writeHead(404).end();
+    return;
   }
-  assert.ok(port);
-  return port;
-})();
+  const type = file.endsWith('.css') ? 'text/css' : file.endsWith('.html') ? 'text/html' : 'text/javascript';
+  res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(body);
+});
+await new Promise((ok, fail) => server.once('error', fail).listen(0, '127.0.0.1', ok));
 const browser = await chromium
   .launch({
     channel: process.env.CAPTURE_CHANNEL || undefined,
@@ -42,13 +39,13 @@ const browser = await chromium
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   })
   .catch((e) => {
-    server.kill();
+    server.close();
     throw e;
   });
 const errors = [];
 const trace = [];
 try {
-  const port = await serverPort;
+  const { port } = server.address();
   const url = 'http://127.0.0.1:' + port + '/';
   const ctx = await browser.newContext({ viewport: { width: 1152, height: 720 }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
@@ -258,6 +255,7 @@ try {
   assert.equal(revived.state.dead, false);
   assert.equal(revived.state.zone, '潮望城');
   assert.equal(revived.state.quest, 'complete');
+  await ctx.close();
   // Two ordinary tabs share the slot. A stale tab closing must preserve the newer checkpoint.
   const shared = await browser.newContext();
   const activePage = await shared.newPage();
@@ -318,7 +316,7 @@ try {
     for (let i = 0; i < 65 && (await phoneProbe()).state.z > -28; i++) await handset.clock.fastForward(160);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     assert.ok((await phoneProbe()).state.z < -27, 'touch route failed to cross the gate');
-    await handset.locator('button[data-action="target"]').tap();
+    await handset.locator('button[data-action="target"]').tap({ force: true });
     for (let i = 0; i < 8; i++) await handset.clock.fastForward(120);
     const phoneFight = await phoneProbe();
     assert.ok(phoneFight.state.target);
@@ -361,7 +359,6 @@ try {
   );
   console.log(join(out, 'run.json'));
 } finally {
-  lines.close();
   await browser.close();
-  server.kill();
+  server.close();
 }

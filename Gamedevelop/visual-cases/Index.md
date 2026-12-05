@@ -1,6 +1,6 @@
 # Portable visual case library
 
-Choose a symptom below or search in English or Chinese. The library contains six small browser comparisons, a Python root-motion probe, and editable studies of a tide station, a ticket press and spatially batched beacons. Each record identifies its source, evidence and replay requirements. The whole-map game has its own package.
+Choose a symptom below or search in English or Chinese. The library contains six small browser comparisons, a Python root-motion probe, and editable studies of a tide station, a ticket press, spatially batched beacons and a flexing character joint. Each record identifies its source, evidence and replay requirements. The whole-map game has its own package.
 
 | Case | Use when |
 | --- | --- |
@@ -47,6 +47,7 @@ Start in `Gamedevelop/visual-cases/` in the checkout or extract `visual-cases.zi
 | Replay | Working directory | Entry point |
 | --- | --- | --- |
 | Six browser comparisons | Library root | Interactive viewer and capture commands below |
+| [Character joint weights](records/character-joint-weights.md) | Library root | Run `node studies/character-joint-weights/capture.mjs` to capture the posed sleeve and measure its vertex edges and joint diameter. |
 | [Tide station](records/model-interior-sightlines.md) | `studies/tide-station/` | Start `npm run preview`, then run `npm run capture -- NEW_DIRECTORY` in another shell in the same directory. |
 | [Ticket press](records/motion-press-contact.md) | `studies/ticket-press/` | Run `npm test` for contacts and independent playback, or `npm run capture` for the timed browser study. |
 | [Spatially batched beacons](records/render-spatial-batches.md) | `studies/beacons/` | Run `npm run capture -- NEW_DIRECTORY` for four cameras and three submission modes. |
