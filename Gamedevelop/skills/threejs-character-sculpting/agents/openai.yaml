@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three.js Character Sculpting"
+  short_description: "Sculpt characters and verify weighted joint deformation"

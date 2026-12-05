@@ -1,0 +1,106 @@
+{
+  "three": "0.185.0",
+  "browser": "158.0.8127.108",
+  "graphics": "ANGLE SwiftShader",
+  "dpr": 1,
+  "rings": 49,
+  "verticesPerRing": 24,
+  "restMismatchMm": 0.000004,
+  "rigidEndMismatchMm": 0,
+  "samples": [
+    {
+      "degrees": 0,
+      "rigid": {
+        "mixedRings": 0,
+        "maxWeightStep": 1,
+        "outerEdgeStartVertex": 12,
+        "bindEdgeMm": 15.003155,
+        "bentEdgeMm": 15.003155,
+        "maxOuterRatio": 1,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 223.619848
+      },
+      "graded": {
+        "mixedRings": 21,
+        "maxWeightStep": 0.071213,
+        "outerEdgeStartVertex": 708,
+        "bindEdgeMm": 15.109973,
+        "bentEdgeMm": 15.109975,
+        "maxOuterRatio": 1,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 223.619848
+      }
+    },
+    {
+      "degrees": 45,
+      "rigid": {
+        "mixedRings": 0,
+        "maxWeightStep": 1,
+        "outerEdgeStartVertex": 564,
+        "bindEdgeMm": 15.000013,
+        "bentEdgeMm": 99.60596,
+        "maxOuterRatio": 6.640392,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 223.619848
+      },
+      "graded": {
+        "mixedRings": 21,
+        "maxWeightStep": 0.071213,
+        "outerEdgeStartVertex": 516,
+        "bindEdgeMm": 15.02624,
+        "bentEdgeMm": 20.029929,
+        "maxOuterRatio": 1.332997,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 206.597801
+      }
+    },
+    {
+      "degrees": 86,
+      "rigid": {
+        "mixedRings": 0,
+        "maxWeightStep": 1,
+        "outerEdgeStartVertex": 564,
+        "bindEdgeMm": 15.000013,
+        "bentEdgeMm": 163.811193,
+        "maxOuterRatio": 10.920737,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 223.619848
+      },
+      "graded": {
+        "mixedRings": 21,
+        "maxWeightStep": 0.071213,
+        "outerEdgeStartVertex": 468,
+        "bindEdgeMm": 15.090661,
+        "bentEdgeMm": 22.790717,
+        "maxOuterRatio": 1.510253,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 163.545204
+      }
+    },
+    {
+      "degrees": 105,
+      "rigid": {
+        "mixedRings": 0,
+        "maxWeightStep": 1,
+        "outerEdgeStartVertex": 564,
+        "bindEdgeMm": 15.000013,
+        "bentEdgeMm": 186.935297,
+        "maxOuterRatio": 12.462342,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 223.619848
+      },
+      "graded": {
+        "mixedRings": 21,
+        "maxWeightStep": 0.071213,
+        "outerEdgeStartVertex": 444,
+        "bindEdgeMm": 15.123857,
+        "bentEdgeMm": 23.494464,
+        "maxOuterRatio": 1.55347,
+        "bindDiameterMm": 223.619848,
+        "elbowDiameterMm": 136.131139
+      }
+    }
+  ],
+  "browserErrors": [],
+  "imageSha256": "7c075e5aef924089eb39074fd86a624a18ce8ccdc745ffb2179569d5a576a64d"
+}
