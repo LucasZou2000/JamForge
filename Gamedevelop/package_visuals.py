@@ -17,10 +17,10 @@ SOURCES = [
     "Gamedevelop/skills/threejs-world-composition",
     "Gamedevelop/skills/threejs-asset-modeling",
     "Gamedevelop/skills/threejs-animation",
-    "Gamedevelop/skills/threejs-render-profiling",
     "Gamedevelop/visual-cases",
     "Gamedevelop/examples/ochre-fold",
 ]
+PROFILING_SKILL = "Gamedevelop/skills/threejs-render-profiling"
 
 
 def git(*args):
@@ -59,8 +59,10 @@ def main():
     args = parser.parse_args()
     revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
     files = {}
-    available = git("ls-tree", "-d", "--name-only", revision, "--", *SOURCES).decode().splitlines()
-    for source in available:
+    sources = list(SOURCES)
+    if git("ls-tree", "-d", revision, "--", PROFILING_SKILL):
+        sources.append(PROFILING_SKILL)
+    for source in sources:
         entries = git("ls-tree", "-r", "-z", revision + ":" + source).split(b"\0")
         files[source] = [entry.split(b"\t", 1) for entry in entries if entry]
     args.destination.mkdir(parents=True, exist_ok=False)
