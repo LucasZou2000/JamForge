@@ -30,7 +30,15 @@ The first two queries retrieve the return-sightline and repeated-post cases. The
 
 ## Run one comparison
 
-Copy the whole `visual-cases` folder. With Node 18+ and npm, install its locked dependencies. For the interactive viewer, run a local server from this folder and open [the lab](http://127.0.0.1:8148/lab/). Choose a case, condition and camera. The nav refreshes the scene with an independent pose on each selection.
+Use the working directory for the replay you need. ZIP paths are relative to the folder where you extract the named archive.
+
+| Replay | From the JamForge checkout | From an exported ZIP |
+| --- | --- | --- |
+| Case search, browser lab and root-motion probe | `Gamedevelop/visual-cases/` | Extract `visual-cases.zip` and enter `visual-cases/`. The root-motion probe also reads the two original animation ZIPs named in its case. |
+| Building kit and whole-map route | `Gamedevelop/examples/ochre-fold/` | Extract `ochre-fold.zip` and enter `ochre-fold/`. The kit inspector and game share this directory. |
+| Independent ticket press | `Gamedevelop/skills/threejs-animation/assets/ticket-press/` | Extract `threejs-animation.zip` and enter `threejs-animation/assets/ticket-press/`. The Skill guidance is under `threejs-animation/references/`. |
+
+For the six browser comparisons, use the first row. With Node 18+ and npm, install the locked dependencies. For the interactive viewer, run a local server from this folder and open [the lab](http://127.0.0.1:8148/lab/). Choose a case, condition and camera. The nav refreshes the scene with an independent pose on each selection.
 
 ```sh
 npm ci
