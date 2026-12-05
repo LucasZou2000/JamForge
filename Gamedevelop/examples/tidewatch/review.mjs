@@ -4,8 +4,8 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 const out = process.argv[2];
 if (!out) throw new Error('Pass a new output directory');
@@ -54,10 +54,11 @@ try {
   await page.waitForSelector('#play[data-ready="true"]');
   assert.equal(await page.evaluate(() => typeof window.tidewatchReview), 'undefined');
   await page.screenshot({ path: join(out, 'city.jpg'), type: 'jpeg', quality: 88 });
+  await page.goto('about:blank');
+  await page.clock.install({ time: new Date('2026-12-05T00:00:00Z') });
   await page.goto(url + '?review');
   await page.waitForSelector('#play[data-ready="true"]');
-  await page.clock.install({ time: new Date('2026-12-05T00:00:00Z') });
-  await page.clock.pauseAt(new Date('2026-12-05T00:00:05Z'));
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 400)));
   const probe = () => page.evaluate(() => window.tidewatchReview());
   const step = (ms = 120) => page.clock.fastForward(ms);
   async function press(key) {
@@ -79,6 +80,7 @@ try {
       draws: p.draws,
       triangles: p.triangles,
     });
+    console.log(name, p.state.quest, p.state.level, p.state.hp);
     return p;
   }
   const initial = await record('city entry');
@@ -170,11 +172,13 @@ try {
       }
     }
     await press('2');
+    if (id === 0) {
+      await step(120);
+      await page.screenshot({ path: join(out, 'field.jpg'), type: 'jpeg', quality: 88 });
+    }
     for (let i = 0; i < 125; i++) {
       let p = await probe();
       if (!p.mobs[id].hp) break;
-      if (i === 8 && id === 0)
-        await page.screenshot({ path: join(out, 'field.jpg'), type: 'jpeg', quality: 88 });
       if (i % 7 === 0) await press('1');
       if (i % 24 === 0) await press('2');
       if (i === 53 && p.mobs[id].hp === before.mobs[id].hp) throw new Error('target did not take damage');
@@ -232,6 +236,51 @@ try {
   assert.equal(revived.state.dead, false);
   assert.equal(revived.state.zone, '潮望城');
   assert.equal(revived.state.quest, 'complete');
+  let offline = null;
+  if (process.argv[3]) {
+    const mobile = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+      deviceScaleFactor: 1,
+      offline: true,
+    });
+    const handset = await mobile.newPage();
+    const requests = [];
+    handset.on('request', (r) => requests.push(r.url().split(':')[0]));
+    handset.on('pageerror', (e) => errors.push(String(e)));
+    const file = pathToFileURL(resolve(process.argv[3])).href;
+    await handset.goto(file);
+    await handset.waitForSelector('#play[data-ready="true"]');
+    await handset.screenshot({ path: join(out, 'phone.jpg'), type: 'jpeg', quality: 86 });
+    await handset.locator('button[data-action="journal"]').first().tap();
+    await handset.locator('.tw-paper-actions [data-part="primary"]').tap();
+    await handset.goto('about:blank');
+    await handset.clock.install();
+    await handset.goto(file + '?review');
+    await handset.waitForSelector('#play[data-ready="true"]');
+    await handset.clock.pauseAt(new Date(await handset.evaluate(() => Date.now() + 400)));
+    const box = await handset.locator('#stick').boundingBox();
+    assert.ok(box);
+    const cdp = await mobile.newCDPSession(handset);
+    const before = await handset.evaluate(() => window.tidewatchReview().state.z);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - 24 }],
+    });
+    for (let i = 0; i < 4; i++) await handset.clock.fastForward(100);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const after = await handset.evaluate(() => window.tidewatchReview().state.z);
+    assert.ok(before - after > 1.0, 'touch joystick did not move the player');
+    assert.ok(requests.every((scheme) => scheme === 'file' || scheme === 'data' || scheme === 'about'));
+    offline = {
+      viewport: [390, 844],
+      network: 'offline',
+      requestSchemes: [...new Set(requests)],
+      touchTravelMetres: before - after,
+    };
+    await mobile.close();
+  }
   const pins = {};
   for (const filename of (await readdir(root))
     .filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js'))
@@ -251,13 +300,14 @@ try {
         skinned: initial.skinned,
         trace,
         servedSha256: pins,
+        offline,
         errors,
       },
       null,
       2,
     ) + '\n',
   );
-  console.log(trace);
+  console.log(join(out, 'run.json'));
 } finally {
   lines.close();
   await browser.close();

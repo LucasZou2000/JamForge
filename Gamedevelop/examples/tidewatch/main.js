@@ -169,6 +169,7 @@ function save() {
 let yaw = Number.isFinite(saved?.cameraYaw) ? saved.cameraYaw : 0,
   pitch = 0.07,
   zoom = 5.9;
+let shoulder = 0;
 let currentRange = null,
   followDistance = null;
 const focus = new T.Vector3(),
@@ -188,8 +189,20 @@ function cameraFrame(dt) {
   const p = game.player;
   focus.set(p.x, world.heightAt(p.x, p.z) + 1.3, p.z);
   const sin = Math.sin(yaw),
-    cos = Math.cos(yaw),
-    horizontal = Math.cos(pitch) * zoom;
+    cos = Math.cos(yaw);
+  const inCombat = Boolean(game.mobs[game.targetId]?.hp);
+  const goalShoulder = inCombat ? 1.5 : 0.26;
+  shoulder = T.MathUtils.lerp(shoulder, goalShoulder, 1 - Math.exp(-dt * 8));
+  // Keep the selected creature visible past the player, including at close range.
+  for (let i = 1; i <= 5; i++) {
+    const offset = (shoulder * i) / 5,
+      x = p.x + cos * offset,
+      z = p.z - sin * offset;
+    if (!world.canStand(x, z, 0.2)) break;
+    focus.x = x;
+    focus.z = z;
+  }
+  const horizontal = Math.cos(pitch) * zoom;
   proposed.set(sin * horizontal, Math.sin(pitch) * zoom + 0.45, cos * horizontal);
   let allowed = 1;
   const steps = Math.ceil(zoom / 0.28);
