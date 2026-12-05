@@ -32,11 +32,16 @@ checks=[]
 for row in rows(work/'environments-evidence.tsv'):
     outer, member = row['archive'],row['member_or_file']
     checks.append((row['id'],outer or member, member if outer else '',row['sha256_of_member']))
+for row in rows(work/'environments-upstream.tsv'):
+    checks.append((row['id'],row['observed_url'],'',row['response_sha256']))
 for row in rows(work/'appearance-sources.tsv'):
     checks.append((row['id'],row['local_file_or_upstream_permalink'],row['archive_member'],row['sha256_inspected']))
 for row in rows(work/'interaction-evidence.tsv'):
     is_web=row['acquisition']=='reference-only'
     checks.append((row['id'],raw_url(row['upstream']) if is_web else row['hashed_file'],'',row['sha256']))
+covered={ident for ident, _, _, _ in checks}
+if covered != intake.keys():
+    raise ValueError(f'Ledger IDs missing {sorted(intake.keys()-covered)}, extra {sorted(covered-intake.keys())}')
 def check(item):
     ident,outer,member,expected=item
     try:

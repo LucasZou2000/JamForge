@@ -76,7 +76,17 @@ if args.tracks:
     reviewed = set()
     for group,prefixes in [('environments','BPHTI'),('appearance','CDRMLVF'),('interaction','AUKX')]:
         text = (work / (group+'.md')).read_text()
-        found = set(re.findall(r'(?m)^\s*(?:\|\s*|#{2,4}\s+)(?:<a[^>]+></a>\s*)?[*`]*(?:\[)?([A-Z]\d{2})\b', text))
+        primary_rows = re.findall(
+            r'^\| ([A-Z]\d{2})(?: \| (?:[^|\n]+ \| )?(Primary|Backup|Alternate|Expansion)\b| · ([PAE])/)',
+            text, re.MULTILINE)
+        rank_labels = {'Primary':'主选', 'Backup':'备选', 'Alternate':'备选', 'Expansion':'扩展',
+                       'P':'主选', 'A':'备选', 'E':'扩展'}
+        found = {ident for ident, _, _ in primary_rows}
+        if len(found) != len(primary_rows):
+            failures.append(f'{group} has duplicate primary entries')
+        for ident, label, short in primary_rows:
+            if ident not in ranks or rank_labels[label or short] != ranks[ident]['排序']:
+                failures.append(f'{group} rank differs for {ident}')
         expected = {i for i in manifest if i[0] in prefixes}
         if found != expected:
             failures.append(f'{group} primary IDs missing {sorted(expected-found)}, extra {sorted(found-expected)}')

@@ -11,3 +11,5 @@ Read the GDD and identify the player action, camera and nearest useful viewing d
 | Find a reproduced crossing, material, light or render technique | [Visual cases](../Gamedevelop/visual-cases/Index.md) | Browse the catalog or query the local BM25 index, then open the case's evidence and limits |
 
 Build portable ZIPs from a committed revision with `python3 Gamedevelop/package_visuals.py NEW_DIRECTORY` at the repository root. This produces the Skill folders present in the selected revision, a case library, and the runnable example. Each ZIP extracts under its own name. Install the chosen Skill folder in the consuming agent or read its Markdown directly. Each example declares its own dependencies. Use the case library alongside any Skill.
+
+To compare original candidates and alternatives, use the [full 228-item research review](../Docs/Work/visual-survey/Index.md). Its three specialist tracks distinguish direct source inspection, published references and browser experiments. The case search indexes the smaller set of demonstrated techniques.
