@@ -1,0 +1,224 @@
+// Drive the shipped keyboard controls; the optional review URL exposes read-only measurements.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
+import { createInterface } from 'node:readline';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
+const out = process.argv[2];
+if (!out) throw new Error('Pass a new output directory');
+await mkdir(out);
+const root = fileURLToPath(new URL('./', import.meta.url));
+const server = spawn(
+  'python3',
+  ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', root],
+  { stdio: ['ignore', 'pipe', 'ignore'] },
+);
+const lines = createInterface({ input: server.stdout });
+const browser = await chromium
+  .launch({
+    channel: process.env.CAPTURE_CHANNEL || undefined,
+    executablePath: process.env.CHROME_PATH || undefined,
+    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  })
+  .catch((e) => {
+    server.kill();
+    throw e;
+  });
+const errors = [];
+const trace = [];
+try {
+  let port;
+  for await (const line of lines) {
+    const match = line.match(/port (\d+)/);
+    if (match) {
+      port = match[1];
+      break;
+    }
+  }
+  assert.ok(port);
+  const url = 'http://127.0.0.1:' + port + '/';
+  const ctx = await browser.newContext({ viewport: { width: 1152, height: 720 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(String(e)));
+  page.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text());
+  });
+  await page.goto(url);
+  await page.waitForSelector('#play[data-ready="true"]');
+  assert.equal(await page.evaluate(() => typeof window.tidewatchReview), 'undefined');
+  await page.screenshot({ path: join(out, 'city.jpg'), type: 'jpeg', quality: 88 });
+  await page.goto(url + '?review');
+  await page.waitForSelector('#play[data-ready="true"]');
+  await page.clock.install({ time: new Date('2026-12-05T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-12-05T00:00:05Z'));
+  const probe = () => page.evaluate(() => window.tidewatchReview());
+  const step = (ms = 120) => page.clock.fastForward(ms);
+  async function press(key) {
+    await page.keyboard.press(key);
+    await step(50);
+  }
+  async function record(name) {
+    const p = await probe();
+    trace.push({
+      name,
+      position: [p.state.x, p.state.z],
+      zone: p.state.zone,
+      quest: p.state.quest,
+      level: p.state.level,
+      xp: p.state.xp,
+      loot: p.state.loot,
+      hp: p.state.hp,
+      range: p.far,
+      draws: p.draws,
+      triangles: p.triangles,
+    });
+    return p;
+  }
+  const initial = await record('city entry');
+  assert.ok(initial.skinned >= 3);
+  const sceneID = initial.scene;
+  await press('e');
+  assert.equal((await probe()).state.dialog, null);
+  await press('v');
+  await step();
+  assert.equal((await probe()).far, 145);
+  await press('v');
+  await step();
+  assert.equal((await probe()).far, 55);
+  await record('short view');
+  await press('v');
+  await step();
+  const held = new Set();
+  async function hold(wanted) {
+    for (const k of [...held])
+      if (!wanted.includes(k)) {
+        await page.keyboard.up(k);
+        held.delete(k);
+      }
+    for (const k of wanted)
+      if (!held.has(k)) {
+        await page.keyboard.down(k);
+        held.add(k);
+      }
+  }
+  async function walk(x, z, tolerance = 0.52) {
+    let previous = null,
+      stalled = 0;
+    for (let i = 0; i < 350; i++) {
+      const { state } = await probe(),
+        dx = x - state.x,
+        dz = z - state.z;
+      if (Math.hypot(dx, dz) <= tolerance) {
+        await hold([]);
+        return;
+      }
+      assert.ok(!state.dead, 'player died walking');
+      const wanted = [];
+      if (Math.abs(dx) > 0.27) wanted.push(dx > 0 ? 'd' : 'a');
+      if (Math.abs(dz) > 0.27) wanted.push(dz > 0 ? 's' : 'w');
+      const coord = state.x.toFixed(2) + ',' + state.z.toFixed(2);
+      stalled = coord === previous ? stalled + 1 : 0;
+      previous = coord;
+      assert.ok(stalled < 9, 'walk blocked at ' + coord + ' towards ' + x + ',' + z);
+      await hold(wanted);
+      await step(Math.hypot(dx, dz) < 1.4 ? 65 : 155);
+    }
+    throw new Error('walk timed out');
+  }
+  await walk(1.4, 11.8);
+  await press('e');
+  assert.ok((await probe()).state.dialog);
+  await press('e');
+  assert.equal((await record('quest accepted')).state.quest, 'active');
+  await press('j');
+  assert.ok((await probe()).state.journal);
+  await press('Escape');
+  await walk(0, 3);
+  await walk(0, -14);
+  assert.equal((await record('through north gate')).state.zone, '琥珀荒原');
+  await walk(0, -28);
+  async function fight(id) {
+    const before = await probe();
+    for (let i = 0; i < 4; i++) {
+      await press('Tab');
+      const reached = await probe();
+      if (reached.mobs[id].hp && reached.state.target) {
+        // The normal auto-target picks the nearest living creature; confirm the actual damaged ID below.
+        break;
+      }
+    }
+    await press('2');
+    for (let i = 0; i < 125; i++) {
+      let p = await probe();
+      if (!p.mobs[id].hp) break;
+      if (i === 8 && id === 0)
+        await page.screenshot({ path: join(out, 'field.jpg'), type: 'jpeg', quality: 88 });
+      if (i % 7 === 0) await press('1');
+      if (i % 24 === 0) await press('2');
+      if (i === 53 && p.mobs[id].hp === before.mobs[id].hp) throw new Error('target did not take damage');
+      await step();
+    }
+    const p = await probe();
+    assert.equal(p.mobs[id].hp, 0, 'enemy ' + id + ' survived');
+    const drop = p.mobs[id];
+    await walk(drop.x, drop.z, 1.7);
+    await press('e');
+    assert.equal((await probe()).mobs[id].drop, false);
+  }
+  await fight(0);
+  assert.equal((await record('first fragment')).state.loot, 1);
+  await walk(-4.6, -36);
+  await fight(1);
+  const ready = await record('second fragment');
+  assert.equal(ready.state.quest, 'ready');
+  assert.equal(ready.state.level, 2);
+  assert.ok(!ready.state.skills[2].locked);
+  assert.equal(ready.scene, sceneID);
+  await walk(0, -21);
+  await walk(0, 3);
+  await walk(1.5, 11.4);
+  await press('e');
+  await press('e');
+  const complete = await record('reward delivered');
+  assert.equal(complete.state.quest, 'complete');
+  assert.equal(complete.state.loot, 0);
+  assert.equal(complete.scene, sceneID);
+  await page.screenshot({ path: join(out, 'return.jpg'), type: 'jpeg', quality: 88 });
+  await page.reload();
+  await step(150);
+  await page.waitForSelector('#play[data-ready="true"]');
+  assert.equal((await record('restore after reload')).state.quest, 'complete');
+  const pins = {};
+  for (const filename of (await readdir(root))
+    .filter((f) => /\.(js|html|css)$/.test(f) && !f.endsWith('.test.js'))
+    .sort()) {
+    const bytes = await (await ctx.request.get(url + encodeURIComponent(filename))).body();
+    assert.deepEqual(bytes, await readFile(join(root, filename)));
+    pins[filename] = createHash('sha256').update(bytes).digest('hex');
+  }
+  assert.deepEqual(errors, []);
+  await writeFile(
+    join(out, 'run.json'),
+    JSON.stringify(
+      {
+        browser: browser.version(),
+        viewport: [1152, 720],
+        mode: 'normal public keyboard controls; review clock drives display time; software WebGL; no frame-time claim',
+        skinned: initial.skinned,
+        trace,
+        servedSha256: pins,
+        errors,
+      },
+      null,
+      2,
+    ) + '\n',
+  );
+  console.log(trace);
+} finally {
+  lines.close();
+  await browser.close();
+  server.kill();
+}

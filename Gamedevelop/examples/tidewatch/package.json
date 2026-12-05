@@ -5,8 +5,14 @@
   "scripts": {
     "start": "python3 -m http.server 8191 --bind 127.0.0.1",
     "test": "node --test game.test.js",
-    "review": "node review.mjs"
+    "review": "node review.mjs",
+    "offline": "node offline.mjs"
   },
-  "dependencies": { "three": "0.185.0" },
-  "devDependencies": { "playwright": "1.58.2" }
+  "dependencies": {
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2"
+  }
 }

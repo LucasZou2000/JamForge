@@ -1,0 +1,35 @@
+import { build } from 'esbuild';
+import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const output = process.argv[2];
+if (!output) throw new Error('Usage: npm run offline -- NEW_FILE.html');
+const root = fileURLToPath(new URL('.', import.meta.url));
+const [bundle, source, css, notice] = await Promise.all([
+  build({
+    absWorkingDir: root,
+    entryPoints: ['main.js'],
+    bundle: true,
+    minify: true,
+    legalComments: 'inline',
+    target: 'es2022',
+    format: 'iife',
+    write: false,
+  }),
+  readFile(new URL('index.html', import.meta.url), 'utf8'),
+  readFile(new URL('hud.css', import.meta.url), 'utf8'),
+  readFile(new URL('node_modules/three/LICENSE', import.meta.url), 'utf8'),
+]);
+const js = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+const html = source
+  .replace(/<link\b[^>]*href="\.\/hud\.css"[^>]*>/, () => '<style>' + css + '</style>')
+  .replace(/<script type="importmap">[\s\S]*?<\/script>/, '')
+  .replace(
+    /<script type="module">[\s\S]*?<\/script>/,
+    () =>
+      '<script>try{' +
+      js +
+      '}catch(e){const n=document.getElementById("boot");n.hidden=false;n.textContent=e.message;throw e;}</script>',
+  )
+  .replace('</html>', () => '<!-- Three.js license\n' + notice + '-->\n</html>');
+await writeFile(output, html, { flag: 'wx' });
+console.log(output, Buffer.byteLength(html), 'bytes');
