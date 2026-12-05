@@ -1942,5 +1942,103 @@
       "external": [],
       "run": "upstream-browser"
     }
-  ]
+  ],
+  "canvasDiagnostic": {
+    "setting": {
+      "browser": "158.0.8127.108",
+      "host": "Apple M2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "extraGpuFlags": [
+        "--enable-unsafe-webgpu",
+        "--use-webgpu-adapter=swiftshader"
+      ],
+      "canvasDiagnostic": true,
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    },
+    "results": [
+      {
+        "id": "V05",
+        "filename": "webgpu_tsl_vfx_linkedparticles.html",
+        "sha256": "40c68bb30d14a8ec89e979fa3cd09289d5dc68830540d9db146171342fe15045",
+        "calls": {
+          "gl": 0,
+          "gpu": 277
+        },
+        "canvases": [
+          [
+            480,
+            300
+          ],
+          [
+            169,
+            36
+          ],
+          [
+            478,
+            78
+          ],
+          [
+            478,
+            78
+          ],
+          [
+            300,
+            150
+          ]
+        ],
+        "cssObjects": 0,
+        "frameSha256": "a11009b23292524a4f3acd01ba76775ad21ed26bdeb95b01390fac10ea4096c2",
+        "errors": [],
+        "missing": [
+          "/V05/examples/example.css"
+        ],
+        "external": []
+      },
+      {
+        "id": "F08",
+        "filename": "webgpu_compute_points.html",
+        "sha256": "4a8fe355bf83767df4a57a3293f79e72024d8acaf23d249f67f67732d06702c7",
+        "calls": {
+          "gl": 0,
+          "gpu": 50
+        },
+        "canvases": [
+          [
+            480,
+            300
+          ],
+          [
+            169,
+            36
+          ],
+          [
+            478,
+            78
+          ],
+          [
+            478,
+            78
+          ],
+          [
+            300,
+            150
+          ]
+        ],
+        "cssObjects": 0,
+        "frameSha256": "a4f742fc1231756b3ae09c9027828cb966b84250fa10b78f0673eb6f7ee27990",
+        "errors": [],
+        "missing": [
+          "/F08/examples/example.css"
+        ],
+        "external": []
+      }
+    ]
+  }
 }

@@ -100,6 +100,7 @@ const setting = {
   arch: process.arch,
   rendering: "ANGLE SwiftShader requested",
   extraGpuFlags: extraGpu,
+  canvasDiagnostic: process.env.SWEEP_CANVAS === "1",
   viewport: [480, 300],
   dpr: 1,
   sampleWindowMs: 1800,
@@ -183,6 +184,12 @@ try {
           waitUntil: "domcontentloaded",
           timeout: 35000,
         });
+        if (setting.canvasDiagnostic) {
+          // Isolate the original canvas from controls that obscure the small desktop viewport.
+          await page.addStyleTag({content: "body > :not(canvas) {visibility:hidden!important} canvas {position:fixed!important;inset:0!important;z-index:2147483647!important}"});
+          await page.mouse.move(45, 80);
+          await page.mouse.move(375, 190, {steps: 16});
+        }
         await page.waitForTimeout(setting.sampleWindowMs);
         Object.assign(
           obs,
