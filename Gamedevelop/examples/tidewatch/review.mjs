@@ -263,21 +263,39 @@ try {
     const box = await handset.locator('#stick').boundingBox();
     assert.ok(box);
     const cdp = await mobile.newCDPSession(handset);
-    const before = await handset.evaluate(() => window.tidewatchReview().state.z);
+    const phoneProbe = () => handset.evaluate(() => window.tidewatchReview());
+    const phoneStart = await phoneProbe();
+    const before = phoneStart.state.z;
+    assert.ok(Math.abs(phoneStart.framing.warden) < 0.94, 'opening Warden outside the phone frame');
     await cdp.send('Input.dispatchTouchEvent', {
       type: 'touchStart',
       touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - 24 }],
     });
     for (let i = 0; i < 4; i++) await handset.clock.fastForward(100);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    const after = await handset.evaluate(() => window.tidewatchReview().state.z);
+    const after = (await phoneProbe()).state.z;
     assert.ok(before - after > 1.0, 'touch joystick did not move the player');
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: box.x + box.width / 2, y: box.y + box.height / 2 - 28 }],
+    });
+    for (let i = 0; i < 65 && (await phoneProbe()).state.z > -28; i++) await handset.clock.fastForward(160);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    assert.ok((await phoneProbe()).state.z < -27, 'touch route failed to cross the gate');
+    await handset.locator('button[data-action="target"]').tap();
+    for (let i = 0; i < 8; i++) await handset.clock.fastForward(120);
+    const phoneFight = await phoneProbe();
+    assert.ok(phoneFight.state.target);
+    assert.ok(Math.abs(phoneFight.framing.player) < 0.62 && Math.abs(phoneFight.framing.target) < 0.86,
+      'phone combat should keep both the player and target on screen');
+    await handset.screenshot({ path: join(out, 'phone-combat.jpg'), type: 'jpeg', quality: 86 });
     assert.ok(requests.every((scheme) => scheme === 'file' || scheme === 'data' || scheme === 'about'));
     offline = {
       viewport: [390, 844],
       network: 'offline',
       requestSchemes: [...new Set(requests)],
       touchTravelMetres: before - after,
+      combatFrameNDC: phoneFight.framing,
     };
     await mobile.close();
   }

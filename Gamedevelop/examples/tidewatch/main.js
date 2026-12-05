@@ -18,7 +18,12 @@ const scene = new T.Scene();
 const horizon = new T.Color(0xc8d5cf);
 scene.background = horizon;
 scene.fog = new T.Fog(horizon, 46, 95);
-const camera = new T.PerspectiveCamera(57, innerWidth / innerHeight, 0.08, 95);
+function fieldOfView(aspect) {
+  // Give the narrow screen enough horizontal sight to show the Warden from the square.
+  return T.MathUtils.clamp(T.MathUtils.radToDeg(2 * Math.atan(0.34 / aspect)), 57, 75);
+}
+const aspect = innerWidth / innerHeight;
+const camera = new T.PerspectiveCamera(fieldOfView(aspect), aspect, 0.08, 95);
 const ambient = new T.HemisphereLight(0xfff2d6, 0x949b9c, 1.65);
 const sun = new T.DirectionalLight(0xffe3b3, 2.3);
 sun.position.set(-38, 60, 28);
@@ -191,7 +196,8 @@ function cameraFrame(dt) {
   const sin = Math.sin(yaw),
     cos = Math.cos(yaw);
   const inCombat = Boolean(game.mobs[game.targetId]?.hp);
-  const goalShoulder = inCombat ? 1.5 : 0.26;
+  const halfWidth = zoom * (followDistance ?? 1) * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+  const goalShoulder = Math.min(inCombat ? 1.5 : 0.26, halfWidth * 0.45);
   shoulder = T.MathUtils.lerp(shoulder, goalShoulder, 1 - Math.exp(-dt * 8));
   // Keep the selected creature visible past the player, including at close range.
   for (let i = 1; i <= 5; i++) {
@@ -357,6 +363,7 @@ stick.addEventListener('pointercancel', stickEnd);
 window.addEventListener('resize', () => {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
+  camera.fov = fieldOfView(camera.aspect);
   camera.updateProjectionMatrix();
 });
 
@@ -457,7 +464,15 @@ function frame(now) {
 refreshUI();
 cameraFrame(0);
 if (new URLSearchParams(location.search).has('review')) {
+  function screenX(root, height) {
+    return root.position.clone().add(new T.Vector3(0, height, 0)).project(camera).x;
+  }
   window.tidewatchReview = () => ({
+    framing: {
+      player: screenX(player.root, 1.3),
+      warden: screenX(warden.root, 1.4),
+      target: game.targetId === null ? null : screenX(enemies[game.targetId].root, 0.8),
+    },
     state: game.snapshot(yaw),
     mobs: game.mobs.map((m) => ({ ...m })),
     yaw,
