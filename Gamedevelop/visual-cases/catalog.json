@@ -200,5 +200,59 @@
       "动作位移叠加",
       "骨盆"
     ]
+  },
+  {
+    "id": "render-spatial-batches",
+    "area": "rendering",
+    "title": "Cull separate spatial batches on a route with empty sightlines",
+    "symptoms": "A single global instance bound stays visible in an empty channel. All repeated geometry is submitted outside the player view. Culling per bed reduces triangles at close range and adds draws in overview.",
+    "aliases": [
+      "spatial batching",
+      "frustum culling",
+      "global bounds",
+      "empty channel",
+      "out of view triangles",
+      "分区裁剪",
+      "空间分批",
+      "看向空地",
+      "视锥外三角形",
+      "全局包围球"
+    ]
+  },
+  {
+    "id": "motion-rig-compatibility",
+    "area": "animation",
+    "title": "Resolve missing hand sockets and mismatched inverse bind matrices",
+    "symptoms": "A clip walks correctly but attached tools drift or disappear. Matching joint names and parent names still distort a garment at rest.",
+    "aliases": [
+      "hand slot",
+      "bone path",
+      "bind pose mismatch",
+      "missing animation tracks",
+      "garment retarget",
+      "绑骨",
+      "挂点丢失",
+      "手部挂点",
+      "同名骨骼",
+      "逆绑定矩阵",
+      "衣服变形"
+    ]
+  },
+  {
+    "id": "model-export-anchors",
+    "area": "modeling",
+    "title": "Keep vehicle wheel anchors and correct chassis forward after export",
+    "symptoms": "Optimizing a rigged vehicle erases named nodes and wheel bindings. The camera moves in front because its assumed local forward axis points backward on this chassis.",
+    "aliases": [
+      "gltfpack keep names",
+      "semantic anchors",
+      "wheel node merge",
+      "chase camera forward",
+      "车轮挂点",
+      "合并丢节点",
+      "车头轴向",
+      "追车镜头反了",
+      "导出后车轮不转"
+    ]
   }
 ]

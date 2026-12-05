@@ -4,6 +4,8 @@
 
 Inspect the scene hierarchy, bind pose, skin, clip names and target paths on the actual import. Confirm the forward axis with a real stride and the scale with a ground marker. A matching clip name alone says little about proportions, bone orientation or achieved travel. Remap or retarget from the bind poses if the source and target rigs differ, then check the feet and hands on the target.
 
+Resolve the actual clip target paths on the shipping asset. Count unbound channels and check equipment sockets separately from the gait. Compare local rest transforms and inverse bind matrices before reusing an accessory or a weighted garment. The same joint and parent names can coexist with different binds. Animate a rigid part around its named transform even when the asset has no skin. The optional case library records the measured assets under `motion-rig-compatibility`.
+
 Give each independently animated skinned instance its own bones and skeleton bindings. In Three.js, `clone` from `three/addons/utils/SkeletonUtils.js` clones the rig hierarchy when the source root includes the meshes and their bones. Geometry and materials can still be shared. Keep each instance's mixer/actions and morph weights local. For overlays, identify which bone or morph channels each layer writes and normalize the transition weights. Check a transition halfway through as well as at its boundaries. On a one-shot completion, match the finishing action to the live state before restoring the base pose. Remove listeners on interruption or despawn.
 
 ## Who moves the actor

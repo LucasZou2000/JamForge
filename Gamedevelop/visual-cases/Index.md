@@ -1,6 +1,6 @@
 # Portable visual case library
 
-Choose a symptom below or search in English or Chinese. Read the case before opening a source pack. Six original browser experiments run from this folder. A seventh experiment measures original asset files with Python. Two companion records summarize observed results from the animation Skill and Ochre Fold and identify their independently packaged replay sources.
+Choose a symptom below or search in English or Chinese. Read the case before opening a source pack. Six original browser experiments run from this folder. A seventh experiment measures original asset files with Python. Companion records point to the independent animation, building and spatial-batch fixtures.
 
 | Case | Use when |
 | --- | --- |
@@ -10,8 +10,11 @@ Choose a symptom below or search in English or Chinese. Read the case before ope
 | [style-toon-bands](records/style-toon-bands.md) | A rounded silhouette looks flat or the shading obscures its profile. |
 | [lighting-signal-bloom](records/lighting-signal-bloom.md) | A bright halo obscures the fixture or the approach remains dark. |
 | [render-repeated-posts](records/render-repeated-posts.md) | Many copies of one mesh each cost a draw call. |
+| [render-spatial-batches](records/render-spatial-batches.md) | An empty view submits every instance because the global bound remains visible. |
 | [kit-open-threshold](records/kit-open-threshold.md) | A modular opening needs proof at body scale after assembly. |
 | [motion-press-contact](records/motion-press-contact.md) | Interacting with one prop moves its neighbour or misses contact. |
+| [motion-rig-compatibility](records/motion-rig-compatibility.md) | The feet move correctly but an attached prop or garment fails on another actor. |
+| [model-export-anchors](records/model-export-anchors.md) | An optimized car loses wheel sockets or reverses the chase camera. |
 | [motion-root-ownership](records/motion-root-ownership.md) | A character slips or gains the walk distance twice. |
 
 ## Search by symptom
@@ -26,7 +29,7 @@ python3 search.py --build /tmp/visual-cases.bm25.json
 python3 search.py --index /tmp/visual-cases.bm25.json --check
 ```
 
-The first two queries retrieve the return-sightline and repeated-post cases. The [23 regression queries](queries.json) cover both languages, overlapping vocabulary, explicit IDs and two empty results. The cached index includes the catalog digest. Rebuild it after editing the catalog. To add a case, retain a stable ID, supply fit, limits, comparison and evidence, add its symptoms and aliases, then add an independent phrasing to the queries.
+The first two queries retrieve the return-sightline and repeated-post cases. The [Regression queries](queries.json) cover both languages, overlapping vocabulary, explicit IDs and two empty results. The cached index includes the catalog digest. Rebuild it after editing the catalog. To add a case, retain a stable ID, supply fit, limits, comparison and evidence, add its symptoms and aliases, then add an independent phrasing to the queries.
 
 ## Run one comparison
 

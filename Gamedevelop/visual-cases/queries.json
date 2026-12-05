@@ -21,5 +21,11 @@
   ["UnrealBloomPass", "modeling", null],
   ["火星轨道外汇报价", null, null],
   ["root motion walk travels twice", null, "motion-root-ownership"],
-  ["角色滑步，根位移叠加了", null, "motion-root-ownership"]
+  ["角色滑步，根位移叠加了", null, "motion-root-ownership"],
+  ["空地上的全局包围球仍在提交三角形", null, "render-spatial-batches"],
+  ["global bound overlaps empty channel frustum", null, "render-spatial-batches"],
+  ["同名骨骼但衣服变形，逆绑定矩阵有差异", null, "motion-rig-compatibility"],
+  ["walk works but hand slot is absent on another skeleton", null, "motion-rig-compatibility"],
+  ["导出后车轮不转，车头轴向和追车镜头反了", null, "model-export-anchors"],
+  ["vehicle wheel node merge lost after gltfpack", null, "model-export-anchors"]
 ]
