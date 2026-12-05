@@ -20,3 +20,7 @@ Worktrees are under the owner's checkout in `.worktrees.local/`. Each worker own
 ## Verification and integration
 
 Review the worker commits before integrating. Record reproducible commands, revision and limits in each track checkpoint. All generated full-size frames, dependency caches and downloaded originals stay external. Keep small original frames sufficient to review the new scene in Git. Independent reviewer should exercise the public entry, inspect pixels, provenance, scope, prerequisites and combined diff. Remote review/check state and merge belong here.
+
+## Coordinator checkpoint · route blockout
+
+Built the whole 73.24 m route with the playable movement and contact code before dressing. The first blockout passed centreline travel and failed a lateral sample at the dispatch turn. Extended the straight threshold segment. Both directions now pass at the centre and at ±0.32 m with a 0.30 m radius, 1.80 m body. Maximum sampled grade 11.50%. Inspection of the four blockout poses shows a winding lane but a weak distant cone and an empty, undifferentiated return view. Next implement a silhouette signal, kiln return landmark, textured cart track and graded margins. External runs on this machine: /private/tmp/ochre-blockout and /private/tmp/ochre-blockout2. Rebuild with the example's blockout capture.

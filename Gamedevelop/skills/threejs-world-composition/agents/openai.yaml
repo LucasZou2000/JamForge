@@ -1,0 +1,4 @@
+interface:
+  display_name: "Three.js World Composition"
+  short_description: "Turn a game brief into a tested playable world"
+  default_prompt: "Use $threejs-world-composition to turn this game brief into a cohesive, walkable Three.js world."
