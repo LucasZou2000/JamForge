@@ -4,6 +4,8 @@ Durable cross-session memory for agents. English entries, newest first. Read thi
 
 ## 2026-12-05 — Visual world production
 
+The owner clarified that specialists submit their work through PRs and the reviewing coordinator may push the integrated changes directly to main.
+
 The [capability catalog](../toolkit/CATALOG.md) links the world, modeling and animation Skills, the local case search and the playable survey run. The [production index](Work/visual-world/Index.md) holds the browser evidence and review record. Test mechanical joins and the two approach views separately. The placed dispatch floor exposed soil through coplanar flagstones, which isolated kit checks could not catch.
 
 ## 2026-12-05 — Visual Skill implementation handoff

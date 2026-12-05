@@ -8,11 +8,11 @@ Owner brief, intake paths and source boundaries are in [the assignment](../visua
 
 ## Tracks
 
-Worktrees are under the owner's checkout in `.worktrees.local/`. Each worker owns a same-named Markdown checkpoint here. No worker pushes. Existing source material is at the absolute paths in the intake. English repository text.
+Worktrees are under the owner's checkout in `.worktrees.local/`. Each worker owns a same-named Markdown checkpoint here. Specialist branches are submitted as PRs. The coordinator owns final integration. Existing source material is at the absolute paths in the intake. English repository text.
 
 | Owner / branch / tree | Exclusive scope | Input and acceptance |
 | --- | --- | --- |
-| Coordinator / codex/visual-world / world | World Skill, design, catalog, settlement placement, whole terrain, gameplay, capture and integration | Whole-map blockout and route before detail, both travel directions, overview/opposite, roof-on and cutaway, walked contacts and matched render costs. Independent review and PR to main. |
+| Coordinator / codex/visual-world / world | World Skill, design, catalog, settlement placement, whole terrain, gameplay, capture and integration | Whole-map blockout and route before detail, both travel directions, overview/opposite, roof-on and cutaway, walked contacts and matched render costs. Independent review and authorized direct integration to main. |
 | kit / codex/visual-kit / kit | Gamedevelop/examples/ochre-fold/kit.js, modeling Skill text/reference as needed, kit.md | Original reusable pitched-roof pottery buildings with real openings. Export createBuildingKit() returning {makeBuilding(variant), dispose()}. Each makeBuilding('dispatch'\|'workshop'\|'store') returns {root,roof,anchors,colliders}; THREE.Group, +Y up, local +Z front, center at finished floor y=0, shell 6 x 4 m, doorway centered at z=2, width >=1.30 and height >=2.1. anchors are local xyz arrays including door; colliders are occupied local axis-aligned {min:[x,y,z],max:[x,y,z]} incl interior obstructions, lintels, shell; route from local [0,0,0] to door clear. Shared resource ownership, varied finishes, independent placement and validation. |
 | cases / codex/visual-cases / cases | Gamedevelop/visual-cases/ and cases.md | Compare real local alternatives side by side, pin exact originals and terms, package original runnable reproductions, rebuildable BM25 and tested retrieval; evidence and limits. Reserve case namespace for library owner; coordinate later scene links. |
 | animation / codex/visual-motion / motion | Gamedevelop/skills/threejs-animation/ and motion.md | Independent portable Skill using skill-creator, original runnable example, rig/instance/movement ownership and timed evidence, inspect local animation alternatives. |
@@ -45,3 +45,18 @@ Give a fresh agent the packaged world Skill and an unseen micro-brief for a nigh
 ## Independent review corrections
 
 Independent reproduction found that an old server occupying port 8146 could produce successful frames signed with a different checkout's source. Capture now serves a snapshot of this checkout and runtime on a private ephemeral port. A nearby bare patch had accepted a signature while the far side of the visible pole could not. The mast, signing surface, collision and trigger now share one world anchor. Both tested approaches sign at 0.68 m, contact with the mast blocks movement and the 4.40 m control fails to sign. Packaged case links now target their extracted sibling packages or a commit-pinned source document. Run evidence was regenerated after the changes.
+
+## Publication
+
+The owner clarified that specialist branches use PRs and the coordinator can push reviewed integration directly to main. The older [aggregate PR #1](https://github.com/LucasZou2000/JamForge/pull/1) preserves the full review diff. The reviewed research/design prerequisites reached main at `1837b43`. The implementation branches submitted [building kit #2](https://github.com/LucasZou2000/JamForge/pull/2), [animation #3](https://github.com/LucasZou2000/JamForge/pull/3) and [case library #4](https://github.com/LucasZou2000/JamForge/pull/4).
+
+GitHub merged #2 at `704d2a3`, #3 at `04e97e8` and #4 at `4235f16`. Each had zero hosted checks configured and a clean merge state. The coordinator incorporated that remote history at `117193d`. The final placed-world review also found a painted path crossing a rotated workshop's fitting and fence. Commit `83a0cf5` carries paths out along the door normal, opens the fence at the crossing and traverses each complete connection in both directions.
+
+
+## Delivered revisions and verification limits
+
+The coordinator pushed the independently reviewed world and capture evidence directly to main at `cd0dbfe`. GitHub marked aggregate PR #1 merged at that revision. [Independent review](review.md) records four corrected findings, five room-to-road traversals in both directions and the rebuilt packages. The workshop comparison uses the same 1100 × 640 projection before and after the path revision.
+
+A fresh worker applied the world Skill at `9b46c04` to a dusk orchard courier brief, walked a 158.12 m route and completed 52 browser checks. The worker's report `b8be142` merged through [transfer trial PR #5](https://github.com/LucasZou2000/JamForge/pull/5) at `8ff4abe`. The [trial report](forward.md) links the [six-view contact sheet](forward-views.webp) and the external runnable build. This trial supports transfer to a second brief. A controlled weaker-model comparison, a new-player navigation study and hardware timing remain open.
+
+Export the five portable ZIPs from the current main commit with the [catalog command](../../../toolkit/CATALOG.md). The verified local release is under `/Users/lucas/Downloads/JamForge-Visual-20261205/packages`. Full-size final runs are the four `ochre-delivery-*` directories under the sibling `evidence` folder. The `forward` folder holds the complete second game and original frames.

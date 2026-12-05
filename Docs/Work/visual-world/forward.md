@@ -1,6 +1,6 @@
 # Last Ferry · forward transfer trial
 
-A fresh worker used the dusk courier brief and the `threejs-world-composition` Skill at `9b46c04` on 2026-12-05. The only example consulted was the survey inside the package. The playable result takes a crate from a weighing shed through 57 orchard trees to a moored canal ferry, then back to the shed ledger. [Six browser views](/Users/lucas/Downloads/JamForge-Visual-20261205/forward/route-proof.jpg)
+A fresh worker used the dusk courier brief and the `threejs-world-composition` Skill at `9b46c04` on 2026-12-05. The only example consulted was the survey inside the package. The playable result takes a crate from a weighing shed through 57 orchard trees to a moored canal ferry, then back to the shed ledger. [Six browser views](forward-views.webp)
 
 ## Decisions carried into the blockout
 
