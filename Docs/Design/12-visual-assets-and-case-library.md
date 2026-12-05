@@ -2,7 +2,7 @@
 
 # 12. Visual assets and case library
 
-Develop reusable visual practices through the reference-game cycle. Use [§5](05-toolkit.md) for the capability lifecycle, [§6](06-assets.md) for asset authoring and browser review, and [§11](11-implementation-contract.md) for the initial delivery contract. The current modeling Skill and its tide station are starting evidence for this work. [Modeling Skill](../../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) · [Worked example](../../Gamedevelop/skills/threejs-asset-modeling/references/tide-station.md)
+Develop reusable visual practices through the reference-game cycle. Use [§5](05-toolkit.md) for the capability lifecycle, [§6](06-assets.md) for asset authoring and browser review, and [§11](11-implementation-contract.md) for the initial delivery contract. The current modeling Skill and its tide station are starting evidence for this work. [Modeling Skill](../../Gamedevelop/skills/threejs-asset-modeling/SKILL.md) · [Worked example](../../Gamedevelop/visual-cases/records/model-interior-sightlines.md)
 
 ## 12.1 Visual brief and responsibilities
 
@@ -23,7 +23,7 @@ Use performance evidence wherever a visual change affects the playable. Compare 
 
 ## 12.2 Portable Skills and searchable cases
 
-- A Skill carries the decision process, the checks that establish completion, and a short demonstrated example. It can guide an Agent from its Markdown entry point and required resources. A new independent Skill earns its scope through a repeatable workflow and observable results.
+- A Skill carries the decision process, the checks that establish completion, and a short worked decision where it clarifies the workflow. It must remain usable from its Markdown entry point and required resources when installed alone. Keep full case narratives, study projects, measurements and comparison images in the independent case library. A Skill can name a stable case ID for optional follow-up. A new independent Skill earns its scope through a repeatable workflow and observable results.
 - A case describes one transferable problem or technique. Give it a stable ID, symptoms or use case, bilingual terms where useful, fit and limits, source revision, and a link to the evidence. Include the run command and observed result when the case has a runnable example. Use the same case ID when multiple disciplines refer to it. The Toolkit catalog from §5 links to the maintained Skills and cases.
 - Keep the case text and metadata readable on disk and browseable through the catalog. When worked cases justify search, add an optional, locally rebuildable BM25 index using titles, symptoms, and aliases to help short queries. Let the Agent select an area and inspect a few results before opening code or media. Package the cases and redistributable examples separately from the Skills so specialists can load the slice relevant to their assignment.
 - Pin upstream references to a revision. Record provenance and redistribution terms for code and for bundled assets such as models, textures, fonts, and audio. Carry required notices with excerpts. Use links and original observations for visual studies whose materials are kept upstream.
