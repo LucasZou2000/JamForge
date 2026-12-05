@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Tidewatch RPG reference
+
+The owner selected a small single-player RPG reference with one city and its surroundings to test character sculpting, skeletal skinning, combat, quests, loot, progression, view distance and interface reuse. The [work record](Work/tidewatch/Index.md) identifies this separate example and its [reference-game shortlist](Work/tidewatch/reference-games.md). The external Switchback Mail assignment stays at its issued revision.
+
 ## 2026-12-05 — Portable Skills and code cases
 
 The owner runs the frozen Switchback Mail assignment with MiniMax and DeepSeek. Full worked examples, their code and measured evidence belong in the independent BM25 library. A standalone Skill retains the decisions and checks a specialist needs. The [quality work record](Work/visual-quality/Index.md) tracks separation, implementation studies and the review of returned work.

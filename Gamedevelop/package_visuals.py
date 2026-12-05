@@ -22,7 +22,11 @@ SOURCES = [
     "Gamedevelop/visual-cases",
     "Gamedevelop/examples/ochre-fold",
 ]
-PROFILING_SKILL = "Gamedevelop/skills/threejs-render-profiling"
+OPTIONAL_SOURCES = [
+    "Gamedevelop/skills/threejs-render-profiling",
+    "Gamedevelop/skills/threejs-character-sculpting",
+    "Gamedevelop/examples/tidewatch",
+]
 LINK_OR_CODE = re.compile(
     r"""
       ^[ ]{0,3} (?P<fence>(?P<marker>[`~])(?P=marker){2,}) [^\n]*\n
@@ -109,8 +113,7 @@ def export_packages(destination, revision):
         raise FileExistsError(f"Destination already exists: {destination}")
     tree = read_tree(revision)
     sources = list(SOURCES)
-    if PROFILING_SKILL in tree:
-        sources.append(PROFILING_SKILL)
+    sources.extend(source for source in OPTIONAL_SOURCES if source in tree)
     destination.parent.mkdir(parents=True, exist_ok=True)
     checksums = []
     with tempfile.TemporaryDirectory(dir=destination.parent) as temporary:
