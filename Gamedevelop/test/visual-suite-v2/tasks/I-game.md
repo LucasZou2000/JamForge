@@ -1,0 +1,5 @@
+# I · one playable shift
+
+Replace the proxies with the actual two buildings and mount the delivered mechanism on the rotated relay hut. Play the complete sequence through the regular entry with real or synthesized player input: take the token, leave the sorting room, find the hut, release the signal and return the receipt. A remote E press must leave the objective unchanged. Test the interaction from two reachable directions. The final success state and a restart must work.
+
+Show the default public entry, critical crossings in both directions, a return landmark, an occupied interior and an overview. Verify each visible path goes through its fence and doorway with the full body. Record actual width/grade, headroom, clearance, route distance, source digests and the input sequence. Make one matched A/B for a real light or rendering-cost decision with one switch, identical pose and renderer settings, native pixel size and the relevant counters or timings. State what the images and measurements establish. Package the public scene and evidence so a separate reviewer can replay it.
