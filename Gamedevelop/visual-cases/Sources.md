@@ -4,6 +4,10 @@ The lab geometry, paint, plant placements, animation-free scenes and comparison 
 
 The [source manifest](sources.json) pins upstream revisions and SHA-256 hashes of the inspected files, including individual archive members and asset notices. Intake IDs resolve through the scouting `Assets.tsv`. For Three.js examples the upstream revision is `9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8` (tag r186). The intake's local example runtime is 0.186.1. The new lab uses r185 to match the consuming world. [Three.js release](https://github.com/mrdoob/three.js/releases/tag/r186)
 
+## Full-corpus follow-up
+
+The original release pinned 21 intake IDs in sources.json. Three later case records draw on the [environment member fingerprints](../../Docs/Work/visual-survey/environments-evidence.tsv), [appearance source ledger](../../Docs/Work/visual-survey/appearance-sources.tsv), [interaction source ledger](../../Docs/Work/visual-survey/interaction-evidence.tsv) and the original estuary fixture. The wheel and rig studies use separate research inputs from the external corpus. The estuary fixture ships original geometry with its Skill. Check the per-item source evidence when selecting upstream media.
+
 ## Ground and material studies
 
 | Intake | Local source inspected | Technique and license scope |
