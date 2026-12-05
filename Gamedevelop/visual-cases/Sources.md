@@ -1,6 +1,6 @@
 # Research sources and redistribution boundaries
 
-The lab geometry, paint, plant placements, animation-free scenes and comparison images were authored for JamForge. The viewer installs Three.js 0.185.0 (MIT) and the optional capture runner installs Playwright 1.58.2 (Apache-2.0). Their published packages retain their notices. Source files, renderings of upstream originals, fonts, GLBs and textures from the intake stay in the owner's external collection. The repository's terms govern the original JamForge work.
+The lab geometry, paint, plant placements, animation-free scenes and comparison images were authored for JamForge. The viewer installs Three.js 0.185.0 (MIT) and the optional capture runner installs Playwright 1.58.2 (Apache-2.0). Their published packages retain their notices. Source files, renderings of upstream originals, fonts, GLBs and textures from the intake stay in the external research collection. The release checkout contains no project license file specifying redistribution terms for the original JamForge examples or comparison images.
 
 The [source manifest](sources.json) pins upstream revisions and SHA-256 hashes of the inspected files, including individual archive members and asset notices. Intake IDs resolve through the scouting `Assets.tsv`. For Three.js examples the upstream revision is `9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8` (tag r186). The intake's local example runtime is 0.186.1. The new lab uses r185 to match the consuming world. [Three.js release](https://github.com/mrdoob/three.js/releases/tag/r186)
 
