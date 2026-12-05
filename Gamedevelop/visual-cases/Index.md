@@ -27,6 +27,17 @@ Choose a symptom below or search in English or Chinese. The library contains six
 | [character-joint-weights](records/character-joint-weights.md) | A sculpted joint deforms poorly when its rig bends. |
 | [render-coastal-garden-looks](records/render-coastal-garden-looks.md) | A stylized finish washes out the scene or fails to match the unprocessed view at the split. |
 
+## Courier character and illustrated UI
+
+| Intent | Study |
+| --- | --- |
+| Build a HUD and quest journal in a shared illustrated style | [Postal stationery in the playable HUD](records/ui-illustrated-courier.md) |
+| Refine the back silhouette, face and action handoffs on an articulated courier | [Courier sculpt and locomotion](records/character-courier-handoff.md) |
+| Decide whether a directional face shadow map helps at this camera | [Same-mesh face lighting comparison](records/render-face-threshold.md) |
+| Repair a floating cape stripe, buried sling or disconnected lantern handle | [Lantern apprentice connections](records/character-lantern-connections.md) |
+| Try the Skills on a separate brief | [Fishing commission and lantern apprentice](records/production-sunny-transfer.md) |
+| Study the user-supplied films, games and open renderers | [Valley flight and reference audit](records/style-valley-flight.md) |
+
 ## Japanese sunny cartoon assets
 
 The [harbor street style collection](styles/japanese-sunny/Index.md) groups six original Tidewatch models, with close portraits, paired revision captures, editable source and an orbit gallery. Search for the asset, its style, or a visible problem.

@@ -407,6 +407,7 @@ function frame(now) {
   last = now;
   elapsed += dt;
   accumulator += dt;
+  const startX = game.player.x, startZ = game.player.z;
   while (accumulator >= 1 / 60) {
     const tick = 1 / 60;
     accumulator -= tick;
@@ -424,7 +425,7 @@ function frame(now) {
   const p = game.player;
   player.root.position.set(p.x, world.heightAt(p.x, p.z), p.z);
   player.root.rotation.y = p.yaw;
-  player.update(dt, game.pose);
+  player.update(dt, game.pose, Math.hypot(p.x - startX, p.z - startZ));
   warden.update(dt, 'idle');
   shadowAt(shadows[0], p.x, p.z);
   const st = p.quest === 'available' ? 0 : p.quest === 'ready' ? 2 : 1;

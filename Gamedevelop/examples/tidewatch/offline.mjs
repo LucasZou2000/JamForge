@@ -3,10 +3,15 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const output = process.argv[2];
 if (!output) throw new Error('Usage: npm run offline -- NEW_FILE.html');
-const gallery = process.argv[3] === 'gallery';
-const entry = gallery ? 'gallery' : 'main';
-const page = gallery ? 'gallery' : 'index';
-const stylesheet = gallery ? 'gallery' : 'hud';
+const pages = {
+  game: ['main', 'index', 'hud'],
+  gallery: ['gallery', 'gallery', 'gallery'],
+  portrait: ['portrait/portrait', 'portrait/index', 'portrait/portrait'],
+  apprentice: ['portrait/apprentice/viewer', 'portrait/apprentice/index', 'portrait/apprentice/apprentice'],
+};
+const variant = process.argv[3] || 'game';
+if (!Object.hasOwn(pages, variant)) throw new Error('Unknown offline entry: ' + variant);
+const [entry, page, stylesheet] = pages[variant];
 const root = fileURLToPath(new URL('.', import.meta.url));
 const [bundle, source, css, notice] = await Promise.all([
   build({
@@ -25,7 +30,7 @@ const [bundle, source, css, notice] = await Promise.all([
 ]);
 const js = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const html = source
-  .replace(/<link\b[^>]*href="\.\/(?:hud|gallery)\.css"[^>]*>/, () => '<style>' + css + '</style>')
+  .replace(/<link\b[^>]*href="\.\/(?:hud|gallery|portrait|apprentice)\.css"[^>]*>/, () => '<style>' + css + '</style>')
   .replace(/<script type="importmap">[\s\S]*?<\/script>/, '')
   .replace(
     /<script type="module">[\s\S]*?<\/script>/,

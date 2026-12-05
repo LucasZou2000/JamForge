@@ -64,3 +64,5 @@ The [Tidewatch single-player RPG](Work/tidewatch/Index.md) exercises character a
 The [Hanashio Tea Garden](../Gamedevelop/examples/hanashio/Review.md) compares two illustrated finishes in four views with a matched raw control. The [case record](../Gamedevelop/visual-cases/records/render-coastal-garden-looks.md) includes a replay and measured split-screen checks.
 
 The [sunny harbor street collection](../Gamedevelop/visual-cases/styles/japanese-sunny/Index.md) covers six original market, street and planting assets for Tidewatch. Each case includes the model source and review images. The [asset gallery](../Gamedevelop/examples/tidewatch/gallery.html) provides close and street views.
+
+The [sunny courier art pass](Work/sunny-courier/Index.md) covers illustrated game interfaces, an articulated courier, angular face lighting and the reference survey.

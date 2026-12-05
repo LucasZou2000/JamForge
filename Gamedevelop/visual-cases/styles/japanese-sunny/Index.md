@@ -7,6 +7,8 @@ The Tidewatch harbor uses indigo cloth and teal roof tile against warm cedar. Co
 | ![Indigo fish stall](evidence/stall.jpg) | ![Coral pillar mailbox](evidence/post.jpg) | ![Mikan tree](evidence/mikan.jpg) |
 | ![Crate of fish and ice](evidence/crate.jpg) | ![Cedar harbor lantern](evidence/lantern.jpg) | ![Hydrangea clump](evidence/flowers.jpg) |
 
+The next Tidewatch pass follows the harbor courier at human scale. Open the [postal HUD](../../records/ui-illustrated-courier.md), [actor and motion study](../../records/character-courier-handoff.md), [archived face lighting comparison](../../records/render-face-threshold.md), [annotated external references](sources-courier.md), the [family production brief](courier-brief.md), the [independent transfer trial](../../records/production-sunny-transfer.md) or the [lantern apprentice seam study](../../records/character-lantern-connections.md).
+
 ## Open the gallery
 
 In the checkout, install dependencies in `Gamedevelop/examples/tidewatch/` with `npm ci`, serve that folder locally and open [gallery.html](../../../examples/tidewatch/gallery.html). Select a specimen, switch between its close and street views, and drag to orbit. To build a standalone gallery, run `npm run offline -- /absolute/path/to/HarborGallery.html gallery` with a new output filename. This HTML file opens directly in a WebGL 2 browser.

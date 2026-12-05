@@ -86,5 +86,17 @@
   ["How can an orchard mandarin keep its fork and hanging oranges visible when the leaves form a solid canopy?", null, "style-sunny-mikan-tree"],
   ["橘子树的果实藏在一整团叶子里，怎样让橙色果子和分叉的树枝从远处也看得清？", null, "style-sunny-mikan-tree"],
   ["My blue hydrangeas turn into speckle across the street. Which shapes should the distant flower bed keep?", null, "style-sunny-hydrangea"],
-  ["蓝紫色绣球花近看需要四瓣小花，站到街对面后怎样简化才不会变成噪点？", null, "style-sunny-hydrangea"]
+  ["蓝紫色绣球花近看需要四瓣小花，站到街对面后怎样简化才不会变成噪点？", null, "style-sunny-hydrangea"],
+  ["日系卡通游戏的任务栏和血条看着太像网站", null, "ui-illustrated-courier"],
+  ["my quest journal and health meter look like dashboard components", null, "ui-illustrated-courier"],
+  ["角色边走边施法的时候滑步，背面看不出职业", null, "character-courier-handoff"],
+  ["courier stops and restarts stride when a moving cast ends", null, "character-courier-handoff"],
+  ["日系角色转头时脸部阴影翻到错误一侧，SDF贴图如何对齐", null, "render-face-threshold"],
+  ["how do I compare anime cheek shadow to a face lightmap", null, "render-face-threshold"],
+  ["三花猫开红色飞机的山谷场景有哪些可复用的做法", null, "style-valley-flight"],
+  ["red biplane silhouette on the valley flight route", null, "style-valley-flight"],
+  ["换一个作者批量制作时，钓鱼委托和提灯学徒能保持风格一致吗", null, "production-sunny-transfer"],
+  ["independent author batch production of a fishing commission and a lantern apprentice", null, "production-sunny-transfer"],
+  ["斜挎带穿模，提灯把手没接到灯盖，侧面能看到空隙", null, "character-lantern-connections"],
+  ["my cape trim floats and the strap clips through the shoulder as the character lifts the lantern", null, "character-lantern-connections"]
 ]

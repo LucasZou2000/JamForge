@@ -1,0 +1,243 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1152,
+    720
+  ],
+  "mode": "normal public keyboard controls; review clock drives display time; browser default WebGL; no frame-time claim",
+  "skinned": 5,
+  "trace": [
+    {
+      "name": "city entry",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "available",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 125,
+      "triangles": 182617
+    },
+    {
+      "name": "short view",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "available",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 55,
+      "draws": 70,
+      "triangles": 139413
+    },
+    {
+      "name": "quest accepted",
+      "position": [
+        1.3658945989920148,
+        12.227438734341314
+      ],
+      "zone": "潮望城",
+      "quest": "active",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 121,
+      "triangles": 181298
+    },
+    {
+      "name": "through north gate",
+      "position": [
+        -5.551115123125783e-17,
+        -13.74178919798402
+      ],
+      "zone": "琥珀荒原",
+      "quest": "active",
+      "level": 1,
+      "xp": 0,
+      "loot": 0,
+      "hp": 77,
+      "range": 95,
+      "draws": 95,
+      "triangles": 132533
+    },
+    {
+      "name": "first fragment",
+      "position": [
+        -5.551115123125783e-17,
+        -27.771789197984006
+      ],
+      "zone": "琥珀荒原",
+      "quest": "active",
+      "level": 1,
+      "xp": 22,
+      "loot": 1,
+      "hp": 70,
+      "range": 95,
+      "draws": 74,
+      "triangles": 70448
+    },
+    {
+      "name": "second fragment",
+      "position": [
+        -4.672797312341101,
+        -35.69791984365834
+      ],
+      "zone": "琥珀荒原",
+      "quest": "ready",
+      "level": 2,
+      "xp": 4,
+      "loot": 2,
+      "hp": 89,
+      "range": 95,
+      "draws": 64,
+      "triangles": 57366
+    },
+    {
+      "name": "reward delivered",
+      "position": [
+        1.5535218120974614,
+        11.243361689954453
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 48,
+      "triangles": 99128
+    },
+    {
+      "name": "restore after reload",
+      "position": [
+        1.5535218120974614,
+        11.243361689954453
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 48,
+      "triangles": 99128
+    },
+    {
+      "name": "enemy damage",
+      "position": [
+        3.4945299264545318,
+        -43.65276895571988
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 68,
+      "range": 95,
+      "draws": 49,
+      "triangles": 46679
+    },
+    {
+      "name": "level two heal",
+      "position": [
+        3.4945299264545318,
+        -43.65276895571988
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 51,
+      "triangles": 47351
+    },
+    {
+      "name": "defeat",
+      "position": [
+        3.4945299264545318,
+        -43.65276895571988
+      ],
+      "zone": "琥珀荒原",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 0,
+      "range": 95,
+      "draws": 49,
+      "triangles": 46679
+    },
+    {
+      "name": "revival in city",
+      "position": [
+        0,
+        14
+      ],
+      "zone": "潮望城",
+      "quest": "complete",
+      "level": 2,
+      "xp": 39,
+      "loot": 0,
+      "hp": 89,
+      "range": 95,
+      "draws": 204,
+      "triangles": 341476
+    }
+  ],
+  "staleTabPreservedSave": true,
+  "servedSha256": {
+    "actor-beast.js": "eab73278bffec33caa13e79ee3e860ae6ff52b7ac653bc6632c6f2e62c8c28e5",
+    "actor-courier.js": "7b0c7e6ed1e542fe99eab7f773229f2c4ae85bc2107f458dcbca41f93ec33b5e",
+    "actor-humanoid.js": "bd6de5832f0e519892683fecc5b6d8a8e13ec7ed8865bbbebe2db1d7d47a869b",
+    "actor-mesh.js": "e1743a9e831db80d993eb66b9c1b240165410092426c79d02ca550b36d43d419",
+    "actors.js": "de32f475e97d92018f4eec1e5104f9412f3ab9edb166d6f1ef437b206b60b74f",
+    "game.js": "c08066bcb39ec29444429d769ad9b8a1c7612b0230e0bec5a05967ba77550b51",
+    "hud.css": "9022f56a10b8f99db3a11fc96086dc27e1a9eb2553b3b0caa50fb50b0a4c6123",
+    "hud.js": "24b79bcc3cb316c27c8c2f6e495272e0d0b1c6adb7ca4c911ba6f18bdaedeabc",
+    "index.html": "ab285ea706bf622c038841353a084757c31940c85b1aa735a973216139c14168",
+    "main.js": "cd9382c8a22cd1d6141d335d027efd111c349656c5e95158ddb3a6f9b667ef7d",
+    "sunny-flora.js": "773a2ce588a9a02623029a4ffb2e155f55142e9b77d6fa98652794cb8eb6dcaa",
+    "sunny-light.js": "c03ff9866194e79b43e0a68c1d80f275b640963717a6bcf688d503b3c66989da",
+    "sunny-market.js": "b563d999859cdf42c704b19627fcfbb18d4737246eebe1cc625ea2898fafffd6",
+    "sunny-post.js": "eace4efd6fc16aaf30dd1187ec39f40359e5448563d5d05bc97520476a384d7a",
+    "world-art.js": "28416f7c1b047ea1c0eab9b09a4b512a75ecacf243b218c1bd0d9acd2da23579",
+    "world-ground.js": "4dfa8a26ac5b8b2c14c7f6c8546f3f6ebce103851c537afa2eacf7bf20d7adf4",
+    "world-moor.js": "1a7ddc3a3860f2edd1d23d9da5d8586653f1a7de3555f3f278d4ce59f4227fa2",
+    "world-town.js": "19987d81ea1354da2328ebe48271b1067ba55eb757b1e8de562c5dc96b09797c",
+    "world.js": "acb4efface8820e585eb8fe6274bd0d27e344e267519f8e68b2b24d315c46a21"
+  },
+  "offline": {
+    "viewport": [
+      390,
+      844
+    ],
+    "network": "offline",
+    "htmlSha256": "4871896f69dce5110e27216180a271646462d92ee99209434071049397395426",
+    "requestSchemes": [
+      "file"
+    ],
+    "touchTravelMetres": 2.091428571428551,
+    "combatFrameNDC": {
+      "player": -0.44618896778783884,
+      "warden": -0.19446723381231132,
+      "target": -0.279388028658159
+    }
+  },
+  "errors": []
+}

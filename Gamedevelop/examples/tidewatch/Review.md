@@ -22,6 +22,14 @@ Open [the local game](http://127.0.0.1:8191/). To create a single-file build, ru
 
 The playable slice has one quest, one enemy species with three lairs, three skills, and a city with exterior streets and harbor landmarks. Progress survives defeat and page reload. Ranged attacks require both reach and an unobstructed line to the target.
 
+## Illustrated courier
+
+The courier carries a sealed bag, a pale mail cap and a red neckerchief. The interface uses a lighthouse postage stamp for vitals, individual skill seals and a fold-out commission ledger. Open J in the square, then compare an unavailable skill to a skill on cooldown in combat. The [HUD comparison](../../visual-cases/records/ui-illustrated-courier.md) holds the underlying character and scene steady. The [actor study](../../visual-cases/records/character-courier-handoff.md) isolates silhouette and motion.
+
+For a matched face-light study open [the portrait viewer](portrait/index.html) or build it with `node offline.mjs /new/path/Courier-Light.html portrait`. Switch among face, whole body and rear. Rotate the lamp or the actor. The two halves share one live pose, one shadow palette and one camera; the left follows normals and the right uses an authored head-relative threshold. The game follows the courier from behind and uses its existing material. [Face study and measurements](../../visual-cases/records/render-face-threshold.md)
+
+The [recorded playthrough](evidence/courier/playthrough.json) covers the north-gate quest, two drops, level-up, reload, interrupted combat, healing and revival with the revised art. The opening submitted 125 draws and 182,617 triangles, versus 125 and 180,571 in the previous sunny release. This counts geometry on one camera. The physical phone frame rate was not measured. The [opening](evidence/courier/square.jpg), [handheld layout](evidence/courier/phone.jpg) and [journal](evidence/courier/journal.jpg) were captured in the shipped build. The replay accepts `REVIEW_GPU=native` to exercise the browser's default renderer.
+
 ## Sunny harbor street
 
 From the opening compass rose, turn left toward the bream over the indigo awning. Look under the canopy for trays of fish and a smaller ice crate. Across the square the coral mailbox sits by the Warden. Follow the fruit trees, hydrangeas and teal-roofed lanterns toward the north gate. The [six-asset collection](../../visual-cases/styles/japanese-sunny/Index.md) uses the same model factories as the game. Open the [gallery](gallery.html) to orbit a specimen or step back eight metres.
@@ -52,6 +60,8 @@ node sunny-walk-profile.mjs /path/to/baseline.html /path/to/sunny.html /new/walk
 - Check both directions of a crossing. The towers initially left the top of the frame. Checking the actual follow camera led to a shallower default pitch. A shoulder offset eases outward in combat so that the courier leaves the target visible. A narrow viewport widens the field of view and limits shoulder travel to a fraction of the visible width. The camera tests clearance along its shoulder and trailing arm in narrow streets.
 - Cache the shadow of static architecture and update it as the player travels or changes view range. Give animated actors their own contact shadows. Water, path inlays and thin decoration receive light without casting stripes onto the stones beneath them. Clipping distance, fog and scenery-cell visibility change together.
 - A defeated creature with an outstanding drop persists until pickup. Saving the drop receipt, earned XP, ability cooldown and quest transition prevents reloads or repeated inputs from issuing the same reward twice.
+
+The [lantern apprentice](portrait/apprentice/index.html) is a separate editable character study. Drag to turn the model and scrub the lift. Its [construction case](../../visual-cases/records/character-lantern-connections.md) compares the original costume and prop joints with the repaired mesh. To export it, run `node offline.mjs /new/path/Lantern-Apprentice.html apprentice`.
 
 ## Reproduce the checks
 

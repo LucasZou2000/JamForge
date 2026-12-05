@@ -631,5 +631,120 @@
       "四瓣小花",
       "花坛远景"
     ]
+  },
+  {
+    "id": "ui-illustrated-courier",
+    "area": "interface",
+    "title": "Illustrated RPG HUD · Carry a harbor post identity through play, combat and journal",
+    "symptoms": "Generic rounded panels compete with the player and objective. Use a consistent illustrated instrument vocabulary, then recheck touch controls on a narrow display.",
+    "aliases": [
+      "Japanese cartoon HUD",
+      "quest journal",
+      "health meter",
+      "game UI",
+      "postmark",
+      "action bar",
+      "日系游戏界面",
+      "游戏UI太AI",
+      "邮局任务手帐",
+      "血量技能栏",
+      "纸张印章"
+    ]
+  },
+  {
+    "id": "character-courier-handoff",
+    "area": "character",
+    "title": "Courier sculpt and motion · Preserve the satchel silhouette and a planted stride through a cast",
+    "symptoms": "A character looks anonymous from behind or slides when switching between movement and an upper-body ability. Follow the rig at cut, release and recovery.",
+    "aliases": [
+      "character sculpting",
+      "gameplay silhouette",
+      "skinned mesh",
+      "walk cast transition",
+      "gait phase",
+      "satchel",
+      "角色雕刻",
+      "背面辨识度",
+      "发束剪影",
+      "骨骼蒙皮",
+      "边走边施法",
+      "动作衔接滑步"
+    ]
+  },
+  {
+    "id": "render-face-threshold",
+    "area": "rendering",
+    "title": "Anime face lighting · Compare normals to a head-relative face shadow threshold",
+    "symptoms": "A cheek shadow breaks under side light or switches sides when the head turns. Test the same mesh with normal-driven bands and a mirrored angular threshold map.",
+    "aliases": [
+      "face SDF",
+      "face lightmap",
+      "facial shadow",
+      "shadow threshold",
+      "head space",
+      "anime face shading",
+      "SDF贴图",
+      "面部阴影阈值",
+      "动漫脸部阴影",
+      "转头光照反了",
+      "鼻梁阴影"
+    ]
+  },
+  {
+    "id": "style-valley-flight",
+    "area": "style",
+    "title": "Cat over the Valley and Painted Valley · Read a flying silhouette through layered scenery",
+    "symptoms": "Landscape references share a color family, but terrain, contrast and motion cue different actions. Study the playable biplane separately from the walking traveler.",
+    "aliases": [
+      "valley scenes",
+      "red biplane",
+      "cat flight",
+      "painted valley",
+      "MiniMax M4",
+      "Kitsune Adashino",
+      "飞猫",
+      "山谷飞机",
+      "三花猫飞机",
+      "迷彩森林里角色看不清",
+      "日系山谷素材"
+    ]
+  },
+  {
+    "id": "production-sunny-transfer",
+    "area": "style",
+    "title": "Forward-test a style brief on a fishing commission and a lantern apprentice",
+    "symptoms": "Assets from different authors feel unrelated. Give a fresh brief and the portable Skill, then inspect the playable states and a new articulated silhouette.",
+    "aliases": [
+      "style consistency",
+      "independent author",
+      "batch art production",
+      "fishing commission UI",
+      "lantern apprentice",
+      "跨代理风格一致",
+      "批量素材",
+      "同风格盲测",
+      "钓鱼委托",
+      "提灯学徒",
+      "批量制作角色和界面"
+    ]
+  },
+  {
+    "id": "character-lantern-connections",
+    "area": "character",
+    "title": "Fitting a sling, cape edging and lantern hardware to an animated apprentice",
+    "symptoms": "A strap disappears over the shoulder, a cuff shows flecks of trim, or a lantern handle floats at the cap during a lift. Inspect the connection in posed geometry and from a side or back view.",
+    "aliases": [
+      "strap clipping through clothes",
+      "strap floats",
+      "cape trim detached",
+      "lantern handle gap",
+      "prop grip",
+      "袖口金边",
+      "披肩滚边悬空",
+      "斜挎带穿模",
+      "肩带断开",
+      "提灯把手没接上",
+      "抬手穿帮"
+    ]
   }
 ]

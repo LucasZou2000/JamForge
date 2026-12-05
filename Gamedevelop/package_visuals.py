@@ -27,6 +27,7 @@ OPTIONAL_SOURCES = [
     "Gamedevelop/skills/threejs-character-sculpting",
     "Gamedevelop/examples/tidewatch",
     "Gamedevelop/skills/threejs-stylized-rendering",
+    "Gamedevelop/skills/illustrated-game-ui",
     "Gamedevelop/examples/hanashio",
 ]
 CASE_LIBRARY = "Gamedevelop/visual-cases"
@@ -39,6 +40,20 @@ GALLERY_FILES = (
     "sunny-market.js", "sunny-flora.js", "sunny-post.js", "sunny-light.js", "world-art.js",
     "package.json", "package-lock.json",
 )
+PORTRAIT_FILES = (
+    "portrait/index.html", "portrait/portrait.css", "portrait/portrait.js", "portrait/face-shadow.js",
+    "portrait/apprentice/index.html", "portrait/apprentice/apprentice.css",
+    "portrait/apprentice/viewer.js", "portrait/apprentice/apprentice.js", "portrait/apprentice/garment-fit.js",
+    "portrait/apprentice/fit.test.js", "portrait/review.mjs", "actors.js", "actor-courier.js", "actor-humanoid.js", "actor-beast.js", "actor-mesh.js",
+)
+
+
+def family_files(tree):
+    if posixpath.join(GAME_SOURCE, "portrait/index.html") in tree:
+        return GALLERY_FILES + PORTRAIT_FILES
+    return GALLERY_FILES
+
+
 LINK_OR_CODE = re.compile(
     r"""
       ^[ ]{0,3} (?P<fence>(?P<marker>[`~])(?P=marker){2,}) [^\n]*\n
@@ -86,8 +101,8 @@ def relocate_links(content, source, relative, revision, exported, tree):
             raise ValueError(f"{source}/{relative} links to {href!r}, missing at {revision}")
         if (source == CASE_LIBRARY
                 and posixpath.join(CASE_LIBRARY, SUNNY_FAMILY, "Index.md") in tree
-                and posixpath.dirname(target) == GAME_SOURCE and posixpath.basename(target) in GALLERY_FILES):
-            gallery_target = posixpath.join(posixpath.basename(source), SUNNY_FAMILY, "source", posixpath.basename(target))
+                and posixpath.relpath(target, GAME_SOURCE) in family_files(tree)):
+            gallery_target = posixpath.join(posixpath.basename(source), SUNNY_FAMILY, "source", posixpath.relpath(target, GAME_SOURCE))
             link = quote(posixpath.relpath(gallery_target, packaged_origin))
         else:
             for directory in exported:
@@ -126,7 +141,7 @@ def write_package(output, source, revision, sources, tree):
             archive.writestr(item, content, compress_type=ZIP_DEFLATED)
 
         if source == CASE_LIBRARY and posixpath.join(source, SUNNY_FAMILY, "Index.md") in tree:
-            for filename in GALLERY_FILES:
+            for filename in family_files(tree):
                 path = posixpath.join(GAME_SOURCE, filename)
                 if path not in tree or tree[path][1] != "blob":
                     raise ValueError(f"Missing sunny gallery source at {revision}: {path}")

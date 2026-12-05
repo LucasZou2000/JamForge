@@ -1,0 +1,116 @@
+{
+  "browser": "158.0.8127.108",
+  "sha256": "e058faed121dbf490cc400268e097b0ffc8737104419c2c0df42e8bb99c2bc86",
+  "views": {
+    "face_-85": {
+      "action": "idle",
+      "view": "face",
+      "yaw": -85,
+      "turn": 0,
+      "headYaw": -84.30979749128085,
+      "triangles": 8910,
+      "faceVertices": 578,
+      "bones": 20,
+      "drawsPerView": 1,
+      "width": 930,
+      "height": 464,
+      "changed": 3394,
+      "max": 51,
+      "mean": 41.92486741308191,
+      "bounds": [
+        204,
+        179,
+        269,
+        335
+      ]
+    },
+    "face_0": {
+      "action": "idle",
+      "view": "face",
+      "yaw": 0,
+      "turn": 0,
+      "headYaw": 0.6902025087191485,
+      "triangles": 8910,
+      "faceVertices": 578,
+      "bones": 20,
+      "drawsPerView": 1,
+      "width": 930,
+      "height": 464,
+      "changed": 596,
+      "max": 54,
+      "mean": 33.488255033557046,
+      "bounds": [
+        155,
+        278,
+        318,
+        335
+      ]
+    },
+    "face_85": {
+      "action": "idle",
+      "view": "face",
+      "yaw": 85,
+      "turn": 0,
+      "headYaw": 85.69020250871915,
+      "triangles": 8910,
+      "faceVertices": 578,
+      "bones": 20,
+      "drawsPerView": 1,
+      "width": 930,
+      "height": 464,
+      "changed": 3399,
+      "max": 51,
+      "mean": 44.05619299794057,
+      "bounds": [
+        220,
+        179,
+        286,
+        335
+      ]
+    },
+    "whole_85": {
+      "action": "idle",
+      "view": "whole",
+      "yaw": 85,
+      "turn": 0,
+      "headYaw": 85.69020250871915,
+      "triangles": 8910,
+      "faceVertices": 578,
+      "bones": 20,
+      "drawsPerView": 1,
+      "width": 930,
+      "height": 464,
+      "changed": 556,
+      "max": 51,
+      "mean": 41.172661870503596,
+      "bounds": [
+        228,
+        84,
+        253,
+        144
+      ]
+    },
+    "back_85": {
+      "action": "idle",
+      "view": "back",
+      "yaw": 85,
+      "turn": 0,
+      "headYaw": 85.69020250871915,
+      "triangles": 8910,
+      "faceVertices": 578,
+      "bones": 20,
+      "drawsPerView": 1,
+      "width": 930,
+      "height": 464,
+      "changed": 0,
+      "max": 0,
+      "mean": 0,
+      "bounds": null
+    }
+  },
+  "headTurn": {
+    "previousYaw": 85.69020250871915,
+    "newYaw": 130.69020250871915,
+    "deltaActorDegrees": 45
+  }
+}

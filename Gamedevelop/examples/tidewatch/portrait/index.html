@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5eee1" />
+    <link rel="icon" href="data:," />
+    <title>海港信使 · 角色习作</title>
+    <link rel="stylesheet" href="./portrait.css" />
+    <script type="importmap">
+      { "imports": { "three": "../node_modules/three/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p>潮望城 · 人物设定</p>
+          <h1>海港信使</h1>
+        </div>
+        <div class="camera" aria-label="取景">
+          <button data-view="face" aria-pressed="true">脸部</button
+          ><button data-view="whole" aria-pressed="false">全身</button
+          ><button data-view="back" aria-pressed="false">背影</button>
+        </div>
+      </header>
+      <section id="stage" aria-label="同一角色在相同光线下的同步对照">
+        <canvas aria-label="左侧按模型法线照明，右侧按脸部阈值贴图照明"></canvas>
+        <div class="divider" aria-hidden="true"></div>
+        <div class="titles"><strong>法线分色</strong><strong>脸部阴影贴图</strong></div>
+      </section>
+      <footer>
+        <div class="lighting">
+          <label for="yaw">光线方向 <output id="angle">55°</output></label
+          ><input id="yaw" type="range" min="-180" max="180" value="55" step="1" />
+        </div>
+        <div class="lighting">
+          <label for="turn">人物转向 <output id="bearing">0°</output></label
+          ><input id="turn" type="range" min="-180" max="180" value="0" step="1" />
+        </div>
+        <div class="actions" aria-label="动作">
+          <button data-action="idle" aria-pressed="true">待机</button
+          ><button data-action="walk" aria-pressed="false">步行</button
+          ><button data-action="attack" aria-pressed="false">挥击</button
+          ><button data-action="cast" aria-pressed="false">施法</button>
+        </div>
+      </footer>
+      <p id="boot" role="status">正在打开角色习作…</p>
+    </main>
+    <script type="module">
+      import('./portrait.js').catch((e) => {
+        const n = document.getElementById('boot');
+        n.hidden = false;
+        n.textContent = e.message;
+        console.error(e);
+      });
+    </script>
+  </body>
+</html>

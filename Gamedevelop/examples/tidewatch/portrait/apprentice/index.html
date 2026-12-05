@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>潮灯学徒</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./apprentice.css" />
+    <script type="importmap">
+      { "imports": { "three": "../../node_modules/three/build/three.module.js" } }
+    </script>
+  </head>
+  <body>
+    <header>
+      <h1>潮灯学徒</h1>
+      <p>Harbour signal keeper</p>
+    </header>
+    <footer>
+      <div class="controls">
+        <button id="play" type="button">暂停</button>
+        <button id="spin" type="button">转动 90°</button>
+        <button id="zoom" type="button" aria-pressed="false">近看</button>
+        <button id="restart" type="button">重播</button>
+      </div>
+      <label for="phase">抬灯动作 <output for="phase">守望</output></label>
+      <input id="phase" type="range" min="0" max="3.6" step="0.01" value="0" aria-label="抬灯动作进度" />
+    </footer>
+    <p id="boot" hidden role="status"></p>
+    <script type="module">
+      import('./viewer.js').catch((e) => {
+        const n = document.getElementById('boot');
+        n.hidden = false;
+        n.textContent = e.message;
+        console.error(e);
+      });
+    </script>
+  </body>
+</html>

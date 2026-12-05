@@ -11,3 +11,5 @@ The crisp sunny finish is the production treatment for this family. Keep cedar j
 Use the water to place the bridge and boat in the scene. Align foam with the actual shore, break reflections with slow ripples and keep bright lines sparse away from the bank.
 
 Place a second object with a different silhouette beside the first. Check what happens to its highlight, shadow and silhouette when the camera drops from an overview to a visitor's height. At that angle look for a branch, bridge rail or sign that covers the distinctive part of the new object. A technique that succeeds only in the poster camera is a composition-specific solution.
+
+The current round-faced harbor characters use ordinary geometry lighting. When moving this treatment to another cast, examine a face at the dialogue and follow distances. A geometric normal band may already read at the smaller size. For a cheek or nose shadow that changes abruptly during a turn, compare a head-relative angular threshold map on the same mesh and palette. Keep it as linear data; compare the light direction in the animated head frame. Check which side falls into shade as the character turns past the lamp.

@@ -2,6 +2,14 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Keep the original lantern apprentice style and repair the model
+
+The owner selected the round-eyed, yellow-hatted apprentice shown in the original four-pose strip. They liked its overall style and separately flagged open joins and interpenetration. Keep its face and silhouette as the reference for this family, repair construction through the motion and keep SDF face lighting as an optional experiment. [Family brief](../Gamedevelop/visual-cases/styles/japanese-sunny/courier-brief.md) · [Repaired mesh and matched evidence](../Gamedevelop/visual-cases/records/character-lantern-connections.md)
+
+## 2026-12-05 — Game interface and character art
+
+The owner wants the Japanese cartoon style to extend into the interface, and wants character sculpting, rigging and motion handoffs available on demand. Keep the portable [interface](../Gamedevelop/skills/illustrated-game-ui/SKILL.md) and [character](../Gamedevelop/skills/threejs-character-sculpting/SKILL.md) Skills discoverable independently. The [courier work record](Work/sunny-courier/Index.md) links the playable art, face lighting experiment and searchable lessons. Treat model attribution as one source fact and verify the design decisions in the returned work.
+
 ## 2026-12-05 — Sunny Japanese cartoon production direction
 
 The owner selected the sunny finish for the next Japanese cartoon assets and their use in the playable RPG. The [harbor street collection](../Gamedevelop/visual-cases/styles/japanese-sunny/Index.md) keeps six individually searchable examples with portraits, source and revision pairs. Keep adding worked examples to the BM25 library as the family develops. The [soft painted garden](../Gamedevelop/examples/hanashio/Review.md) remains available as a historical replay.
