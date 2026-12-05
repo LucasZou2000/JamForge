@@ -348,22 +348,23 @@ function ruts(art) {
       );
     }
 }
-function hillRidge(art, axis, origin, scale, peaks) {
+function hillRidge(art, direction, origin, peaks) {
   const control = [];
+  const acrossX = direction !== 'east';
+  const far = direction === 'north' ? -1 : 1;
   for (let i = 0; i < peaks.length; i++) {
     const [v, h] = peaks[i];
-    const foot = axis === 'north' ? [-66 + v * scale, origin] : [origin, -90 + v * scale];
-    const far = axis === 'north' ? -1 : 1,
-      side = i % 2 ? 0.8 : -0.7;
+    const foot = acrossX ? [-66 + v, origin] : [origin, -90 + v];
+    const side = i % 2 ? 0.8 : -0.7;
     const layers = [
-      [-1.0, axis === 'north' ? terrain(foot[0], -79) - 1.4 : terrain(62, foot[1]) - 1.4],
+      [-1.0, terrain(...foot) - 1.4],
       [6 + side, h * 0.33],
       [13 - side * 2, h * 0.65],
       [21 + side * 3, h],
     ];
     control.push(
       layers.map(([offset, height], r) =>
-        axis === 'north'
+        acrossX
           ? [foot[0] + Math.sin(i * 3.4 + r) * 1.6, height, foot[1] + far * offset]
           : [foot[0] + far * offset, height, foot[1] + Math.sin(i * 3.4 + r) * 1.6],
       ),
@@ -382,7 +383,7 @@ function hillRidge(art, axis, origin, scale, peaks) {
   }
 }
 function hinterland(art) {
-  hillRidge(art, 'north', -78, 1, [
+  hillRidge(art, 'north', -78, [
     [-20, 9],
     [0, 11],
     [9, 10],
@@ -400,7 +401,22 @@ function hinterland(art) {
     [130, 12],
     [157, 15],
   ]);
-  hillRidge(art, 'east', 62, 1, [
+  hillRidge(art, 'south', 47, [
+    [25, -2.8],
+    [32, -2.2],
+    [39, 0.1],
+    [48, 5.2],
+    [57, 7.3],
+    [67, 6.7],
+    [79, 10],
+    [91, 9],
+    [102, 13],
+    [114, 10],
+    [126, 14],
+    [140, 12],
+    [153, 11],
+  ]);
+  hillRidge(art, 'east', 62, [
     [-18, 11],
     [0, 15],
     [12, 19],
