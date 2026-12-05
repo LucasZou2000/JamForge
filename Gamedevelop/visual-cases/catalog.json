@@ -1,5 +1,104 @@
 [
   {
+    "id": "camera-module-framing",
+    "area": "camera",
+    "title": "Carry an inspection camera with its placed module",
+    "symptoms": "A close-up shows the wrong side of a fitting after its parent is rotated, moved or tilted. The target stays centred but the view drifts.",
+    "aliases": [
+      "detail camera preset",
+      "building rotation",
+      "rotating modules",
+      "camera orientation",
+      "world transform",
+      "eye offset",
+      "framing",
+      "camera up",
+      "机位偏移",
+      "特写取景",
+      "镜头预设",
+      "局部坐标",
+      "镜头跟随安装旋转",
+      "建筑转向后特写拍错面",
+      "画面构图漂移"
+    ]
+  },
+  {
+    "id": "model-faceted-markings",
+    "area": "modeling",
+    "title": "Attach a surface marking to the actual tapered mesh",
+    "symptoms": "Printed graduations float above a faceted pot or disappear inside the changing hull radius. A decal follows the ideal profile but misses rendered triangles.",
+    "aliases": [
+      "decal projection",
+      "surface labels",
+      "radial gap",
+      "tapered shell",
+      "painted scale",
+      "刻度悬空",
+      "曲面贴花",
+      "印字穿模",
+      "低面数外壳",
+      "锥形容器",
+      "外壳贴纸"
+    ]
+  },
+  {
+    "id": "model-interior-sightlines",
+    "area": "modeling",
+    "title": "Review a roofed interior from its assembled eye position",
+    "symptoms": "A cutaway looks furnished yet the occupied room hides its doorway, window or functional fitting when the roof is closed.",
+    "aliases": [
+      "occupied interior",
+      "interior reverse view",
+      "closed roof",
+      "tide station",
+      "standing eye height",
+      "屋顶闭合",
+      "屋内视线",
+      "室内反向观察",
+      "潮位站",
+      "门窗采光",
+      "屋里看出去"
+    ]
+  },
+  {
+    "id": "model-cutaway-occlusion",
+    "area": "modeling",
+    "title": "Clear the remaining structure in a cutaway review",
+    "symptoms": "After removing a roof or wall a beam still covers the bench in a diagnostic shot. A sign also needs a declared readable face.",
+    "aliases": [
+      "cutaway camera",
+      "bench occlusion",
+      "ferry shelter",
+      "roof off inspection",
+      "printed face",
+      "剖面遮挡",
+      "梁挡住长椅",
+      "剖切镜头",
+      "渡口棚",
+      "招牌反面",
+      "遮住座椅"
+    ]
+  },
+  {
+    "id": "world-gdd-route",
+    "area": "world",
+    "title": "Turn a game brief into an out-and-back production plan",
+    "symptoms": "The GDD describes an errand but leaves route beats, assumptions, scale, blockout and the direction home unresolved.",
+    "aliases": [
+      "whole map blockout",
+      "GDD decomposition",
+      "production handoff",
+      "playable journey",
+      "brief interpretation",
+      "地图灰盒",
+      "设计文档拆解",
+      "路线节拍",
+      "往返任务",
+      "玩法到世界布局",
+      "制作分工"
+    ]
+  },
+  {
     "id": "terrain-shared-crossing",
     "area": "world",
     "title": "Carry a route through a biome boundary",
