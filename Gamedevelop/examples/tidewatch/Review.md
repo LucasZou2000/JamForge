@@ -39,3 +39,15 @@ CHROME_PATH="/path/to/chrome" npm run review -- /new/capture/directory /absolute
 ```
 
 The browser replay uses regular player controls and a read-only probe on the review URL. The ordinary game entry has no review global. The second path enables an additional disconnected file replay in a 390 × 844 touch viewport. Supply a Chrome executable or install the project's matching Playwright Chromium browser with `npx playwright install chromium`. The [world](../../../Docs/Work/tidewatch/world.md), [actors](../../../Docs/Work/tidewatch/actors.md) and [interface](../../../Docs/Work/tidewatch/interface.md) checkpoints document the specialist checks.
+
+## Recorded playthrough
+
+The desktop run starts with 77 HP at level one. The courier crossed the gate, recovered both fragments, reached level two, turned in the quest and reloaded with 39 of 68 XP. Back in the moor the courier took damage, healed, fell and revived in the city with the completed quest. A second tab closing preserved the active tab's newer save.
+
+The disconnected portrait run opened the exported file, used the journal, moved through the gate with touch input and selected a creature. The initial stick sample moved 2.09 m. Chrome requested only the local file. These checks used Chrome 158 with software WebGL. The portrait view used emulated touch. Draw counts in the [run record](evidence/run.json) describe the sampled frames.
+
+| Opening in the square | Combat in the moor |
+| --- | --- |
+| ![City, courier, Warden and the northern gate](evidence/city.jpg) | ![The courier and selected amberback in the moor](evidence/field.jpg) |
+
+[Gate from the return approach](evidence/gate-return.jpg) · [Portrait opening](evidence/phone.jpg) · [Portrait combat](evidence/phone-combat.jpg)
