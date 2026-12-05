@@ -1,0 +1,478 @@
+{
+  "browser": "158.0.8127.108",
+  "os": "darwin 27.2.0 arm64",
+  "backend": "ANGLE / SwiftShader requested",
+  "viewport": {
+    "width": 640,
+    "height": 360
+  },
+  "dpr": 1,
+  "toneMapping": "ACESFilmic",
+  "exposure": 1,
+  "shadowMaps": false,
+  "pixelDifference": "maximum absolute RGB channel delta > 3 on full-size PNGs",
+  "timings": "one warm-up and two measured laps of 24 fixed camera offsets, CPU wall time through synchronous one-pixel readback, milliseconds",
+  "pairs": [
+    {
+      "id": "terrain-shared-crossing",
+      "view": "outbound",
+      "control": {
+        "calls": 263,
+        "triangles": 20148,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 1,
+          "shrubsByZone": [
+            131,
+            59,
+            6,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            10,
+            45,
+            127
+          ]
+        }
+      },
+      "camera": {
+        "eye": [
+          1.2936606946407962,
+          2.357424337742998,
+          6.4
+        ],
+        "aim": [
+          -0.8274983368885585,
+          -0.3275825878375419,
+          -3
+        ],
+        "fov": 61
+      },
+      "treatment": {
+        "calls": 263,
+        "triangles": 20148,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 0.00187,
+          "shrubsByZone": [
+            131,
+            49,
+            14,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            20,
+            37,
+            127
+          ]
+        }
+      },
+      "changedPixels": 16503,
+      "image": "terrain-shared-crossing-outbound.webp"
+    },
+    {
+      "id": "terrain-shared-crossing",
+      "view": "return",
+      "control": {
+        "calls": 245,
+        "triangles": 19788,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 1,
+          "shrubsByZone": [
+            131,
+            59,
+            6,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            10,
+            45,
+            127
+          ]
+        }
+      },
+      "camera": {
+        "eye": [
+          -1.2936606946407962,
+          1.2042354588561512,
+          -6.4
+        ],
+        "aim": [
+          0.8274983368885585,
+          0.35172644195254443,
+          3
+        ],
+        "fov": 61
+      },
+      "treatment": {
+        "calls": 245,
+        "triangles": 19788,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 0.00187,
+          "shrubsByZone": [
+            131,
+            49,
+            14,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            20,
+            37,
+            127
+          ]
+        }
+      },
+      "changedPixels": 22817,
+      "image": "terrain-shared-crossing-return.webp"
+    },
+    {
+      "id": "terrain-shared-crossing",
+      "view": "bank",
+      "control": {
+        "calls": 325,
+        "triangles": 21372,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 1,
+          "shrubsByZone": [
+            131,
+            59,
+            6,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            10,
+            45,
+            127
+          ]
+        }
+      },
+      "camera": {
+        "eye": [
+          8,
+          8,
+          5.2
+        ],
+        "aim": [
+          -0.3,
+          0,
+          -0.5
+        ],
+        "fov": 54
+      },
+      "treatment": {
+        "calls": 325,
+        "triangles": 21372,
+        "probes": {
+          "edgeSamples": 73,
+          "maxEdgeStepM": 0,
+          "weightJumpAcross1cm": 0.00187,
+          "shrubsByZone": [
+            131,
+            49,
+            14,
+            15
+          ],
+          "stonesByZone": [
+            11,
+            20,
+            37,
+            127
+          ]
+        }
+      },
+      "changedPixels": 31749,
+      "image": "terrain-shared-crossing-bank.webp"
+    },
+    {
+      "id": "surface-world-phase",
+      "view": "join",
+      "control": {
+        "calls": 6,
+        "triangles": 52,
+        "probes": {
+          "periodM": 1.6,
+          "panelLengthM": 5.4,
+          "edgePhaseCycles": 0.375,
+          "edgePhaseM": 0.6
+        }
+      },
+      "camera": {
+        "eye": [
+          0.3,
+          5.6,
+          4.5
+        ],
+        "aim": [
+          0,
+          0,
+          -0.4
+        ],
+        "fov": 49
+      },
+      "treatment": {
+        "calls": 6,
+        "triangles": 52,
+        "probes": {
+          "periodM": 1.6,
+          "panelLengthM": 5.4,
+          "edgePhaseCycles": 0,
+          "edgePhaseM": 0
+        }
+      },
+      "changedPixels": 26000,
+      "image": "surface-world-phase.webp"
+    },
+    {
+      "id": "camera-return-sightline",
+      "view": "return",
+      "control": {
+        "calls": 20,
+        "triangles": 236,
+        "probes": {
+          "view": "return",
+          "clearRays": 0,
+          "testedRays": 5,
+          "rackCenterX": 2.14,
+          "eyeHeightM": 1.62
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.62,
+          -4.8
+        ],
+        "aim": [
+          1.595,
+          1.76,
+          10
+        ],
+        "fov": 53
+      },
+      "treatment": {
+        "calls": 20,
+        "triangles": 236,
+        "probes": {
+          "view": "return",
+          "clearRays": 5,
+          "testedRays": 5,
+          "rackCenterX": 5.2,
+          "eyeHeightM": 1.62
+        }
+      },
+      "changedPixels": 16403,
+      "image": "camera-return-sightline-return.webp"
+    },
+    {
+      "id": "camera-return-sightline",
+      "view": "outbound",
+      "control": {
+        "calls": 12,
+        "triangles": 146,
+        "probes": {
+          "view": "outbound",
+          "clearRays": 5,
+          "testedRays": 5,
+          "rackCenterX": 2.14,
+          "eyeHeightM": 1.62
+        }
+      },
+      "camera": {
+        "eye": [
+          0,
+          1.62,
+          4.8
+        ],
+        "aim": [
+          -1.375,
+          1.76,
+          -10
+        ],
+        "fov": 53
+      },
+      "treatment": {
+        "calls": 11,
+        "triangles": 134,
+        "probes": {
+          "view": "outbound",
+          "clearRays": 5,
+          "testedRays": 5,
+          "rackCenterX": 5.2,
+          "eyeHeightM": 1.62
+        }
+      },
+      "changedPixels": 0,
+      "image": "camera-return-sightline-outbound.webp"
+    },
+    {
+      "id": "style-toon-bands",
+      "view": "shelf",
+      "control": {
+        "calls": 6,
+        "triangles": 3492,
+        "probes": {
+          "bandCount": 2,
+          "rampBytes": [
+            48,
+            250
+          ],
+          "latheSegments": 48
+        }
+      },
+      "camera": {
+        "eye": [
+          2.6,
+          2.05,
+          5.65
+        ],
+        "aim": [
+          0,
+          1.03,
+          0
+        ],
+        "fov": 42
+      },
+      "treatment": {
+        "calls": 6,
+        "triangles": 3492,
+        "probes": {
+          "bandCount": 5,
+          "rampBytes": [
+            48,
+            95,
+            146,
+            202,
+            250
+          ],
+          "latheSegments": 48
+        }
+      },
+      "changedPixels": 20745,
+      "image": "style-toon-bands.webp"
+    },
+    {
+      "id": "lighting-signal-bloom",
+      "view": "approach",
+      "control": {
+        "calls": 31,
+        "triangles": 393,
+        "probes": {
+          "emissiveIntensity": 5,
+          "pointLights": 2,
+          "threshold": 1,
+          "strength": 0.16,
+          "radius": 0.08
+        },
+        "timing": {
+          "warmup": 24,
+          "samples": 48,
+          "medianMs": 9.5,
+          "p95Ms": 10.6
+        }
+      },
+      "camera": {
+        "eye": [
+          0.23,
+          1.695,
+          4.65
+        ],
+        "aim": [
+          -0.15,
+          1.72,
+          -3
+        ],
+        "fov": 53
+      },
+      "treatment": {
+        "calls": 44,
+        "triangles": 406,
+        "probes": {
+          "emissiveIntensity": 5,
+          "pointLights": 2,
+          "threshold": 1,
+          "strength": 0.16,
+          "radius": 0.08
+        },
+        "timing": {
+          "warmup": 24,
+          "samples": 48,
+          "medianMs": 20.7,
+          "p95Ms": 22.9
+        }
+      },
+      "changedPixels": 212997,
+      "image": "lighting-signal-bloom.webp"
+    },
+    {
+      "id": "render-repeated-posts",
+      "view": "yard",
+      "control": {
+        "calls": 98,
+        "triangles": 1944,
+        "probes": {
+          "placements": 96,
+          "sourceTrianglesPerPost": 20,
+          "perInstanceBufferBytes": 0
+        },
+        "timing": {
+          "warmup": 24,
+          "samples": 48,
+          "medianMs": 4.2,
+          "p95Ms": 4.6
+        }
+      },
+      "camera": {
+        "eye": [
+          10.2,
+          8.5,
+          13.3
+        ],
+        "aim": [
+          0,
+          0.26,
+          0
+        ],
+        "fov": 53
+      },
+      "treatment": {
+        "calls": 3,
+        "triangles": 1944,
+        "probes": {
+          "placements": 96,
+          "sourceTrianglesPerPost": 20,
+          "perInstanceBufferBytes": 6144
+        },
+        "timing": {
+          "warmup": 24,
+          "samples": 48,
+          "medianMs": 4.1,
+          "p95Ms": 4.6
+        }
+      },
+      "changedPixels": 1,
+      "image": "render-repeated-posts.webp"
+    }
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "renderSourceSha256": {
+    "package-lock.json": "e656cd2424fe851b57b0daaa1898c05ebee0e2d8b609c653c7b5a734a4e5fc4e",
+    "lab/index.html": "39dbb298689719f73ecffe57bfc2e860458146e523879141bb0ba82b5fc60f1e",
+    "lab/terrain.js": "ee370c8edc4cde17a1c45cd0449d4ce65c279ba05318f9ecd7efe929c8814e60",
+    "lab/studies.js": "2e4ee447e90f93991916d535073f3ae0df1e0d01aa930d5c0e246dac415065d2",
+    "lab/views.js": "c2091aef6f822f348dec4c0268e295239b5c775b2b1f9ec03edc4e770a529140",
+    "lab/viewer.js": "2ba19c8c2735c711760dde0bb66a40a1a2c0d9cc531f0a04fa0a36394ee684e3"
+  }
+}
