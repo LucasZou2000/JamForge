@@ -11,7 +11,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 from build_library import (
     ACQUISITION, ARCHIVE_COLUMNS, ASSETS, CANDIDATE_COLUMNS, DETAILS, DOCS, EXPANDED, FILE_COLUMNS, MEMBER_COLUMNS,
-    RANKS, SHARED, SOURCE_COLUMNS, STYLE_LABELS, TABLES, TOOLS, digest_file, mac_metadata, tsv, unique, volumes, write_tsv,
+    RANKS, SHARED, SOURCE_COLUMNS, STYLE_LABELS, TABLES, TOOLS, digest_file, input_path, tsv, unique, volumes, write_tsv,
 )
 
 ROOT = Path(__file__).parent
@@ -414,7 +414,7 @@ def finalize(library):
     for filename in ("build-library.py", "catalog.css", "catalog.js", "preview.py"):
         shutil.copyfile(ROOT / filename, root / TOOLS / filename)
     shutil.copyfile(__file__, root / TOOLS / "library_output.py")
-    shutil.copyfile(ROOT / "Guide.md", root / "Guide.md")
+    shutil.copyfile(input_path("Guide.md", "../Guide.md"), root / "Guide.md")
     shutil.copyfile(library.input_index, root / TOOLS / "Assets.tsv")
     files = sorted(library.files, key=lambda row: row["library_path"])
     shutil.copyfile(library.browser_survey, root / TOOLS / "Browser-survey.json")
