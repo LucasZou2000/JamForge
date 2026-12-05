@@ -203,7 +203,7 @@ function curtains(b, center) {
   const z = 1.94, across = .445;
   b.rod([center - .77, 2.19, z], [center + .77, 2.19, z], .029, C.bamboo);
   for (let i = -1; i <= 1; i++) {
-    const cx = center + i * .462, top = 2.165, hem = 1.48 + .045 * (i + 1);
+    const cx = center + i * .462, top = 2.165, hem = 1.58 + .045 * (i + 1);
     for (let j = 0; j < 7; j++) {
       const a = j / 7, c = (j + 1) / 7;
       const wave = u => .04 * Math.sin(Math.PI * u) + .013 * Math.sin(3 * Math.PI * u);
@@ -245,6 +245,47 @@ function teaTray(b, x, y, z) {
   }
 }
 
+function serviceAlcove(b) {
+  const { box, rod, sphere } = b;
+  // The eye-level view sees three distinct planes: the split cloth at 1.94 m,
+  // the vessels at 1.33 m and the hanging picture against a rear partition at 0.34 m.
+  box(.02, 1.44, .23, 3.28, 1.90, .085, 0xd3ac7f);
+  box(-.99, 1.45, .69, .075, 1.90, .90, 0xa7805f);
+  box(.0, .64, .305, 3.25, .26, .067, 0xa27154);
+  for (const x of [-.91, .47, 1.62]) box(x, 1.42, .307, .052, 1.88, .065, C.beam);
+
+  // Linen scroll, sun over a pair of reed leaves. The image is original relief work.
+  box(-.28, 1.235, .333, .43, .79, .027, 0x82968c);
+  box(-.28, 1.235, .354, .35, .645, .023, 0xf2e3bc);
+  rod([-.53, .835, .358], [-.03, .835, .358], .027, C.timber);
+  sphere(-.32, 1.39, .373, .063, .063, .009, 0xd58468);
+  rod([-.37, .981, .374], [-.19, 1.22, .374], .012, 0x586e64);
+  sphere(-.345, 1.107, .375, .031, .093, .011, 0x659085, [0, 0, -.64]);
+  sphere(-.233, 1.109, .38, .029, .08, .011, 0x527b75, [0, 0, -.91]);
+
+  // The counter has an open footwell so the ceramics don't read as paint on a partition.
+  box(.25, .84, 1.26, 1.96, .105, .50, C.cedarLight);
+  box(.25, .75, 1.385, 1.90, .13, .12, C.beam);
+  for (const x of [-.59, 1.09]) box(x, .64, 1.19, .094, .35, .28, C.timber);
+  function canister(x, z, w, h, color) {
+    const mid = .893 + .45 * h;
+    sphere(x, mid, z, w, h * .50, w * .92, color);
+    rod([x, .895, z], [x, mid, z], w * .76, color);
+    rod([x, mid + h * .26, z], [x, mid + h * .44, z], w * .67, color);
+    rod([x, mid + h * .44, z], [x, mid + h * .51, z], w * .73, C.brass);
+    sphere(x, mid + h * .54, z, w * .23, h * .055, w * .23, C.timber);
+  }
+  canister(-.19, 1.29, .168, .37, 0x68a8a2);
+  canister(.205, 1.35, .132, .29, 0xf5e6ca);
+  rod([.205, .994, 1.35], [.205, 1.012, 1.35], .135, 0x6b99a1);
+  sphere(.66, 1.005, 1.25, .093, .126, .087, 0x516e79);
+  rod([.66, 1.05, 1.25], [.654, 1.145, 1.25], .046, 0x516e79);
+  rod([.655, 1.11, 1.25], [.73, 1.374, 1.24], .012, C.timber);
+  rod([.69, 1.22, 1.25], [.59, 1.307, 1.25], .009, C.timber);
+  sphere(.738, 1.355, 1.24, .053, .027, .023, 0xa0a978, [0, 0, .60]);
+  sphere(.596, 1.31, 1.25, .037, .033, .03, 0xe89b86);
+}
+
 function facade(b) {
   const { box, rod, sphere } = b;
   box(0, .17, 0, 5.32, .34, 3.46, C.foundation);
@@ -275,21 +316,8 @@ function facade(b) {
   box(.80, .085, 3.13, 1.57, .17, .34, C.cedar);
   box(.80, .163, 2.94, 1.57, .21, .34, C.cedarLight);
 
-  // Open service threshold with a darker back wall, glowing side panels and a serving counter.
   box(0, .469, 0, 5.33, .043, 3.39, C.cedar);
-  box(0, 1.49, -.92, 5.22, 1.99, .075, 0x8e6149);
-  box(0, 1.64, -.85, 3.94, .049, .28, C.cedarLight);
-  box(.88, .807, .53, 2.97, .62, .31, C.beam);
-  box(.88, 1.145, .54, 3.04, .076, .42, C.cedarLight);
-  // Tins sit at the front of the serving counter and remain visible under the split curtain.
-  for (const [x, color, h] of [[.04, 0x839e8f, .22], [.29, 0xcb9268, .19], [.54, 0xb5bfa0, .205]]) {
-    rod([x, 1.18, .62], [x, 1.18 + h, .62], .086, color);
-    rod([x, 1.18 + h, .62], [x, 1.204 + h, .62], .09, C.brass);
-    box(x, 1.26, .707, .068, .071, .012, C.ivory);
-  }
-  for (const x of [-.57, -.22, .12, 1.30, 1.89]) {
-    sphere(x, 1.75, -.82, .073, .089, .062, x > 0 ? 0xcbd8bc : 0x829a7d);
-  }
+  serviceAlcove(b);
   for (const [x, w] of [[-1.47, 2.28], [1.97, .99]]) {
     box(x, 1.38, 1.70, w, 1.77, .095, C.timber);
     box(x, 1.42, 1.758, w - .095, 1.55, .025, C.ricePaper);
