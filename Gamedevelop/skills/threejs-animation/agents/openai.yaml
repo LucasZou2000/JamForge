@@ -1,0 +1,3 @@
+interface:
+  display_name: "Three.js Animation"
+  short_description: "Animate local rigs and verify motion at play distance"

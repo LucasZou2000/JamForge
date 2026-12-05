@@ -1,0 +1,16 @@
+{
+  "name": "jamforge-ticket-press",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test press.test.js",
+    "preview": "python3 -m http.server 8134 --bind 127.0.0.1",
+    "capture": "node capture.js"
+  },
+  "dependencies": {
+    "three": "0.185.0"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}
