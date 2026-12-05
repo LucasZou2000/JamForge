@@ -1,0 +1,1946 @@
+{
+  "settings": {
+    "upstream-browser": {
+      "browser": "158.0.8127.108",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    },
+    "upstream-recheck": {
+      "browser": "158.0.8127.108",
+      "host": "Apple M2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    },
+    "upstream-extension": {
+      "browser": "158.0.8127.108",
+      "host": "Apple M2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "extraGpuFlags": [],
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    },
+    "upstream-webgpu": {
+      "browser": "158.0.8127.108",
+      "host": "Apple M2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "extraGpuFlags": [
+        "--enable-unsafe-webgpu",
+        "--use-webgpu-adapter=swiftshader"
+      ],
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    },
+    "upstream-points": {
+      "browser": "158.0.8127.108",
+      "host": "Apple M2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "rendering": "ANGLE SwiftShader requested",
+      "extraGpuFlags": [
+        "--enable-unsafe-webgpu",
+        "--use-webgpu-adapter=swiftshader"
+      ],
+      "viewport": [
+        480,
+        300
+      ],
+      "dpr": 1,
+      "sampleWindowMs": 1800
+    }
+  },
+  "results": [
+    {
+      "id": "P16",
+      "filename": "webgl_geometry_extrude_shapes.html",
+      "sha256": "afe16ab46f6e8842b40e1972169e27655ecdb4a5d08267fac74088fc6c23b00a",
+      "calls": {
+        "gl": 392,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "0de71edeac85e33522bfebff8ca0d41bb86b00ae45da7f54fb9c7d6be4c58c82",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "T05",
+      "filename": "webgl_interactive_voxelpainter.html",
+      "sha256": "dec8afd0c945a59e0b333751930ea4bb2e60c7e44946f6ccb67aa38aafe00a9f",
+      "calls": {
+        "gl": 2,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "1fe6e59a475c154838c208a2713dd08d5977e05cbcb98028b56975de496d6fcc",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "T15",
+      "filename": "webgl_geometry_terrain.html",
+      "sha256": "3ae22ea15f1cb7042872ad07fadd9d691558165edea6cd1f8a692ff6f79b6b8f",
+      "calls": {
+        "gl": 5,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "54f3e59f262f8f77bb0af82a555e92af8bc241de1a63e58321712d6de69ee929",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "M05",
+      "filename": "webgl_materials_physical_clearcoat.html",
+      "sha256": "5550788aa81e4ec3884f154c910a24b479d57dad0e0a0fd86909f820a46182a2",
+      "calls": {
+        "gl": 42,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "d3915c49da24d90dd64f45097862496357fe488a0341d0b48a0e0ba6a458f9ec",
+      "errors": [],
+      "missing": [
+        "/M05/examples/textures/cube/pisaHDR/px.hdr",
+        "/M05/examples/textures/cube/pisaHDR/nx.hdr",
+        "/M05/examples/textures/cube/pisaHDR/py.hdr",
+        "/M05/examples/textures/cube/pisaHDR/ny.hdr",
+        "/M05/examples/textures/cube/pisaHDR/pz.hdr",
+        "/M05/examples/textures/cube/pisaHDR/nz.hdr"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "C01",
+      "filename": "webgl_materials_toon.html",
+      "sha256": "9b0536f345ae2c333086f4d45bfc7c65ba67363ed1bba5c0838539b8fd51672f",
+      "calls": {
+        "gl": 3536,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2a03504f5423d08c3314033de1840dd326ff28b7d14ee234e8ab480196256717",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "R02",
+      "filename": "webgl_animation_keyframes.html",
+      "sha256": "68dd0cf9d8dd135628bfe70a4f06f7d637d6b29c806af9beec2be701decf7106",
+      "calls": {
+        "gl": 348,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "13b81669452584d77afa09791e4034047b789a107153cfddc3989d887ab83f26",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "A04",
+      "filename": "webgl_animation_skinning_additive_blending.html",
+      "sha256": "8059a8d4d4a238aa3a43e3489df2c6c0904da092d4dbc45c66de6b9ac3a905b9",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "b70a389b3a5ce128e928edc53b5b03533d4fe38f4f40216f0a22c51719b6671e",
+      "errors": [],
+      "missing": [
+        "/A04/examples/models/gltf/Xbot.glb"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "A09",
+      "filename": "misc_animation_groups.html",
+      "sha256": "a65fa58c35b12839a883c0ed4394b34ea255cd6962a06a75debdcf19ba0170c3",
+      "calls": {
+        "gl": 2650,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2bdef00612e14f060167ecf2708350a211e4bbddd21e381f62f6076240426072",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "A10",
+      "filename": "misc_animation_keys.html",
+      "sha256": "f5c336c2ca9413918acffa8eaf58a0726a1f139d0fbea72e10c88189ddf1a981",
+      "calls": {
+        "gl": 194,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "c8bb1a3bec5f7b78ee6adebd63ec03c520be9ac61dba3ed992b0ec523e01682f",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "A11",
+      "filename": "webgl_morphtargets.html",
+      "sha256": "2a5cbfd0de2950224c2ce792d09b87536e0b606031112e552db81d4a2157a006",
+      "calls": {
+        "gl": 102,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "00501294a9bd99b4bab32241260ec8fb783a754561351417d335830d92337582",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "A12",
+      "filename": "webgl_animation_skinning_morph.html",
+      "sha256": "f91f205125aba93ca5c248415c96f68366a410e68a41b0aa601e8cb89de46e1a",
+      "calls": {
+        "gl": 1138,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "f0f37d6645685a6e3ccb1227a7bc33b83dc8be98d118963c43027434c8a8b1a5",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L01",
+      "filename": "webgl_postprocessing_unreal_bloom_selective.html",
+      "sha256": "55e63e413e2d38f4f6b2b7153e6ea63742906b5258038abb4f8b5ffa3e911edb",
+      "calls": {
+        "gl": 163,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2da689e400635d0e98543047676d5a34a8f98c4efa2b34d8a7a1a8f7ad48ad8e",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-recheck"
+    },
+    {
+      "id": "L02",
+      "filename": "webgl_shadowmap_csm.html",
+      "sha256": "7c90fec9c3d9146177e7b7d8bd345ad5f1e9f146c35db2e9bb7970edd8b22f8d",
+      "calls": {
+        "gl": 5392,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "5a805fda687bfe05c0879cbc595238e62ba7cff081b20220dd4a8643c67d8b3f",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L03",
+      "filename": "webgl_postprocessing_gtao.html",
+      "sha256": "866c247da716612a4d8fef0ea15bb35029a95fad17e9471058504ba9d83d215f",
+      "calls": {
+        "gl": 64,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "e1ec02d0051f117adfecf8550475a454bf731e57277529dc9997b15142d116b6",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L04",
+      "filename": "webgl_postprocessing_dof.html",
+      "sha256": "fb11d4701c625832db304996ebe8fcf70c04da92b6bc3c19b6c61e1fe83e4462",
+      "calls": {
+        "gl": 21276,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "5f794442301003f4528d0cd0cf7c60644384f99073b5da9dc6fa69848b816638",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L06",
+      "filename": "webgl_lights_rectarealight.html",
+      "sha256": "0f376a50d0d98bdbf3567f1686736feb2e6f747084e59d0639aa27088eef0c39",
+      "calls": {
+        "gl": 584,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "73cab0f5426f39e60388c0d604070205332f2328d0a84e325005e11e0e113b0a",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L07",
+      "filename": "webgl_shadowmap_vsm.html",
+      "sha256": "c404df3b225269212fbf62cc5354352bc5d7f960227f8fbe60a9bd1cbeed9cdc",
+      "calls": {
+        "gl": 1155,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "4041f9e177069ff0512769ab9e6fcccedafda7f6f072b11d4fa4135299c89745",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L08",
+      "filename": "webgl_shadowmap_pcss.html",
+      "sha256": "96a1c9a3950bb77b78fe92b15563213e739b7fd171e6ce34a0ab4b36abcf9f7f",
+      "calls": {
+        "gl": 2684,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "7929ea0b1af873f43f2ab6e7685b51d88645d1f20734864db39130e7991024b5",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L09",
+      "filename": "webgl_shadowmap_pointlight.html",
+      "sha256": "1ee42f8769e1cbc26c34bd9ee478ebf93df2df3969a455ca624b9be0f3097f95",
+      "calls": {
+        "gl": 1261,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "74f0c4d60887ef8b7fa8a2782a920a467a514e5667557980afa262f6ebc80fd1",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L10",
+      "filename": "webgl_postprocessing_sobel.html",
+      "sha256": "267051684a9a15db3fe1529650beaf04e3e88cce3a9e325f41cd51a63acc68b7",
+      "calls": {
+        "gl": 291,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "21535fb67373813bcb4567ee5169e878a0b437922af4a2d740c69a7f6057fd0d",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L11",
+      "filename": "webgl_postprocessing_fxaa.html",
+      "sha256": "cb9af97322fbcf4ef08336e41d2a60f20d1c41fa78f8cc1871705fd22d5b17c2",
+      "calls": {
+        "gl": 445,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          230
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "08962051a6dfcd1954f81ff31806bb12c6b7fd89739331c57673427e767c5775",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L12",
+      "filename": "webgl_lights_sunlight.html",
+      "sha256": "4aa2f47e0ee13d1ef010c857c46a30adb80f6f70b66d5141ac5fd822eafaa4db",
+      "calls": {
+        "gl": 56,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "fe26b8775cfbee8ae9218b833204ed6200eb45312b709e35c68f71c2e032c031",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L13",
+      "filename": "webgpu_postprocessing_ca.html",
+      "sha256": "d865664a8bd2343f41e458beeaf188d48356883ecea06d2fcdb96c4217517eb0",
+      "calls": {
+        "gl": 135,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "042dbd2deaecc514c9a086ceb7235ac72988d7efe38a4c78b0bb1f3a2d1d355a",
+      "errors": [],
+      "missing": [
+        "/L13/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L15",
+      "filename": "webgpu_postprocessing_ssgi_ballpool-offline.html",
+      "sha256": "07064f42eb9beb2f85a4912a43cb78f4e8096ca163525c7d26f8096caf4c2ca0",
+      "calls": {
+        "gl": 32,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "bb973440203e21c6c818e03ee41bfcc3f6fda208ac4a5a50be14a5de47f60b75",
+      "errors": [],
+      "missing": [
+        "/L15/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "L15",
+      "filename": "webgpu_postprocessing_ssgi_ballpool.html",
+      "sha256": "51ec1128add7de96163176ac19be7a5806aa51780a4551d7885970878a4e84ce",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [],
+      "cssObjects": 0,
+      "frameSha256": "072228d85fa0a0e3b079f075bdf369ce98725cadd25434f1b32c631e6c26ccb1",
+      "errors": [],
+      "missing": [
+        "/L15/examples/example.css"
+      ],
+      "external": [
+        "https://cdn.jsdelivr.net/npm/@perplexdotgg/bounce@1.8.1/build/bounce.js"
+      ],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V01",
+      "filename": "webgl_shaders_ocean.html",
+      "sha256": "87b6965af1d05c32eebe21d1dba3e55c6b5981703c7c87992b359416fdc1ff5e",
+      "calls": {
+        "gl": 108,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "544541a44a3ed586ac629b55a10451ab40904a27729bdb96d8f9665f3bae7a21",
+      "errors": [],
+      "missing": [
+        "/V01/examples/textures/waternormals.jpg"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V02",
+      "filename": "webgl_gpgpu_water.html",
+      "sha256": "7116f677e30465bfc895b5da47fa247c3535585ba7a7a6bcfbf81fdabfe31c4e",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "563d1db6fa22dbec89b42fff9567af3f4ee265d3410b70f4276fa6fafdc330e5",
+      "errors": [
+        "fetch for \"http://127.0.0.1:49241/V02/examples/textures/equirectangular/blouberg_sunrise_2_1k.hdr\" responded with 404: Not Found"
+      ],
+      "missing": [
+        "/V02/examples/textures/equirectangular/blouberg_sunrise_2_1k.hdr",
+        "/V02/examples/models/gltf/duck.glb"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V05",
+      "filename": "webgpu_tsl_vfx_linkedparticles.html",
+      "sha256": "40c68bb30d14a8ec89e979fa3cd09289d5dc68830540d9db146171342fe15045",
+      "calls": {
+        "gl": 0,
+        "gpu": 66
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "712a5607318e6f69593004e07611045945673489f3dff8e64620b7d8d54fd2cb",
+      "errors": [],
+      "missing": [
+        "/V05/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-webgpu"
+    },
+    {
+      "id": "V06",
+      "filename": "webgpu_compute_particles_snow.html",
+      "sha256": "5d2ed47859fb8ab158cf665dda8ce7ece28c03cfb76525b76f7d6241d3727d54",
+      "calls": {
+        "gl": 133,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2e256867cee0dffebab5aa45c072ba18faedc51634eb4492fe645868e5c8eff3",
+      "errors": [],
+      "missing": [
+        "/V06/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-recheck"
+    },
+    {
+      "id": "V07",
+      "filename": "webgpu_tsl_galaxy.html",
+      "sha256": "8485ea10a48bb27085a71c2537cde4e87767c942cb996698afa4352b4ed19db3",
+      "calls": {
+        "gl": 18,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          169,
+          36
+        ],
+        [
+          562,
+          78
+        ],
+        [
+          442,
+          78
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "331f029d8f9f0f412c8f6a47e9e50b2aa0cad8b3c6688ab7193ba0edfb89cfcf",
+      "errors": [],
+      "missing": [
+        "/V07/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V08",
+      "filename": "webgl_points_waves.html",
+      "sha256": "7ec4a045d0f2034e593b10a9449b916e02e44f6996391c8496c8bfe60452e7f5",
+      "calls": {
+        "gl": 109,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "01eeadff908e22576fc86f8cc706c12a5dcdb25625d44c5d0981abb38e191996",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V09",
+      "filename": "webgpu_tsl_raging_sea.html",
+      "sha256": "030c1272d4ccda56e8fb819df5d438a8d7089b14bdbec369aec2d985319050bb",
+      "calls": {
+        "gl": 26,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          169,
+          36
+        ],
+        [
+          562,
+          78
+        ],
+        [
+          442,
+          78
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "b7782491188b1039d19fb8d62b5bc37a2caf53e7ed1dc32e1e3341e938681fcb",
+      "errors": [],
+      "missing": [
+        "/V09/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V10",
+      "filename": "webgl_postprocessing_afterimage.html",
+      "sha256": "756d8a42b4ab624feffa2d6f3a538239033ccf03766410dd8dcf90f6e31796d0",
+      "calls": {
+        "gl": 388,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "21a14b2054d9403fc5a61145a524224584d2ca85c3413b96a33770b8b96bae56",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V11",
+      "filename": "webgpu_postprocessing_radial_blur.html",
+      "sha256": "73e2cdcee4c9544433c9dd9fb8af48771a852f32ba00327b2337d2b241badeb4",
+      "calls": {
+        "gl": 90,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          169,
+          36
+        ],
+        [
+          562,
+          78
+        ],
+        [
+          442,
+          78
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "95c4cac20fa35d83d7707cb6312fa6aca4d5e95b372ebbb687455284bcea298b",
+      "errors": [],
+      "missing": [
+        "/V11/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "V15",
+      "filename": "webgpu_tsl_vfx_flames.html",
+      "sha256": "bd0d80883507148d8a8f3d80e398818f583f98c30d5450a9fe01053671844e76",
+      "calls": {
+        "gl": 40,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          120,
+          34
+        ],
+        [
+          562,
+          78
+        ],
+        [
+          442,
+          78
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "6c8bf9735fbf75dc01277b7c094054d5c25624c2447a6a8dfa9559c25fa74e2b",
+      "errors": [],
+      "missing": [
+        "/V15/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K02",
+      "filename": "misc_controls_orbit.html",
+      "sha256": "8306652ef227f92be38219cc2a9c09f5ef4f9d77dce84a6641358bfe53aec405",
+      "calls": {
+        "gl": 75,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "b2a97293aa5b4ae8686cf06b3ea701f39fcbf37846f72ec32e1d36468f757d6b",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K04",
+      "filename": "misc_controls_trackball.html",
+      "sha256": "e1516b48a4b50c6c5b604644414c017bc7ad1d255adc6f6c90bf8ec02025997c",
+      "calls": {
+        "gl": 104,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "378256704f3366011fd4be72c853c87c0a7a1cf0365ef21d1e1a06ff25da4752",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K05",
+      "filename": "webgl_camera.html",
+      "sha256": "a97d4efbc7b530844793187301eca9e68572d78e01c3723704b2624d010b8b87",
+      "calls": {
+        "gl": 792,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "9c810ac9e5d456bdd580d5f426262ebd35e29d0e1ab08608024de6bbecf7abfd",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K06",
+      "filename": "misc_controls_map.html",
+      "sha256": "5825939f33e558830cda6b3162ed97d5b502503eb300fccb8565c92ee68112ce",
+      "calls": {
+        "gl": 104,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "f7d5cce4f02612481e0811e61fc30b8697d681139ae0ad72ff53ba04dfef3172",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K07",
+      "filename": "misc_controls_arcball.html",
+      "sha256": "6955cb1c2e35da9be81cdd9cb4889d4ff75b197467c18c51cbd33604dcda2692",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2c9b0d79f0f12aeb294da03f0e3a1caf11bd9ca98074489301cc51b8bd606450",
+      "errors": [],
+      "missing": [
+        "/K07/examples/models/obj/cerberus/Cerberus.obj"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K08",
+      "filename": "misc_controls_fly.html",
+      "sha256": "bfac9b0ff3a3f7f58bbb21db73cb09ff9de005d9dd85386228fdcface4f10f8a",
+      "calls": {
+        "gl": 943,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "157727363756f13bad26867f9f9f4f97cf0240b7c3381705d501814561211b01",
+      "errors": [],
+      "missing": [
+        "/K08/examples/textures/planets/earth_atmos_2048.jpg",
+        "/K08/examples/textures/planets/earth_specular_2048.jpg",
+        "/K08/examples/textures/planets/earth_normal_2048.jpg",
+        "/K08/examples/textures/planets/earth_clouds_1024.png",
+        "/K08/examples/textures/planets/moon_1024.jpg"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K09",
+      "filename": "webgl_camera_array.html",
+      "sha256": "481047a13ecb55c4ce578d881d256998167aa143a713322c78e4d631dd02a780",
+      "calls": {
+        "gl": 7446,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "48f7254f48add107b6dfcba8d9d190e98b051b561dda5bf430bac16d4f1a4887",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K10",
+      "filename": "webgl_multiple_views.html",
+      "sha256": "8a4de78b3dca79d6dbb1075c573da54399547fed18fb6f950c1f3aad0a373142",
+      "calls": {
+        "gl": 2214,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "27ddaa4eb68a64348e18db8ee0ab805b774f1c01f6e972e7f0d63a0da0fbf4b6",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K11",
+      "filename": "webgl_camera_logarithmicdepthbuffer.html",
+      "sha256": "ab3e4d8d3e713cc539f5608f6234333ba585d0a093672dd3a90a7249969ee90c",
+      "calls": {
+        "gl": 1475,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          120,
+          300
+        ],
+        [
+          360,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "ca3388b282489a5bb7ea3344c3dc10bde2998900828115e15abdffd77b552c2a",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K14",
+      "filename": "webgl_camera_cinematic.html",
+      "sha256": "03bb4d4222d5c878144a491839eedfb502817fe224da4b6a390307a9c51d09d7",
+      "calls": {
+        "gl": 34799,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "8e718837588d9d622a19170d7329e02449151ddaf8793d6aa03af448ff0c294f",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "K15",
+      "filename": "css3d_periodictable.html",
+      "sha256": "504a0577e2a874405d87cebf930d250978a8a28f5bcbaa897dec375d8b684951",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [],
+      "cssObjects": 118,
+      "frameSha256": "ed48b583b2d137ea96f8c91858973756d9b1238470c2421e4af0fd62a98113a1",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "X01",
+      "filename": "games_fps.html",
+      "sha256": "693a33bedc395d5a5b3f9f08108c9d14df8604db30e3cdcf47ebbc501b399cc3",
+      "calls": {
+        "gl": 2492,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "376da9c2ee7f54bf1735fb6863cb3083fb4c8697e4b474df34d38880618db267",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "X02",
+      "filename": "misc_controls_pointerlock.html",
+      "sha256": "62857e85defdf704d5c4056bfe666abf7fdccd72b39c55107d403b4f2df82637",
+      "calls": {
+        "gl": 7548,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "a49f3f81ffb55b548abba78bf41b5e16cb4c04e46d4437f6e92d8792fb85dbed",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "X11",
+      "filename": "webxr_vr_teleport.html",
+      "sha256": "92835fedf97b82b491f490996e12989bfc329e73690f2dc0f5188747ab9e238c",
+      "calls": {
+        "gl": 206,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "c828c77cc043224d4eea0c434846d2063284e58ed5a1e299789a6648cc792ba0",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F01",
+      "filename": "webgl_instancing_performance.html",
+      "sha256": "241ca59d6decbeb027fb17a13a89b364c626141bbb18fabda594a832e7514e2d",
+      "calls": {
+        "gl": 9,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "9bd7d22ee7b99c0f7be495d934d0e3d6464b108f4bd20707ad20c33abd557071",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F02",
+      "filename": "webgl_mesh_batch.html",
+      "sha256": "b4dd967f53fe7fe823fde275049e3cdad8dd0703f1cf082677d0e2298e41c7b0",
+      "calls": {
+        "gl": 94,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "298e7752fce669da7c7b29c7cc59946fec945152aca4daeff74e2f93cd6de819",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-extension"
+    },
+    {
+      "id": "F03",
+      "filename": "webgl_lod.html",
+      "sha256": "c00873378be832a6742e120ccdc785abfdd542996094d0a0934af9470855e1c3",
+      "calls": {
+        "gl": 4758,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "b30c65c336b2a0c87e1809f747aa4995ec62639acca81e9a3962a87aeff2f8ae",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F06",
+      "filename": "webgl_batch_lod_bvh-offline.html",
+      "sha256": "19f8a27bb17d0e54c39db4106153bdc3faee6e8b3d800ceed6d6c52794cbd81d",
+      "calls": {
+        "gl": 48,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "52266809987581ca5ad98d65d47820c0efd03607152d5b5d8ab11d828462c70a",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F06",
+      "filename": "webgl_batch_lod_bvh.html",
+      "sha256": "4bdcb5a0f3075db8d9905fcf1de3b116b6945d1fcabf1982ea731027e7b74016",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [],
+      "cssObjects": 0,
+      "frameSha256": "b2c62ab3dd7f79ac7c33e6009fa5a994d252ef8f375a2bfa31b5075920b9ac70",
+      "errors": [],
+      "missing": [],
+      "external": [
+        "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.10/build/index.module.js",
+        "https://cdn.jsdelivr.net/npm/@three.ez/batched-mesh-extensions@0.0.11/build/webgl.js",
+        "https://cdn.jsdelivr.net/npm/@three.ez/simplify-geometry@0.0.1/build/index.js"
+      ],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F07",
+      "filename": "webgpu_occlusion.html",
+      "sha256": "012ea6b8cc87aa29c9be5f3192906b403fb179ad6debeb8497621b4bb213e89a",
+      "calls": {
+        "gl": 258,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "2ca1437d485c3e67c9f28c6a490884f4723c869dfdf87bc09b2dff1eefe1bd54",
+      "errors": [],
+      "missing": [
+        "/F07/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F08",
+      "filename": "webgpu_compute_points.html",
+      "sha256": "4a8fe355bf83767df4a57a3293f79e72024d8acaf23d249f67f67732d06702c7",
+      "calls": {
+        "gl": 0,
+        "gpu": 14
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ],
+        [
+          300,
+          150
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "5d054bdcef4ddb34b4c6de1d0c4e32f8179d13ed656d606904101093de1a88d1",
+      "errors": [],
+      "missing": [
+        "/F08/examples/example.css"
+      ],
+      "external": [],
+      "run": "upstream-points"
+    },
+    {
+      "id": "F09",
+      "filename": "webgl_buffergeometry_points_interleaved.html",
+      "sha256": "4351a7405346edf378b97a562d415b39cf11986881858bb9718e2bf7d11c1fbe",
+      "calls": {
+        "gl": 25,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "f88ed22ca9440dbe558ed844568133647880750dad737dab4d836d7a95e947a5",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F10",
+      "filename": "webgl_instancing_raycast.html",
+      "sha256": "9f5488f1c20afcb93a09c8ab6e4440ab681ce706c8ce904e46b2c51a40cad3cd",
+      "calls": {
+        "gl": 18,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "59a3a4f814bf88ed37db3800d62396b8bb9359307b56a961bc43308481f4032b",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F11",
+      "filename": "webgl_texture3d_partialupdate.html",
+      "sha256": "b3c8fcd8b2eb0ee60a903023b81be1de88a9c9d833d90fe834636c444a8b3241",
+      "calls": {
+        "gl": 132,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "803de7528d7a116d399b33307d2b45a026afff6da723821bd01c72de67fa548c",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F12",
+      "filename": "webgl_instancing_scatter.html",
+      "sha256": "9cf99f7c5a7bc480daffbc80ddfaa86dea3db0b48c25f4761a639f1b4e863cf1",
+      "calls": {
+        "gl": 54,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ],
+        [
+          80,
+          48
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "cd7850685f670655e8f68f72b437463a8085b21669bb7fddbbbb3a1b6dbd9e36",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F13",
+      "filename": "webgl_loader_gltf_progressive_lod.html",
+      "sha256": "ebe4720fef3c7d36ea834967d27586f7d0bd963a93e3da86c3b51688b8011edf",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [],
+      "cssObjects": 0,
+      "frameSha256": "ae9f78f793a0ed5c44a48abf363912ab7e17047f6a49b54ae9164b0dd30b0f1b",
+      "errors": [],
+      "missing": [],
+      "external": [
+        "https://cdn.jsdelivr.net/npm/@needle-tools/gltf-progressive@3.2.0/gltf-progressive.min.js"
+      ],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F14",
+      "filename": "webgl_loader_texture_ktx2.html",
+      "sha256": "023d48c7ea9585d40c3dca72e5b32980dcecaa7a2f94061c8ae6e397a2f26d84",
+      "calls": {
+        "gl": 101,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "d0b88d2e228263d2cd2d3e9bc65fe496bd767c43e7da8ac7283fdd7455dc76f1",
+      "errors": [],
+      "missing": [],
+      "external": [],
+      "run": "upstream-browser"
+    },
+    {
+      "id": "F15",
+      "filename": "webgl_loader_gltf_instancing.html",
+      "sha256": "d0a5ccd5df8fb32dc9a17f2aa6ac2c29ac0ddb6b1d472fae90ec66d7f9891296",
+      "calls": {
+        "gl": 0,
+        "gpu": 0
+      },
+      "canvases": [
+        [
+          480,
+          300
+        ]
+      ],
+      "cssObjects": 0,
+      "frameSha256": "301d31e02bac0cee501e655c8e83fa070ce9cca4e2bbb017fa7a367a7693a2e0",
+      "errors": [],
+      "missing": [
+        "/F15/examples/textures/equirectangular/royal_esplanade_2k.hdr.jpg"
+      ],
+      "external": [],
+      "run": "upstream-browser"
+    }
+  ]
+}
