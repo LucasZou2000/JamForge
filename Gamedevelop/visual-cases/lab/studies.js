@@ -13,7 +13,8 @@ function distanceMarker(ctx, x, z, home) {
 export function sightline(ctx) {
   const {scene, changed, view, box, mat, setView} = ctx;
   box([26, 0.3, 38], mat('#8a8b61'), [0, -0.16, 0]);
-  box([2.5, 0.08, 35], mat('#c8ac83'), [0, -0.025, 0]);
+  const pathTop = 0;
+  box([2.5, 0.08, 35], mat('#c8ac83'), [0, pathTop - 0.04, 0]);
   const fence = mat('#866d51');
   for (const z of [-8, -4, 0, 4, 8]) {
     for (const x of [-1.7, 1.7]) box([0.19, 0.85, 0.19], fence, [x, 0.42, z]);
@@ -31,7 +32,7 @@ export function sightline(ctx) {
   }
   for (const x of [-0.74, 0.74]) rack.add(box([0.14, 3.21, 0.18], fence, [x, 1.62, 0.37]));
   const outbound = view === 'outbound';
-  const eye = new THREE.Vector3(0, 1.62, outbound ? 4.8 : -4.8);
+  const eye = new THREE.Vector3(0, pathTop + 1.62, outbound ? 4.8 : -4.8);
   const target = new THREE.Vector3(outbound ? -2.5 : 2.9, 3.23, outbound ? -10 : 10);
   setView(eye.toArray(), [target.x * 0.55, 1.76, target.z], 53);
   scene.updateMatrixWorld(true);
@@ -44,7 +45,7 @@ export function sightline(ctx) {
     return ray.intersectObject(rack, true).length === 0;
   });
   return {view: outbound ? 'outbound' : 'return', clearRays: clear.length,
-    testedRays: probes.length, rackCenterX: stackX, eyeHeightM: eye.y};
+    testedRays: probes.length, rackCenterX: stackX, eyeHeightM: eye.y - pathTop};
 }
 
 export function toon({scene, changed, mesh, box, setView, mat}) {

@@ -1,0 +1,258 @@
+{
+  "intake": [
+    {
+      "id": "T03",
+      "source": "https://github.com/IceCreamYou/THREE.Terrain/tree/8d0be9120fe994e48c59a6cef71e5e6b30718b84",
+      "revision": "8d0be9120fe994e48c59a6cef71e5e6b30718b84",
+      "terms": "MIT for library; demo images outside scope.",
+      "files": {
+        "source/THREE.Terrain-8d0be9120.zip": "202cc38459a79824c6bb5489ae54056193fb68c418580595fed0abada13306a9",
+        "source/THREE.Terrain-8d0be9120.zip!THREE.Terrain-8d0be9120fe994e48c59a6cef71e5e6b30718b84/src/materials.js": "e162734a807cfecc87443518f403feec355f68e002d278cdc1a9df8ee76f92a0",
+        "source/THREE.Terrain-8d0be9120.zip!THREE.Terrain-8d0be9120fe994e48c59a6cef71e5e6b30718b84/src/scatter.js": "371cc066045d38ff7351cbe887b8cb70e62522a5d2bb898a683743a9e5ca5114",
+        "licenses/01-LICENSE.txt": "8a15ff970a854e22d3a3d5b72147abc019774255f4271f0a5a690c603fc05130",
+        "licenses/02-LICENSE": "20e4afadfb10c67952b3d73cd2982d21d165ab4ae82b0dd9e4d6f2166ee349b6"
+      }
+    },
+    {
+      "id": "T15",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_geometry_terrain.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/webgl_geometry_terrain.html": "3ae22ea15f1cb7042872ad07fadd9d691558165edea6cd1f8a692ff6f79b6b8f",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "I11",
+      "source": "https://github.com/enestaylan/roamwright/tree/3774a9c8ebdfbee843d0bc082cb1ce51c0cfc974",
+      "revision": "3774a9c8ebdfbee843d0bc082cb1ce51c0cfc974",
+      "terms": "MIT for project; third-party rendering notices in licenses/.",
+      "files": {
+        "source/roamwright-3774a9c8e.zip": "2e55f9c8363e861c4df606f1ae3d0e5b551faa3656b907beb81fdb18075f93f3",
+        "source/roamwright-3774a9c8e.zip!roamwright-3774a9c8ebdfbee843d0bc082cb1ce51c0cfc974/examples/small-world-land.js": "036107c1754e56dc937e94d533e06591d3b801b11ab56512b1cf18ddbd277104",
+        "source/roamwright-3774a9c8e.zip!roamwright-3774a9c8ebdfbee843d0bc082cb1ce51c0cfc974/examples/small-world-town.js": "6a8db7e16464d51aecbd99a7ea13244bb00c96782693a4c38d3c376a626ab430",
+        "licenses/01-LICENSE": "3aa24b01206761d19d9322edad2951e41699c664f2d0add8c52c72f07790e955"
+      }
+    },
+    {
+      "id": "M02",
+      "source": "https://ambientcg.com/view?id=PavingStones149",
+      "revision": "PavingStones149_1K-JPG.zip",
+      "terms": "CC0-1.0 asset.",
+      "files": {
+        "files/PavingStones149_1K-JPG.zip": "ac5155af5572a28ef51442a7ade0bfebee81dbd614d5f211e9ab99fd19f9b78b",
+        "files/PavingStones149_1K-JPG.zip!PavingStones149_1K-JPG_Color.jpg": "57ac5fed2d4efedc66f8999340ffbbb7d933792080c3b763ffe42e739985d4f3",
+        "files/PavingStones149_1K-JPG.zip!PavingStones149_1K-JPG_NormalGL.jpg": "1c01e1f4508a453f809ec0bb62326e9cd5b40ca952be6f4fba205eb923154a2f"
+      }
+    },
+    {
+      "id": "M04",
+      "source": "https://kenney.nl/assets/prototype-textures",
+      "revision": "Prototype Textures 1.0",
+      "terms": "CC0-1.0 texture files.",
+      "files": {
+        "files/kenney-prototype-textures.zip": "a1d3e0ea60194b3fc3cc95b9d296af6551e879eef8a9497c914cc85705326cb6",
+        "files/kenney-prototype-textures.zip!PNG/Orange/texture_05.png": "3415a948e1d9265c531620180fd574e2aefed0ba1ee807df20b08c2a1ce4c5bd",
+        "files/kenney-prototype-textures.zip!License.txt": "b17db4082ba7794153340d83f5fcbd26a3d509ff31a3ce3d2c77cb175e35d308",
+        "licenses/01-License.txt": "b17db4082ba7794153340d83f5fcbd26a3d509ff31a3ce3d2c77cb175e35d308"
+      }
+    },
+    {
+      "id": "K02",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/misc_controls_orbit.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/misc_controls_orbit.html": "8306652ef227f92be38219cc2a9c09f5ef4f9d77dce84a6641358bfe53aec405",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "K10",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_multiple_views.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/webgl_multiple_views.html": "8a4de78b3dca79d6dbb1075c573da54399547fed18fb6f950c1f3aad0a373142",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "C01",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_materials_toon.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT code; Gentilis font under SIL OFL-1.1.",
+      "files": {
+        "source/examples/fonts/gentilis_regular.typeface.json": "7ed95f2faa30f59dbe7cfb145b97c42a6ba1188cd2eec01ca61485e8c83ee9de",
+        "source/examples/webgl_materials_toon.html": "9b0536f345ae2c333086f4d45bfc7c65ba67363ed1bba5c0838539b8fd51672f",
+        "licenses/Gentilis-OFL-1.1.txt": "1c1a30730fd89593d30aa49974d1610c884b00c6af5b8a1c570c03f8803123cc",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "C02",
+      "source": "https://github.com/xymeow/three-anime-style/tree/a451104310330afb0bb98e04c84503ec77248db1",
+      "revision": "a451104310330afb0bb98e04c84503ec77248db1",
+      "terms": "MIT code; asset-specific credits for three GLBs.",
+      "files": {
+        "source/three-anime-style-a45110431.zip": "09bc11b7c8927a726bde2780092bee3d9fa88c8514fa545a6a863fd1cd5ca1e8",
+        "source/three-anime-style-a45110431.zip!three-anime-style-a451104310330afb0bb98e04c84503ec77248db1/src/material.ts": "8508794eb29f79e4f59ff6a5563a0850b9307745113b0fe00650a83c52a5bcfc",
+        "source/three-anime-style-a45110431.zip!three-anime-style-a451104310330afb0bb98e04c84503ec77248db1/src/pass.ts": "cf11709d1225b85e58831105f9c92a0e03275b848e6013fe53b0c2d3f747bbc0",
+        "source/three-anime-style-a45110431.zip!three-anime-style-a451104310330afb0bb98e04c84503ec77248db1/public/lab-models/CREDITS.md": "b683d23b78663b9ee4013d7d5dac5f5d5e713bcc7616c4c463e0057a9755f3dd",
+        "licenses/01-LICENSE": "eef9493795de7b4b1b3aa22e7c783ef4250485bf88a9579b26c2f30270f12e74",
+        "licenses/02-CREDITS.md": "b683d23b78663b9ee4013d7d5dac5f5d5e713bcc7616c4c463e0057a9755f3dd"
+      }
+    },
+    {
+      "id": "L01",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_postprocessing_unreal_bloom_selective.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/webgl_postprocessing_unreal_bloom_selective.html": "55e63e413e2d38f4f6b2b7153e6ea63742906b5258038abb4f8b5ffa3e911edb",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "L05",
+      "source": "https://github.com/pmndrs/postprocessing/tree/a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "revision": "a1f103559d15cf56cbcbb15d4373711b09418f3f",
+      "terms": "Zlib code; separate manual media licenses.",
+      "files": {
+        "source/postprocessing-a1f103559.zip": "618f75b8039f0041a858b6208d0af2572ce09f805b84004c7f1f17e121d30438",
+        "source/postprocessing-a1f103559.zip!postprocessing-a1f103559d15cf56cbcbb15d4373711b09418f3f/src/effects/BloomEffect.js": "b7dffc82f73744da16ebd41c763733d0420453bf3ce1ebc4eb6892ed706b2f03",
+        "licenses/01-LICENSE.md": "b7650918449bd5fb011ce30ce0e5bcda27aa9639db1fb3aef8c67c32945237f2",
+        "licenses/02-LICENSE.md": "19790cb7dcd4f36c22b647987c4c016acfaefc0a28c82b98a2b2dc083e888b68",
+        "licenses/03-LICENSE.md": "0f216e794b2a06c1961f395c8723ac98b5b3afd558ceb0104b72eb664de10170",
+        "licenses/04-LICENSE.md": "767bd099faa7ebba5c57139f1cf6b0604d41d731d7c5689f1e3cac0ac132aea8",
+        "licenses/05-LICENSE.md": "1fce158b68ec8853dc5fa7e2c3fa6e016dd887ee9e2fc3e869ff7ea427be4dcf",
+        "licenses/06-LICENSE.md": "1b02779f7f5105bb74b8fc2665425cb5f6af9cd214e541a340dbc116f9001d89"
+      }
+    },
+    {
+      "id": "F01",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_instancing_performance.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT code; Suzanne JSON has no individual license in local item.",
+      "files": {
+        "source/examples/models/json/suzanne_buffergeometry.json": "8aa6f692a08b2ec0991b7903914cfa3154e2f553a4ca72ca3fb5d7e6c16f839f",
+        "source/examples/webgl_instancing_performance.html": "241ca59d6decbeb027fb17a13a89b364c626141bbb18fabda594a832e7514e2d",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "F02",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_mesh_batch.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/webgl_mesh_batch.html": "b4dd967f53fe7fe823fde275049e3cdad8dd0703f1cf082677d0e2298e41c7b0",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "F12",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_instancing_scatter.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT code; Kenney Flower CC0-1.0, modified by Don McCurdy.",
+      "files": {
+        "source/examples/models/gltf/Flower/Flower.glb": "ae6dccf9c7af26ccbd5fdddac9e7209239e67663f4bba6a5aa0339abd19fc163",
+        "source/examples/models/gltf/Flower/README.md": "10d9b4e0d577cf18041c559ee899e18d4c0dce6043e60d56bb323f96537e512b",
+        "source/examples/webgl_instancing_scatter.html": "9cf99f7c5a7bc480daffbc80ddfaa86dea3db0b48c25f4761a639f1b4e863cf1",
+        "licenses/ORIGIN.md": "a753ac3233ed50a9fab713e3d92d7145b906eb22edc8a510fda911868c8940ca",
+        "licenses/THREE.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "A09",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/misc_animation_groups.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/misc_animation_groups.html": "a65fa58c35b12839a883c0ed4394b34ea255cd6962a06a75debdcf19ba0170c3",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "A10",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/misc_animation_keys.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT example code; procedural geometry.",
+      "files": {
+        "source/examples/misc_animation_keys.html": "f5c336c2ca9413918acffa8eaf58a0726a1f139d0fbea72e10c88189ddf1a981",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "A12",
+      "source": "https://github.com/mrdoob/three.js/blob/9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8/examples/webgl_animation_skinning_morph.html",
+      "revision": "9b4a2ac29c63ccb43fd51c5661f2f873ac2c39b8",
+      "terms": "MIT code; Quaternius RobotExpressive CC0-1.0, conversion by Don McCurdy.",
+      "files": {
+        "source/examples/models/gltf/RobotExpressive/README.md": "14687ac4a51d5e013b0fbc5486dabc743f76c1e37b7ca872af74cfb93115b4b2",
+        "source/examples/models/gltf/RobotExpressive/RobotExpressive.glb": "047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319",
+        "source/examples/webgl_animation_skinning_morph.html": "f91f205125aba93ca5c248415c96f68366a410e68a41b0aa601e8cb89de46e1a",
+        "licenses/LICENSE-Three.txt": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      }
+    },
+    {
+      "id": "B01",
+      "source": "https://kenney.nl/assets/fantasy-town-kit",
+      "revision": "Fantasy Town Kit 2.0",
+      "terms": "CC0-1.0 kit, GLB references colormap externally.",
+      "files": {
+        "files/kenney-fantasy-town-kit.zip": "1a7530c09f4d2fa2cdee259876f089334f8b1f27fa86a0c4f54ef86cdd8676ef",
+        "files/kenney-fantasy-town-kit.zip!Models/GLB format/wall-doorway-square-wide.glb": "74bd794d5b0b45902541da75555d60cc690359390d05f5cf364606347a0dd9ba",
+        "licenses/01-License.txt": "fb8e4817197ef9f62215e95b4451a0f09c769c8e03e416e3a2ce108dfa6117e4"
+      }
+    },
+    {
+      "id": "B02",
+      "source": "https://quaternius.com/packs/medievalvillagemegakit.html",
+      "revision": "Medieval Village MegaKit Standard",
+      "terms": "CC0-1.0 Standard kit, glTF references binary and external texture maps.",
+      "files": {
+        "Medieval Village MegaKit[Standard].zip": "e60dea67c10f30dccccfbff92a7933f5ea5cfe99be0e2a0fa5118cceabeec5c4",
+        "Medieval Village MegaKit[Standard].zip!Medieval Village MegaKit[Standard]/glTF/Wall_Plaster_Door_Flat.gltf": "d2bf9bd8bb88068c79ec6c2bcb0915b0dfc94341f02d9612a4d97da9583e75b3",
+        "licenses/01-License_Standard.txt": "ec6fd5004514cb0515a7dc1065f474644d31698861597b32e1745945ffec71de",
+        "licenses/ORIGIN.md": "3d5450f8e8915ba0b5333b2d7577edbaaf516a1b978d141f925e6870f4b47e88"
+      }
+    },
+    {
+      "id": "A01",
+      "source": "https://quaternius.itch.io/universal-animation-library",
+      "revision": "Universal Animation Library[Standard].zip",
+      "terms": "CC0-1.0 assets as declared by the archive license.",
+      "files": {
+        "Universal Animation Library[Standard].zip": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
+        "Universal Animation Library[Standard].zip!Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "Universal Animation Library[Standard].zip!Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard_RM.glb": "be684571ed655a1b892c2c07e6e2aeca053b606c442d34004adaf1d944090d01",
+        "licenses/01-License.txt": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+        "licenses/ORIGIN.md": "ef33f76b178587b0721a0d46bfa768e4a8274607564f484b81d3b2ecaf2f9a1c"
+      }
+    },
+    {
+      "id": "A02",
+      "source": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "revision": "KayKit_Character_Animations_1.1.zip",
+      "terms": "CC0-1.0 assets as declared by the archive license.",
+      "files": {
+        "KayKit_Character_Animations_1.1.zip": "65882f31f905ad2e953819648a59287cdeab8f623908d5ef701971d3758be20f",
+        "KayKit_Character_Animations_1.1.zip!KayKit_Character_Animations_1.1/Animations/gltf/Rig_Medium/Rig_Medium_MovementBasic.glb": "11422afd50abf7e8c92ea107e2e0bc94abd38023d6d15f55ad580347efbfa29e",
+        "licenses/01-License.txt": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+        "licenses/ORIGIN.md": "e475d6546ba91f41fed8aae908c98d54113ce8e6ad5a964773b40e0146fc1031"
+      }
+    }
+  ],
+  "trial_files": {
+    "task01/result/Review.md": "632460f83782cc5ff12407abb6bcaf18ed1a661bb45197a68528b04cd7d733da",
+    "task16/result/Review.md": "977bce8b0f1d2d726d200b71f8ffd3e81bc42e92dc44d2589f0032fab4c0b214",
+    "task17/result/Review.md": "f7dec8ed1b9ed5572b05e317e5c09154f280806644c869b34ed58834db6ce140",
+    "task18/result/Review.md": "6cc3bdfb8dd9d7d11696628709ca533ad91c3d6afdab9b1a740df564f55179de",
+    "task20/result/Review.md": "508dc9f06e9b008e2b3922cb744e7b23b4bea685bd51ffc9a9974162f06ca59d",
+    "task20/result/evidence/report.json": "3576e7aeebb4bc49bb937d7d0078022ea4b7c67c16a3b861d28fdfd1cda5c885",
+    "task20/result/evidence/overview.png": "0b4ff32facdb1d49fe73a29472147793c5989ab6241b80a07c876261256ec3f6",
+    "task20/result/evidence/village-approach.png": "391d6ab0f3c7822f9f30cd24d1d03b8ad4cc335315c0c0f592322291afcd2c5f"
+  }
+}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {extname, join, resolve, sep} from 'node:path';
@@ -35,6 +36,24 @@ try {
     shadowMaps: false, pixelDifference: 'maximum absolute RGB channel delta > 3 on full-size PNGs',
     timings: 'one warm-up and two measured laps of 24 fixed camera offsets, CPU wall time through synchronous one-pixel readback, milliseconds',
     pairs: []};
+  const sourceHashes = {};
+  for (const file of ['package-lock.json', 'lab/index.html', 'lab/terrain.js', 'lab/studies.js', 'lab/views.js', 'lab/viewer.js']) {
+    sourceHashes[file] = createHash('sha256').update(await readFile(join(root, file))).digest('hex');
+  }
+  report.renderSourceSha256 = sourceHashes;
+
+  const launchPage = await browser.newPage({viewport, deviceScaleFactor: 1});
+  await launchPage.goto(origin + '/lab/index.html');
+  await launchPage.waitForFunction(() => Boolean(window.visualCase));
+  assert.ok(await launchPage.locator('nav').isVisible());
+  await launchPage.selectOption('#study', 'camera-return-sightline');
+  await launchPage.selectOption('#variant', 'treatment');
+  await launchPage.selectOption('#view', 'outbound');
+  await launchPage.waitForFunction(() => window.visualCase?.snapshot().probes.view === 'outbound');
+  const ordinary = await launchPage.evaluate(() => window.visualCase.snapshot().probes);
+  assert.equal(ordinary.clearRays, 5);
+  assert.equal(ordinary.rackCenterX, 5.2);
+  await launchPage.close();
   for (const [id, study] of Object.entries(views)) {
     if (onlyCase && id !== onlyCase) continue;
     for (const view of study.views) {
