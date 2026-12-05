@@ -5,6 +5,7 @@ const output = process.argv[2];
 if (!output) throw new Error('Usage: npm run offline -- NEW_FILE.html');
 const pages = {
   game: ['main', 'index', 'hud'],
+  wharf: ['main', 'index', 'hud'],
   gallery: ['gallery', 'gallery', 'gallery'],
   portrait: ['portrait/portrait', 'portrait/index', 'portrait/portrait'],
   apprentice: ['portrait/apprentice/viewer', 'portrait/apprentice/index', 'portrait/apprentice/apprentice'],
@@ -29,7 +30,8 @@ const [bundle, source, css, notice] = await Promise.all([
   readFile(new URL('node_modules/three/LICENSE', import.meta.url), 'utf8'),
 ]);
 const js = bundle.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-const html = source
+const startPage = variant === 'wharf' ? source.replace('<canvas id="play"', '<canvas id="play" data-start="wharf"') : source;
+const html = startPage
   .replace(/<link\b[^>]*href="\.\/(?:hud|gallery|portrait|apprentice)\.css"[^>]*>/, () => '<style>' + css + '</style>')
   .replace(/<script type="importmap">[\s\S]*?<\/script>/, '')
   .replace(

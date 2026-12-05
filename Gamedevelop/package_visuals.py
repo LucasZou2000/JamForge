@@ -50,10 +50,13 @@ HAND_STUDY_FILES = ("prototype-hand.js", "portrait/apprentice/hand-study.mjs")
 
 
 def family_files(tree):
+    gallery = GALLERY_FILES
+    if posixpath.join(GAME_SOURCE, "sunny-wharf.js") in tree:
+        gallery += ("sunny-wharf.js",)
     if posixpath.join(GAME_SOURCE, "portrait/index.html") in tree:
         hands = HAND_STUDY_FILES if posixpath.join(GAME_SOURCE, "prototype-hand.js") in tree else ()
-        return GALLERY_FILES + PORTRAIT_FILES + hands
-    return GALLERY_FILES
+        return gallery + PORTRAIT_FILES + hands
+    return gallery
 
 
 LINK_OR_CODE = re.compile(

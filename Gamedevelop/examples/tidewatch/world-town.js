@@ -1,5 +1,6 @@
 import { C, TAU, blend, mix, random } from './world-art.js';
-import { deckY, dock, terrain } from './world-ground.js';
+import { deckY, dock, seaLevel, terrain } from './world-ground.js';
+import { cord, makeCarpBanner, makeFishingSkiff, makeNetRack, skiffBowTie, skiffSternTie } from './sunny-wharf.js';
 import { makeFishStall, makeIceCrate } from './sunny-market.js';
 import { makePostBox, makeHarborLantern } from './sunny-post.js';
 import { makeHydrangea, makeMikanTree, makeHydrangeaFar, makeMikanTreeFar } from './sunny-flora.js';
@@ -992,6 +993,60 @@ function streetFlags(art) {
     p.face([A, B, M], [C.cloth, C.rust, C.flax, C.burgundy][i % 4]);
   }
 }
+function workingWharf(art) {
+  const edge = dock.z - dock.half;
+  const rackX = -28.7, rackZ = dock.z + dock.half - 0.32, rackYaw = Math.PI - 0.06;
+  makeNetRack(art.at(rackX, deckY(rackX), rackZ, rackYaw));
+  art.rect(rackX, rackZ, 2.62, 0.68, rackYaw);
+  const mastX = -36.9, mastZ = edge + 0.35;
+  makeCarpBanner(art.at(mastX, deckY(mastX), mastZ, 0.57));
+  art.circle(mastX, mastZ, 0.18);
+
+  const boatX = -32.1, boatZ = 0.47, heading = 1.25;
+  const boat = art.at(boatX, seaLevel, boatZ, heading);
+  makeFishingSkiff(boat);
+  for (const [pilingsFromEnd, tie] of [[4, skiffBowTie], [2, skiffSternTie]]) {
+    const x = dock.x0 + 0.34 + 3.1 * pilingsFromEnd, z = dock.z - 1.45;
+    const mooring = art.at(x, 0.76, z);
+    const wrap = Array.from({ length: 23 }, (_, i) => {
+      const a = i * 0.62 + 1.08;
+      return [0.164 * Math.cos(a), i * 0.006, 0.164 * Math.sin(a)];
+    });
+    cord(mooring, wrap, 0.032);
+    const from = wrap.at(-1);
+    const to = boat.point(...tie);
+    const end = [to[0] - x, to[1] - 0.76, to[2] - z];
+    const line = Array.from({ length: 12 }, (_, i) => {
+      const t = i / 11;
+      return [
+        mix(from[0], end[0], t),
+        mix(from[1], end[1], t) - 0.27 * Math.sin(Math.PI * t),
+        mix(from[2], end[2], t),
+      ];
+    });
+    cord(mooring, line, 0.033);
+  }
+  const ladder = art.at(-33.65, deckY(-33.65), edge - 0.086);
+  for (const side of [-1, 1]) {
+    ladder.box(side * 0.34, -1.52, 0.002, 0.112, 3.66, 0.136, C.timber, 0.045);
+    for (const h of [-0.23, -1.4, -2.45])
+      ladder.box(side * 0.34, h, 0.153, 0.095, 0.1, 0.25, C.iron);
+  }
+  for (let i = 0; i < 11; i++) {
+    const y = -0.006 - i * 0.29;
+    ladder.box(0, y, (y + 1.52) * 0.035 - 0.062, 0.68, 0.088, 0.109, C.lightWood);
+  }
+
+  // A few tapered strokes on the same animated water material as the harbor.
+  const water = art.water(boatX, seaLevel + 0.03, boatZ).at(0, 0, 0, heading);
+  for (const [u, v, length] of [[1.18, -1.09, 0.76], [1.24, 0.28, 0.68],
+    [-1.08, 0.16, 0.90], [-0.64, 1.62, 0.49], [0.79, 1.74, 0.47], [0.31, -2.31, 0.38]]) {
+    water.face([[u - 0.029, 0, v - length], [u, 0, v],
+      [u + 0.077, 0, v + length * 0.54], [u + 0.057, 0, v - length * 0.12]],
+    [0x54969c, 0xb5d5c3, 0x619fa2, 0xa6cec0]);
+  }
+}
+
 function harbour(art) {
   const rng = random(637);
   for (let x = dock.x0 + 0.21; x < dock.x1; x += 0.43) {
@@ -1025,6 +1080,7 @@ function harbour(art) {
         C.iron,
       );
     }
+  workingWharf(art);
   const ship = art.at(-39, -1.86, dock.z + 5.6, -0.19);
   // Broad-beamed pilot cutter with a raised transom, belayed halyards and two cut canvas sails.
   const outline = [

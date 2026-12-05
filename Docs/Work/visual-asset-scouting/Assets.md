@@ -1,6 +1,6 @@
 # Consolidated visual asset intake
 
-Open `~/Downloads/Assets/JamForge-素材库/Index.html` to browse the merged library. It covers 228 candidates and opens directly from disk. Each of the 189 local entries links to its files and extracted package contents. The other 39 entries link to the upstream reference and explain what the collection contains. Filter by area, rank or acquisition status. The [intake ledger](Assets.tsv) maps IDs back to their original volumes.
+Open `~/Downloads/Assets/JamForge-素材库/Index.html` to browse the merged library. It covers 228 candidates and opens directly from disk. Each of the 189 local entries links to its files and extracted package contents. The other 39 entries link to the upstream reference and explain what the collection contains. Filter by area, rank or acquisition status. The [intake ledger](Assets.tsv) maps IDs back to their original volumes. Use the [portable BM25 search](../../../Gamedevelop/visual-cases/Index.md#search-the-surveyed-materials) to find the reviewed technique across all 228 entries.
 
 ## Files and acquisition status
 

@@ -5,8 +5,12 @@ import { daylight } from './sunny-light.js';
 import { makeFishStall, makeIceCrate } from './sunny-market.js';
 import { makePostBox, makeHarborLantern } from './sunny-post.js';
 import { makeMikanTree, makeHydrangea } from './sunny-flora.js';
+import { makeCarpBanner, makeFishingSkiff, makeNetRack } from './sunny-wharf.js';
 
 const specimens = [
+  ['skiff', '青漆木艇', '#317d79', '沿艇沿看船内座板、两把桨和艏缆桩。', makeFishingSkiff],
+  ['rack', '晒网架', '#54787e', '浮子随吊绳下垂，网孔留得住背后的光。', makeNetRack],
+  ['carps', '鲤鱼风幡', '#c6513d', '转到另一侧，看鱼眼、鳞纹和张开的幡口。', makeCarpBanner],
   ['stall', '蓝帘鱼铺', '#315d78', '从鱼招牌、门帘看到台面上的鲜鱼。', makeFishStall],
   ['crate', '碎冰鱼筐', '#68a7ad', '沿筐沿看鱼背、冰块和木条的层次。', makeIceCrate],
   ['post', '海港邮筒', '#cc5643', '投信口的遮檐和浅色徽记朝向街面。', makePostBox],
@@ -89,7 +93,8 @@ function frame() {
   renderer.setSize(width, height, false);
   camera.aspect = width / Math.max(1, height);
   camera.fov = Math.max(36, T.MathUtils.radToDeg(2 * Math.atan(0.26 / camera.aspect)));
-  const direction = new T.Vector3(0.48, entry[0] === 'crate' ? 0.83 : 0.37, 1).normalize();
+  const angle = entry[0] === 'skiff' ? [0.94, 0.97, 1] : [0.48, entry[0] === 'crate' ? 0.83 : 0.37, 1];
+  const direction = new T.Vector3(...angle).normalize();
   const right = new T.Vector3().crossVectors(camera.up, direction).normalize();
   const up = new T.Vector3().crossVectors(direction, right);
   const slope = Math.tan(T.MathUtils.degToRad(camera.fov * 0.5));
@@ -129,6 +134,7 @@ function select(id) {
   entry[4](art.at(0, 0, 0));
   art.finish();
   box.setFromObject(art.root);
+  floor.position.y = Math.min(0, box.min.y) - 0.008;
   box.getCenter(center);
   box.getSize(size);
   sun.target.position.copy(center);
@@ -181,6 +187,7 @@ if (params.has('review'))
     draws: renderer.info.render.calls,
     triangles: art.meshes.reduce((sum, m) => sum + m.geometry.index.count / 3, 0),
     distance: camera.position.distanceTo(orbit.target),
+    camera: camera.position.clone().sub(orbit.target).toArray(),
     fov: camera.fov,
     maxAbsNdc: projectedExtent(),
   });

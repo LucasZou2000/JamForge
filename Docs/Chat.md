@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Apply multiple source studies within the sunny family
+
+The owner asked to draw useful techniques from across the existing material intake. Keep other visual families available for BM25 research. Japanese sunny cartoon is the active Tidewatch art direction. The working wharf combines hull and oar studies, a pier kit, a pennant study and camera evidence into original props on the playable route. Use the full material search to find primary, backup or expansion references before making a new asset. [Working wharf](../Gamedevelop/visual-cases/records/style-sunny-working-wharf.md) · [Material search](../Gamedevelop/visual-cases/Index.md#search-the-surveyed-materials)
+
 ## 2026-12-05 — Round cartoon grip and material library handoff
 
 The owner selected the upper Original hand in the five-pose comparison. The wrist-bound round fist and short thumb are the saved prototype. Further hand refinement is paused until a tutorial review. [Character checkpoint](Work/sunny-courier/actors.md#prototype-hands-at-the-gameplay-camera) · [Expanded material library and review coverage](Work/visual-asset-scouting/Assets.md)

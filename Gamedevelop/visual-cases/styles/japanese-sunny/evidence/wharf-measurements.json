@@ -1,0 +1,524 @@
+{
+  "browser": "158.0.8127.108",
+  "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)",
+  "offlineBuilds": {
+    "baseline": "4871896f69dce5110e27216180a271646462d92ee99209434071049397395426",
+    "final": "188220c67851be4c81235681241a040d8b4a30eaf89411e2a2a3f6ca534f787d",
+    "matchedImagesAfter": "2647c7f6879b74fe2305b108c11a7da63f9665e86b42e95d4f2ab567785e6dd8",
+    "wharfEntry": "450e319b102533bca98bb8626720ea0a6029931b1d69c115dcd5912a28cb2db8",
+    "gallery": "c3f7982c66ac6f541acf15250724ca28177be3cef0173851dcdc2468b28cae11"
+  },
+  "matchedCameraViewport": [
+    1440,
+    900
+  ],
+  "matchedCameraPixelRatio": 1,
+  "matchedCameras": {
+    "approach": {
+      "player": [
+        -23.25,
+        5.4
+      ],
+      "camera": [
+        -16.061504634743585,
+        3.778090762620322,
+        4.203847612437775
+      ],
+      "yaw": 1.7,
+      "range": 95,
+      "before": {
+        "draws": 43,
+        "triangles": 72830
+      },
+      "after": {
+        "draws": 43,
+        "triangles": 78014
+      }
+    },
+    "landing": {
+      "player": [
+        -26.9,
+        5.55
+      ],
+      "camera": [
+        -22.155641739960455,
+        3.9187610287778223,
+        6.74954166616239
+      ],
+      "yaw": 1.27,
+      "range": 95,
+      "before": {
+        "draws": 38,
+        "triangles": 59047
+      },
+      "after": {
+        "draws": 38,
+        "triangles": 64231
+      }
+    },
+    "boardwalk": {
+      "player": [
+        -33,
+        5.53
+      ],
+      "camera": [
+        -26.769684377329206,
+        4.009570438210311,
+        5.461828881905065
+      ],
+      "yaw": 1.54,
+      "range": 95,
+      "before": {
+        "draws": 33,
+        "triangles": 33628
+      },
+      "after": {
+        "draws": 33,
+        "triangles": 38812
+      }
+    },
+    "waterside": {
+      "player": [
+        -32.6,
+        5.4
+      ],
+      "camera": [
+        -32.19670436600131,
+        2.7924926461397455,
+        6.815474833012254
+      ],
+      "yaw": 0.1,
+      "range": 95,
+      "before": {
+        "draws": 77,
+        "triangles": 72204
+      },
+      "after": {
+        "draws": 77,
+        "triangles": 77388
+      }
+    },
+    "return": {
+      "player": [
+        -38,
+        5.4
+      ],
+      "camera": [
+        -40.62549148622319,
+        2.8623891620396713,
+        5.504817596297678
+      ],
+      "yaw": -1.63,
+      "range": 95,
+      "before": {
+        "draws": 101,
+        "triangles": 144024
+      },
+      "after": {
+        "draws": 101,
+        "triangles": 149208
+      }
+    },
+    "end": {
+      "player": [
+        -36.8,
+        5.4
+      ],
+      "camera": [
+        -29.993128173152076,
+        3.562625382687162,
+        5.895697373969032
+      ],
+      "yaw": 1.46,
+      "range": 95,
+      "before": {
+        "draws": 28,
+        "triangles": 19810
+      },
+      "after": {
+        "draws": 28,
+        "triangles": 24994
+      }
+    },
+    "overview": {
+      "player": [
+        -27.1,
+        5.4
+      ],
+      "camera": [
+        -21.38946281904728,
+        3.8445988261469743,
+        5.030306137454785
+      ],
+      "yaw": 1.59,
+      "range": 95,
+      "before": {
+        "draws": 40,
+        "triangles": 58991
+      },
+      "after": {
+        "draws": 40,
+        "triangles": 64175
+      }
+    }
+  },
+  "walkingProfile": {
+    "method": "Native Chrome requestAnimationFrame timestamp intervals during normal game updates. Read-only position probes, no clock replacement, forced readback or instrumentation of render submissions. These intervals approximate presentation cadence; they do not measure actual screen presentation or isolate GPU time.",
+    "route": {
+      "z": 5.4,
+      "startX": -23.45,
+      "turnX": -39.3
+    },
+    "viewport": [
+      1152,
+      720
+    ],
+    "dpr": 1,
+    "warmupMs": 1600,
+    "order": [
+      "baseline",
+      "sunny",
+      "sunny",
+      "baseline"
+    ],
+    "pooled": {
+      "baseline": {
+        "outward": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        },
+        "returning": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        },
+        "combined": {
+          "intervals": 620,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      },
+      "sunny": {
+        "outward": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        },
+        "returning": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        },
+        "combined": {
+          "intervals": 620,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      }
+    },
+    "rounds": [
+      {
+        "index": 1,
+        "build": "baseline",
+        "combined": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.8,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      },
+      {
+        "index": 2,
+        "build": "sunny",
+        "combined": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      },
+      {
+        "index": 3,
+        "build": "sunny",
+        "combined": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      },
+      {
+        "index": 4,
+        "build": "baseline",
+        "combined": {
+          "intervals": 310,
+          "medianMs": 16.7,
+          "p95Ms": 16.7,
+          "over33Ms": 0,
+          "maxMs": 16.8
+        }
+      }
+    ]
+  },
+  "gallery": {
+    "assetCount": 9,
+    "reviewedOnMobile": [
+      "stall",
+      "mikan",
+      "skiff",
+      "rack",
+      "carps"
+    ],
+    "models": {
+      "skiff": {
+        "near": {
+          "id": "skiff",
+          "mode": "close",
+          "width": 2.0970799922943115,
+          "height": 1.4400000274181366,
+          "depth": 4.990000009536743,
+          "draws": 2,
+          "triangles": 884,
+          "distance": 9.345515257187616,
+          "camera": [
+            5.227094056805632,
+            5.393916207554748,
+            5.5607383583038645
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.6238391015858441,
+            "y": 0.46747947327180356
+          }
+        },
+        "street": {
+          "id": "skiff",
+          "mode": "street",
+          "width": 2.0970799922943115,
+          "height": 1.4400000274181366,
+          "depth": 4.990000009536743,
+          "draws": 2,
+          "triangles": 884,
+          "distance": 7.999999999999999,
+          "camera": [
+            4.474526155450217,
+            4.617330181687991,
+            4.760134207925763
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.7621338805907353,
+            "y": 0.5332268457109296
+          }
+        },
+        "rear": {
+          "id": "skiff",
+          "mode": "close",
+          "width": 2.0970799922943115,
+          "height": 1.4400000274181366,
+          "depth": 4.990000009536743,
+          "draws": 2,
+          "triangles": 884,
+          "distance": 9.345515257187616,
+          "camera": [
+            -4.86761975792625,
+            5.393916207554748,
+            -5.87797594929162
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.7040699234067165,
+            "y": 0.586562489715597
+          }
+        }
+      },
+      "rack": {
+        "near": {
+          "id": "rack",
+          "mode": "close",
+          "width": 2.619999885559082,
+          "height": 1.9094999665976502,
+          "depth": 0.6600000262260437,
+          "draws": 2,
+          "triangles": 2254,
+          "distance": 4.807490950968537,
+          "camera": [
+            1.973457627116251,
+            1.52120692090211,
+            4.11137005649219
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.806126217912848,
+            "y": 0.7659181173316428
+          }
+        },
+        "street": {
+          "id": "rack",
+          "mode": "street",
+          "width": 2.619999885559082,
+          "height": 1.9094999665976502,
+          "depth": 0.6600000262260437,
+          "draws": 2,
+          "triangles": 2254,
+          "distance": 7.999999999999999,
+          "camera": [
+            3.2839710314481936,
+            2.531394336741317,
+            6.84160631551707
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.44932493106057186,
+            "y": 0.4435158051455385
+          }
+        },
+        "rear": {
+          "id": "rack",
+          "mode": "close",
+          "width": 2.619999885559082,
+          "height": 1.9094999665976502,
+          "depth": 0.6600000262260437,
+          "draws": 2,
+          "triangles": 2254,
+          "distance": 4.8074909509685435,
+          "camera": [
+            -1.7114097118635876,
+            1.5212069209021117,
+            -4.227171104365535
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.8108454587802816,
+            "y": 0.741679054230287
+          }
+        }
+      },
+      "carps": {
+        "near": {
+          "id": "carps",
+          "mode": "close",
+          "width": 2.7977001070976257,
+          "height": 4.614999771118164,
+          "depth": 0.5744764357805252,
+          "draws": 2,
+          "triangles": 1014,
+          "distance": 10.390076374154525,
+          "camera": [
+            4.2650887284072185,
+            3.2876725614805657,
+            8.885601517515038
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.3477289079924613,
+            "y": 0.7957652312489741
+          }
+        },
+        "street": {
+          "id": "carps",
+          "mode": "street",
+          "width": 2.7977001070976257,
+          "height": 4.614999771118164,
+          "depth": 0.5744764357805252,
+          "draws": 2,
+          "triangles": 1014,
+          "distance": 7.999999999999999,
+          "camera": [
+            3.2839710314481945,
+            2.531394336741317,
+            6.84160631551707
+          ],
+          "fov": 39.517081311313255,
+          "maxAbsNdc": {
+            "x": 0.4299216159318036,
+            "y": 0.9400000000000001
+          }
+        },
+        "rear": {
+          "id": "carps",
+          "mode": "close",
+          "width": 2.7977001070976257,
+          "height": 4.614999771118164,
+          "depth": 0.5744764357805252,
+          "draws": 2,
+          "triangles": 1014,
+          "distance": 10.390076374154525,
+          "camera": [
+            -3.698743855180855,
+            3.2876725614805657,
+            -9.135873799643562
+          ],
+          "fov": 36,
+          "maxAbsNdc": {
+            "x": 0.3734658791481898,
+            "y": 0.7682147773442854
+          }
+        }
+      }
+    },
+    "errors": []
+  },
+  "wharfOfflineEntry": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "x": -27.1,
+      "z": 5.4,
+      "draws": 40,
+      "triangles": 64175,
+      "schemes": [
+        "file:"
+      ],
+      "errors": []
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "x": -27.1,
+      "z": 5.4,
+      "draws": 26,
+      "triangles": 58088,
+      "schemes": [
+        "file:"
+      ],
+      "errors": []
+    }
+  },
+  "standardGameReplay": {
+    "offline": {
+      "viewport": [
+        390,
+        844
+      ],
+      "network": "offline",
+      "htmlSha256": "188220c67851be4c81235681241a040d8b4a30eaf89411e2a2a3f6ca534f787d",
+      "requestSchemes": [
+        "file"
+      ],
+      "touchTravelMetres": 2.091428571428551,
+      "combatFrameNDC": {
+        "player": -0.44618896778783884,
+        "warden": -0.19446723381231132,
+        "target": -0.279388028658159
+      }
+    },
+    "errors": []
+  }
+}

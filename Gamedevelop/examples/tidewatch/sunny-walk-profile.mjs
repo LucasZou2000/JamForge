@@ -6,15 +6,22 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const [baseline, final, destination] = process.argv.slice(2);
-if (!destination)
-  throw new Error('Usage: node sunny-walk-profile.mjs BASELINE.html FINAL.html NEW_OUTPUT_DIR');
+const [baseline, final, destination, option] = process.argv.slice(2);
+if (!destination || (option && option !== '--wharf'))
+  throw new Error('Usage: node sunny-walk-profile.mjs BASELINE.html FINAL.html NEW_OUTPUT_DIR [--wharf]');
 const require = process.env.PLAYWRIGHT_ROOT
   ? createRequire(join(resolve(process.env.PLAYWRIGHT_ROOT), 'bench.cjs'))
   : createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const files = { baseline, sunny: final };
-const route = { x: 0, startZ: 14, turnZ: -26 };
+const atWharf = option === '--wharf';
+const route = atWharf ? { z: 5.4, startX: -23.45, turnX: -39.3 } : { x: 0, startZ: 14, turnZ: -26 };
+const axis = atWharf ? 'x' : 'z';
+const side = atWharf ? 'z' : 'x';
+const startPoint = atWharf ? route.startX : route.startZ;
+const turnPoint = atWharf ? route.turnX : route.turnZ;
+const startYaw = atWharf ? Math.PI / 2 : 0;
+const distance = Math.abs(turnPoint - startPoint);
 const out = resolve(destination);
 await mkdir(out);
 const sha = async (path) =>
@@ -33,16 +40,16 @@ function stats(values) {
   };
 }
 
-function install() {
+function install(axis) {
   const read = () => {
-    const { state, yaw, camera, far, scene } = window.tidewatchReview();
-    return { x: state.x, z: state.z, hp: state.hp, zone: state.zone, yaw, camera, far, scene };
+    const { state, yaw, camera, far, scene, draws, triangles } = window.tidewatchReview();
+    return { x: state.x, z: state.z, hp: state.hp, zone: state.zone, yaw, camera, far, scene, draws, triangles };
   };
   window.walkRead = read;
   // Schedule on real browser rAF without wrapping the production callback, GPU or clocks.
   window.walkBegin = (target) => {
     const origin = read();
-    const sign = Math.sign(target - origin.z);
+    const sign = Math.sign(target - origin[axis]);
     const samples = [],
       trace = [];
     const maxWallMs = 15000;
@@ -57,10 +64,10 @@ function install() {
         previous = stamp;
         count++;
         // Collect positions sparsely over most of the route, then check each frame near the endpoint.
-        if (count === 1 || count % 8 === 0 || Math.abs(target - current.z) < 1.3) {
+        if (count === 1 || count % 8 === 0 || Math.abs(target - current[axis]) < 1.3) {
           current = read();
           trace.push([count, current.x, current.z]);
-          if ((current.z - target) * sign >= -1e-6) {
+          if ((current[axis] - target) * sign >= -1e-6) {
             const travel = Math.hypot(current.x - origin.x, current.z - origin.z);
             resolve({ origin, end: current, travel, trace, samples });
             return;
@@ -104,17 +111,17 @@ try {
       const page = await ctx.newPage();
       const errors = [];
       page.on('pageerror', (error) => errors.push(error.message));
-      await page.addInitScript((route) => {
+      await page.addInitScript(({ x, z, yaw }) => {
         localStorage.setItem(
           'jamforge.tidewatch.v1',
           JSON.stringify({
             version: 1,
-            cameraYaw: 0,
+            cameraYaw: yaw,
             viewDistance: 95,
             player: {
-              x: route.x,
-              z: route.startZ,
-              yaw: 0,
+              x,
+              z,
+              yaw,
               hp: 77,
               level: 1,
               xp: 0,
@@ -123,10 +130,10 @@ try {
             },
           }),
         );
-      }, route);
+      }, { x: atWharf ? route.startX : route.x, z: atWharf ? route.z : route.startZ, yaw: startYaw });
       await page.goto(pathToFileURL(resolve(files[build])).href + '?review');
       await page.waitForSelector('#play[data-ready=true]');
-      await page.evaluate(install);
+      await page.evaluate(install, axis);
       const hardware = await page.evaluate(() => {
         const gl = document.querySelector('#play').getContext('webgl2');
         const ext = gl.getExtension('WEBGL_debug_renderer_info');
@@ -144,7 +151,7 @@ try {
       report.renderer = hardware.gpu;
       await page.waitForTimeout(report.warmupMs);
       const start = await page.evaluate(() => window.walkRead());
-      assert.deepEqual([start.x, start.z, start.yaw, start.far], [0, 14, 0, 95]);
+      assert.deepEqual([start[axis], start[side], start.yaw, start.far], [startPoint, route[side], startYaw, 95]);
       const walk = async (target) => {
         await page.evaluate((target) => window.walkBegin(target), target);
         await page.keyboard.down('w');
@@ -155,22 +162,23 @@ try {
           await page.keyboard.up('w');
         }
         assert.ok(leg.samples.length > 50 && leg.samples.every((v) => v > 0));
-        assert.ok(leg.travel >= 39.7 && leg.travel <= 40.5);
-        assert.ok(Math.abs(leg.end.x) < 0.12 && Math.abs(leg.end.z - target) < 0.35);
+        assert.ok(leg.travel >= distance - 0.3 && leg.travel <= distance + 0.5);
+        assert.ok(Math.abs(leg.end[side] - route[side]) < 0.12 && Math.abs(leg.end[axis] - target) < 0.35);
         assert.equal(leg.end.hp, 77);
         assert.equal(leg.end.scene, start.scene);
         return { ...leg, stats: stats(leg.samples) };
       };
-      const outward = await walk(route.turnZ);
-      // Drag using the real orbit control, turn toward the skyline and walk forward through the gate again.
+      const outward = await walk(turnPoint);
+      // Turn toward town with the real orbit control, then walk back along the route.
       await page.mouse.move(900, 350);
       await page.mouse.down();
       await page.mouse.move(900 - Math.PI / 0.005, 350, { steps: 7 });
       await page.mouse.up();
       const turned = await page.evaluate(() => window.walkRead());
-      assert.ok(Math.abs(turned.yaw - Math.PI) < 0.005, 'Return camera yaw ' + turned.yaw);
-      const returning = await walk(route.startZ);
-      assert.notEqual(outward.end.zone, start.zone);
+      assert.ok(Math.abs(turned.yaw - startYaw - Math.PI) < 0.005, 'Return camera yaw ' + turned.yaw);
+      const returning = await walk(startPoint);
+      if (atWharf) assert.equal(outward.end.zone, start.zone);
+      else assert.notEqual(outward.end.zone, start.zone);
       assert.equal(returning.end.zone, start.zone);
       assert.deepEqual(errors, []);
       report.rounds.push({

@@ -86,3 +86,9 @@ The disconnected portrait run opened the exported file, used the journal, moved 
 | ![City, courier, Warden and the northern gate](evidence/city.jpg) | ![The courier and selected amberback in the moor](evidence/field.jpg) |
 
 [Gate from the return approach](evidence/gate-return.jpg) · [Portrait opening](evidence/phone.jpg) · [Portrait combat](evidence/phone-combat.jpg)
+
+## West wharf
+
+On a fresh save, walk west from the square, through the fish market and along the quay to the boardwalk. Drag to look toward the fishing skiff or turn back toward the town. Serve the game and use [the west wharf entry](index.html?start=wharf) to start on the pier. In the game folder, `npm run offline -- /absolute/path/to/Tidewatch-Wharf.html wharf` builds the same entry for direct use from disk. The pier entry has its own save slot.
+
+The [matched screenshots and source study](../../visual-cases/records/style-sunny-working-wharf.md) show the stalls, pier, new carp pennants and the boat amid normal game HUD and movement. For the route test, supply normal offline builds of the earlier and current game to `node sunny-walk-profile.mjs BEFORE.html AFTER.html NEW_OUTPUT_DIRECTORY --wharf`. The driver walks along the centre of the boardwalk, turns the real follow camera and returns through the same opening.

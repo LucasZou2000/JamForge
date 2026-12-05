@@ -42,12 +42,14 @@ Choose a symptom below or search in English or Chinese. The library contains six
 
 ## Japanese sunny cartoon assets
 
-The [harbor street style collection](styles/japanese-sunny/Index.md) groups six original Tidewatch models, with close portraits, paired revision captures, editable source and an orbit gallery. Search for the asset, its style, or a visible problem.
+The [harbor street style collection](styles/japanese-sunny/Index.md) groups nine original Tidewatch models, with close portraits, paired revision captures, editable source and an orbit gallery. Search for the asset, its style, or a visible problem.
 
 | Market | Street fixtures | Planting |
 | --- | --- | --- |
 | [Indigo fish stall](records/style-sunny-fish-stall.md) | [Pillar mailbox](records/style-sunny-pillar-mailbox.md) | [Mikan tree](records/style-sunny-mikan-tree.md) |
 | [Iced fish crate](records/style-sunny-ice-crate.md) | [Harbor lantern](records/style-sunny-harbor-lantern.md) | [Hydrangea](records/style-sunny-hydrangea.md) |
+
+[Working wharf, with the fishing skiff, drying net and carp windsocks](records/style-sunny-working-wharf.md)
 
 ## Search by symptom
 
@@ -62,6 +64,19 @@ python3 search.py --index /tmp/visual-cases.bm25.json --check
 ```
 
 The first two queries retrieve the return-sightline and repeated-post cases. The [Regression queries](queries.json) cover both languages, overlapping vocabulary, explicit IDs and expected empty results. The cached index includes the catalog digest. Rebuild it after editing the catalog. To add a case, retain a stable ID, supply fit, limits, comparison and evidence, add its symptoms and aliases, then add an independent phrasing to the queries.
+
+## Search the surveyed materials
+
+The [material catalog](materials.tsv) includes all 228 intake IDs, with 70 primary, 140 backup and 18 expansion entries. Searches match the source title, the observed technique and the survey handoff. Results give the evidence row and publisher link. Evidence from a local file, code-only delivery or upstream reference remains visible on each result.
+
+```sh
+python3 search.py --materials '划艇 船桨'
+python3 search.py --materials --rank backup '木栈桥'
+python3 search.py --materials --style HD-2D --list
+python3 search.py --materials --check
+```
+
+Tidewatch's active production family is Japanese sunny cartoon. The source catalog retains the other style tags for visual research. A query can combine results from several source families when comparing a particular model, material or camera technique. The worked cases use the default search. To refresh the material catalog from the checkout, run `python3 build_materials.py`. The export includes the catalog and searches without the downloaded assets.
 
 ## Run one comparison
 

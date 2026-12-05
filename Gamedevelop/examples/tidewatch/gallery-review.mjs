@@ -44,7 +44,7 @@ try {
     page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
   await page.addStyleTag({ content: '.picture .camera,.picture footer{visibility:hidden}' });
   const ids = await page.locator('[data-asset]').evaluateAll((e) => e.map((b) => b.dataset.asset));
-  assert.equal(ids.length, 6);
+  assert.deepEqual(ids, ['skiff', 'rack', 'carps', 'stall', 'crate', 'post', 'lantern', 'mikan', 'flowers']);
   for (const id of ids) {
     await page.locator('[data-asset="' + id + '"]').click();
     await page.locator('[data-mode=close]').click();
@@ -61,15 +61,35 @@ try {
     await settle();
     const street = await page.evaluate(() => window.assetReview());
     assert.ok(Math.abs(street.distance - 8) < 1e-6);
-    assert.equal(street.fov, 36);
+    if (id !== 'carps') assert.equal(street.fov, 36);
     assertFramed(street, 0.94);
     await page.evaluate(() => document.body.classList.add('picture'));
     await settle();
     await page.locator('#piece').screenshot({ path: join(out, id + '-8m.jpg'), type: 'jpeg', quality: 92 });
     await page.evaluate(() => document.body.classList.remove('picture'));
     summary.assets[id] = { near, street };
+    if (['skiff', 'rack', 'carps'].includes(id)) {
+      await page.locator('[data-mode=close]').click();
+      await settle();
+      const canvas = page.locator('#piece');
+      const frame = await canvas.boundingBox();
+      const start = { x: frame.x + frame.width * 0.73, y: frame.y + frame.height * 0.47 };
+      await page.mouse.move(start.x, start.y);
+      await page.mouse.down();
+      await page.mouse.move(start.x - frame.height * 0.49, start.y, { steps: 12 });
+      await page.mouse.up();
+      await settle();
+      const rear = await page.evaluate(() => window.assetReview());
+      assert.ok(near.camera[0] * rear.camera[0] + near.camera[2] * rear.camera[2] < 0, id + ' reverse azimuth');
+      assertFramed(rear, 0.92);
+      await page.evaluate(() => document.body.classList.add('picture'));
+      await settle();
+      await canvas.screenshot({ path: join(out, id + '-rear.jpg'), type: 'jpeg', quality: 92 });
+      await page.evaluate(() => document.body.classList.remove('picture'));
+      summary.assets[id].rear = rear;
+    }
   }
-  await page.locator('[data-asset=stall]').click();
+  await page.locator('[data-asset=skiff]').click();
   await page.locator('[data-mode=close]').click();
   await settle();
   await page.screenshot({ path: join(out, 'catalog-desktop.jpg'), type: 'jpeg', quality: 90 });
@@ -97,7 +117,7 @@ try {
   await touch.screenshot({ path: join(out, 'catalog-mobile.jpg'), type: 'jpeg', quality: 90 });
   await touch.goto(url.href + '?review');
   await touch.waitForSelector('canvas[data-ready=true]');
-  for (const id of ['stall', 'mikan']) {
+  for (const id of ['stall', 'mikan', 'skiff', 'rack', 'carps']) {
     await touch.locator('[data-asset="' + id + '"]').tap();
     await touch.locator('[data-mode=close]').tap();
     const close = await touch.evaluate(() => window.assetReview());

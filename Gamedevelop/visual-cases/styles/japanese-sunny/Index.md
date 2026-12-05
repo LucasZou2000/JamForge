@@ -9,11 +9,22 @@ The Tidewatch harbor uses indigo cloth and teal roof tile against warm cedar. Co
 
 The next Tidewatch pass follows the harbor courier at human scale. Open the [postal HUD](../../records/ui-illustrated-courier.md), [actor and motion study](../../records/character-courier-handoff.md), [archived face lighting comparison](../../records/render-face-threshold.md), [annotated external references](sources-courier.md), the [family production brief](courier-brief.md), the [independent transfer trial](../../records/production-sunny-transfer.md) the [lantern apprentice seam study](../../records/character-lantern-connections.md) or the [round grip at the gameplay camera](../../records/character-round-grip.md).
 
+## Working wharf
+
+Walk west from the market to the pier. The red and blue carp rise above the promenade. The net's floats mark one edge, while the open skiff and the mooring lines show the water access on the other.
+
+| Open fishing skiff | Cedar drying rack | Pair of carp windsocks |
+| --- | --- | --- |
+| ![Teal-and-cream open fishing skiff](evidence/wharf-skiff.jpg) | ![Indigo net with cork floats](evidence/wharf-rack.jpg) | ![Red and blue carp windsocks](evidence/wharf-carps.jpg) |
+| 2.10 × 1.44 × 4.99 m, 884 triangles | 2.62 × 1.91 × 0.66 m, 2,254 triangles | 2.80 × 4.62 × 0.57 m, 1,014 triangles |
+
+The factory uses separate hull, bench and oar geometry and measures heights from the waterline. The rack and mast use the deck as their datum. [Before and after from the game camera](evidence/wharf-comparison.jpg) · [Cross-source case and measurements](../../records/style-sunny-working-wharf.md) · [Editable model source](../../../examples/tidewatch/sunny-wharf.js)
+
 ## Open the gallery
 
 In the checkout, install dependencies in `Gamedevelop/examples/tidewatch/` with `npm ci`, serve that folder locally and open [gallery.html](../../../examples/tidewatch/gallery.html). Select a specimen, switch between its close and street views, and drag to orbit. To build a standalone gallery, run `npm run offline -- /absolute/path/to/HarborGallery.html gallery` with a new output filename. This HTML file opens directly in a WebGL 2 browser.
 
-The exported case library contains an editable gallery under `styles/japanese-sunny/source/`, together with the three asset modules, shared geometry, daylight settings and the files needed to run it. The image pairs below show model revisions with matching views within each pair. The gallery portraits isolate the finished assets in common daylight. The [gallery measurements](evidence/gallery.json) list dimensions, triangle counts, camera distances and portrait framing. See the [playable square and route measurements](../../../examples/tidewatch/Review.md#sunny-harbor-street) for the same models under the game camera.
+The exported case library contains an editable gallery under `styles/japanese-sunny/source/`, together with the asset modules, shared geometry, daylight settings and the files needed to run it. The image pairs below show model revisions with matching views within each pair. The gallery portraits isolate the finished assets in common daylight. The [gallery measurements](evidence/gallery.json) list dimensions, triangle counts, camera distances and portrait framing. See the [playable square and route measurements](../../../examples/tidewatch/Review.md#sunny-harbor-street) for the same models under the game camera.
 
 ## Market
 

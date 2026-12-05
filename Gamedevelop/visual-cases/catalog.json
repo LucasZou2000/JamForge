@@ -760,5 +760,27 @@
     "title": "Choo-Choo World and the open centre of a wooden toy railway",
     "symptoms": "A toy diorama feels busy and its track gets lost among trees. Plan the playable centre, sculpt consistent soft forms and bake static scenery.",
     "aliases": ["Choo Choo World", "Lusion", "wooden railway", "toy train", "clay diorama", "木质玩具火车", "小火车", "铁路沙盘", "黏土玩具", "铺轨留白"]
+  },
+  {
+    "id": "style-sunny-working-wharf",
+    "area": "style",
+    "title": "A working wharf in the Japanese sunny cartoon family",
+    "symptoms": "A net rack hides the moored skiff on the pier approach. Fit an open cockpit above the water, align mooring lines to cleats, and stage the carp windsocks above the boardwalk.",
+    "aliases": [
+      "sunny harbor",
+      "fishing skiff",
+      "net rack",
+      "koinobori",
+      "boat waterline",
+      "editable pier",
+      "晴绘",
+      "日系卡通",
+      "码头小艇",
+      "木栈桥晒网架",
+      "鲤鱼风幡",
+      "船壳水线",
+      "船舱进水",
+      "不同素材综合"
+    ]
   }
 ]

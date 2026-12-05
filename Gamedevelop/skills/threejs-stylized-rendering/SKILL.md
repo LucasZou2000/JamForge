@@ -5,7 +5,7 @@ description: Art-direct and finish a real-time Three.js scene when a user wants 
 
 # Three.js stylized rendering
 
-Choose one reference for shape, another for light if necessary, and an intended viewing distance. Identify a surface or silhouette that would look wrong under the proposed treatment. A credible look needs a hero subject, a supporting material and a quiet region around them. If the family is a bright Japanese garden or seaside miniature, read [the garden profile](references/coastal-garden.md).
+Choose an intended viewing distance and use complementary references for form, assembly, materials, light and composition. Carry the observed techniques into the chosen visual family using its shapes, palette and value range. Identify a surface or silhouette that would look wrong under the proposed treatment. A credible look needs a hero subject, a supporting material and a quiet region around them. If the family is a bright Japanese garden or seaside miniature, read [the garden profile](references/coastal-garden.md).
 
 Set up one camera where the asset meets its surroundings and a closer angle where its construction is visible. Compare a finished frame with the same scene resolved through the ordinary display transform. Share geometry, lighting, lens, time, water state, pixel ratio and output transform between the two frames. A central split of one color attachment is a convenient live control. Switch off the comparison divider for numeric checks.
 

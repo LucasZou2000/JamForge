@@ -12,7 +12,9 @@ await mkdir(out);
 const root = fileURLToPath(new URL('./', import.meta.url));
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const pins = {};
-const isGameAsset = (file) => /\.(js|html|css)$/.test(file) && !file.endsWith('.test.js') && !file.startsWith('gallery.');
+// The round-hand study ships with the portrait viewer. The public game never requests it.
+const isGameAsset = (file) =>
+  /\.(js|html|css)$/.test(file) && !file.endsWith('.test.js') && !file.startsWith('gallery.') && file !== 'prototype-hand.js';
 for (const file of (await readdir(root)).filter(isGameAsset).sort()) {
   pins[file] = digest(await readFile(join(root, file)));
 }

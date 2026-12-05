@@ -60,6 +60,8 @@ test('gate piers, the hall, shore and extents block movement while the dock and 
   for (const x of [-40, -34, -29, -26, -22]) assert.ok(world.canStand(x, 5.4, 0.48));
   for (let x = -39.5; x <= 0; x += 0.05) assert.ok(world.canStand(x, quayZ(x), 0.65));
   for (const [x, z] of [
+    [-28.7, 6.68],
+    [-36.9, 4.14],
     [-5.69, -8.5],
     [5.69, -8.5],
     [12, -8.5],

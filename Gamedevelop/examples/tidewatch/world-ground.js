@@ -29,7 +29,7 @@ export function roadX(z) {
 }
 const hill = (x, z, cx, cz, rx, rz) => Math.exp(-(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2));
 const cityGrade = (z) => 0.36 + 0.009 * (14 - z);
-const seaLevel = -2.1;
+export const seaLevel = -2.1;
 const field = (x, z) => {
   const open = smooth(9, 31, -z);
   const wave =

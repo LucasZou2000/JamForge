@@ -70,7 +70,9 @@ sky.frustumCulled = false;
 scene.add(sky);
 const reviewParams = new URLSearchParams(location.search);
 const world = createWorld(scene, { fullPlants: reviewParams.has('review') && reviewParams.has('fullPlants') });
-const storageKey = 'jamforge.tidewatch.v1';
+const atWharf = canvas.dataset.start === 'wharf' || reviewParams.get('start') === 'wharf';
+const storageKey = atWharf ? 'jamforge.tidewatch.wharf.v1' : 'jamforge.tidewatch.v1';
+const wharfArrival = { version: 1, cameraYaw: 1.59, player: { x: -27.1, z: 5.4, yaw: 1.59 } };
 let checkpoint = null;
 let saveConflict = false;
 let saved = null;
@@ -78,7 +80,8 @@ try {
   checkpoint = localStorage.getItem(storageKey);
   saved = JSON.parse(checkpoint);
 } catch {}
-const game = createGame(world.canStand.bind(world), saved);
+const arrival = saved ?? (atWharf ? wharfArrival : null);
+const game = createGame(world.canStand.bind(world), arrival);
 const player = createActor('player'),
   warden = createActor('warden');
 const enemies = game.mobs.map(() => createActor('beast'));
@@ -199,8 +202,8 @@ function save() {
     checkpoint = next;
   } catch {}
 }
-let yaw = Number.isFinite(saved?.cameraYaw) ? saved.cameraYaw : 0,
-  pitch = 0.07,
+let yaw = Number.isFinite(arrival?.cameraYaw) ? arrival.cameraYaw : 0,
+  pitch = atWharf ? 0.25 : 0.07,
   zoom = 5.9;
 let shoulder = 0;
 let currentRange = null,
