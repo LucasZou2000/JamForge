@@ -32,3 +32,16 @@ Verified the five rotated building placements and the full pickup/sign/return in
 ## Independent check assignments
 
 Give a fresh agent the packaged world Skill and an unseen micro-brief for a night orchard courier. Its task is to infer a camera/scale, block out one outward and homeward passage in isolation, apply the checks it chooses, and identify anything it could not execute. Use a disposable worktree on codex/visual-forward from 9b46c04 and keep evidence outside the shipped example. This is a transfer test without a matched baseline. A different reviewer will inspect the combined diff and final evidence in a clean worktree before merge.
+
+## Track revisions
+
+| Track | Handoff | Acceptance evidence |
+| --- | --- | --- |
+| World, consumer and evidence | `567d636` blockout, `cd036cb` assembly and `f2b3843` browser evidence | [Scene review](../../../Gamedevelop/examples/ochre-fold/Review.md), source-matched runs and traceable fixed views. |
+| Building kit | `8b0b4bd` factory and `050d7cf` inspector, Skill and checkpoint | [Kit verification](kit.md), repeated independently from the fixed kit source. |
+| Animation | `b1099a7` Skill and `79cab95` verification | [Motion track](motion.md), timed contact, removal and replay, isolated seven-pose reproduction. |
+| Case library | `cbde812` browser labs, `7095168` search and provenance, `b288356` replay record, `7118a85` portable instructions | [Case verification](cases.md), nine records, 23 bilingual retrieval checks and 84 source fingerprints. |
+
+## Independent review corrections
+
+Independent reproduction found that an old server occupying port 8146 could produce successful frames signed with a different checkout's source. Capture now serves a snapshot of this checkout and runtime on a private ephemeral port. A nearby bare patch had accepted a signature while the far side of the visible pole could not. The mast, signing surface, collision and trigger now share one world anchor. Both tested approaches sign at 0.68 m, contact with the mast blocks movement and the 4.40 m control fails to sign. Packaged case links now target their extracted sibling packages or a commit-pinned source document. Run evidence was regenerated after the changes.
