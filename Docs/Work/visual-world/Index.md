@@ -27,7 +27,7 @@ Built the whole 73.24 m route with the playable movement and contact code before
 
 ## Coordinator checkpoint · placed world
 
-Verified the five rotated building placements and the full pickup/sign/return interaction with browser keyboard events at 1100 × 640. The first full cutaway showed soil flicker between flagstones. Removing the soil inside each transformed foundation restored the stone joints; the same-camera pair is in the final scene review. The returning hollow view now frames the kiln silhouettes while the outbound view frames the yellow signal. Fixed-seed grass instancing and the static shadow cache have separate consumer controls. Finish the paired captures after the kit's final source handoff. GitHub's repository web UI is signed in for reviewed integration.
+Verified the five rotated building placements and the full pickup/sign/return interaction with browser keyboard events at 1100 × 640. The first full cutaway showed soil flicker between flagstones. Removing the soil inside each transformed foundation restored the stone joints; the same-camera pair is in the final scene review. The returning hollow view now frames the kiln silhouettes while the outbound view frames the yellow signal. Fixed-seed grass instancing and the static shadow cache have separate consumer controls. The final source-matched captures and both controls are in the [scene review](../../../Gamedevelop/examples/ochre-fold/Review.md). Full PNGs and browser reports are under /Users/lucas/Downloads/JamForge-Visual-20261205/evidence/.
 
 ## Independent check assignments
 
