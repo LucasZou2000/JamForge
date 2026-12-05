@@ -33,11 +33,12 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' }).end(body);
 });
 await new Promise((ok, fail) => server.once('error', fail).listen(0, '127.0.0.1', ok));
+const nativeGpu = process.env.REVIEW_GPU === 'native';
 const browser = await chromium
   .launch({
     channel: process.env.CAPTURE_CHANNEL || undefined,
     executablePath: process.env.CHROME_PATH || undefined,
-    args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    args: nativeGpu ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   })
   .catch((e) => {
     server.close();
@@ -45,6 +46,21 @@ const browser = await chromium
   });
 const errors = [];
 const trace = [];
+const softwareCaptureWaitMs = {};
+async function capture(tab, filename, quality = 88) {
+  if (!nativeGpu) {
+    const begin = performance.now();
+    // Fast-forwarded input can queue many frames ahead of SwiftShader. Drain the queued
+    // WebGL work before asking the compositor to capture the canvas and the overlaid HUD.
+    await tab.evaluate(() => {
+      const gl = document.querySelector('#play').getContext('webgl2');
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+      if (gl.isContextLost()) throw new Error('WebGL context lost before evidence capture');
+    });
+    softwareCaptureWaitMs[filename] = Math.round(performance.now() - begin);
+  }
+  await tab.screenshot({ path: join(out, filename), type: 'jpeg', quality });
+}
 try {
   const { port } = server.address();
   const url = 'http://127.0.0.1:' + port + '/';
@@ -73,7 +89,7 @@ try {
   page.off('response', recordResponse);
   for (const file of Object.keys(pins)) assert.equal(await initialBodies.get(file), pins[file], file);
   assert.equal(await page.evaluate(() => typeof window.tidewatchReview), 'undefined');
-  await page.screenshot({ path: join(out, 'city.jpg'), type: 'jpeg', quality: 88 });
+  await capture(page, 'city.jpg');
   await page.goto('about:blank');
   await page.clock.install({ time: new Date('2026-12-05T00:00:00Z') });
   await page.goto(url + '?review');
@@ -194,7 +210,7 @@ try {
     await press('2');
     if (id === 0) {
       await step(120);
-      await page.screenshot({ path: join(out, 'field.jpg'), type: 'jpeg', quality: 88 });
+      await capture(page, 'field.jpg');
     }
     for (let i = 0; i < 125; i++) {
       let p = await probe();
@@ -222,7 +238,7 @@ try {
   assert.equal(ready.scene, sceneID);
   await turnTo(Math.PI);
   await walk(0, -21);
-  await page.screenshot({ path: join(out, 'gate-return.jpg'), type: 'jpeg', quality: 88 });
+  await capture(page, 'gate-return.jpg');
   await walk(0, 3);
   await walk(1.5, 11.4);
   await press('e');
@@ -231,7 +247,7 @@ try {
   assert.equal(complete.state.quest, 'complete');
   assert.equal(complete.state.loot, 0);
   assert.equal(complete.scene, sceneID);
-  await page.screenshot({ path: join(out, 'return.jpg'), type: 'jpeg', quality: 88 });
+  await capture(page, 'return.jpg');
   await page.clock.resume();
   await page.reload();
   await ensureReady(page);
@@ -301,7 +317,7 @@ try {
     const file = pathToFileURL(resolve(process.argv[3])).href;
     await handset.goto(file);
     await ensureReady(handset);
-    await handset.screenshot({ path: join(out, 'phone.jpg'), type: 'jpeg', quality: 86 });
+    await capture(handset, 'phone.jpg', 86);
     await handset.locator('button[data-action="journal"]').first().tap();
     await handset.locator('.tw-paper-actions [data-part="primary"]').tap();
     await handset.goto('about:blank');
@@ -337,7 +353,7 @@ try {
     assert.ok(phoneFight.state.target);
     assert.ok(Math.abs(phoneFight.framing.player) < 0.62 && Math.abs(phoneFight.framing.target) < 0.86,
       'phone combat should keep both the player and target on screen');
-    await handset.screenshot({ path: join(out, 'phone-combat.jpg'), type: 'jpeg', quality: 86 });
+    await capture(handset, 'phone-combat.jpg', 86);
     assert.ok(requests.every((scheme) => scheme === 'file' || scheme === 'data' || scheme === 'about'));
     offline = {
       viewport: [390, 844],
@@ -360,7 +376,8 @@ try {
       {
         browser: browser.version(),
         viewport: [1152, 720],
-        mode: 'normal public keyboard controls; review clock drives display time; software WebGL; no frame-time claim',
+        mode: 'normal public keyboard controls; review clock drives display time; ' + (nativeGpu ? 'browser default WebGL' : 'software WebGL') + '; no frame-time claim',
+        ...(!nativeGpu && { softwareCaptureWaitMs }),
         skinned: initial.skinned,
         trace,
         staleTabPreservedSave: true,
