@@ -4,7 +4,6 @@ import collections
 import hashlib
 import json
 import math
-import os
 import re
 import sys
 import tempfile
@@ -44,10 +43,15 @@ def build(records, digest):
 
 
 def rank(query, index, area, by_id):
-    if query in by_id and (area is None or by_id[query]["area"] == area):
+    query = query.strip()
+    if query in by_id:
+        if area is not None and by_id[query]["area"] != area:
+            return []
         return [(query, float("inf"))]
     lengths = index["lengths"]
     count = len(lengths)
+    if not count:
+        return []
     mean = sum(lengths.values()) / count
     scores = collections.Counter()
     for term in sorted(set(tokenize(query))):
@@ -58,6 +62,43 @@ def rank(query, index, area, by_id):
                 norm = 1.2 * (1 - 0.75 + 0.75 * lengths[name] / mean)
                 scores[name] += idf * frequency * 2.2 / (frequency + norm)
     return sorted(scores.items(), key=lambda item: (-item[1], item[0]))
+
+
+def load_index(path, digest, by_id):
+    try:
+        index = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as issue:
+        raise ValueError(f"Unreadable index at {path}. Rebuild it with --build.") from issue
+    if not isinstance(index, dict) or index.get("version") != VERSION or index.get("catalog_sha256") != digest:
+        raise ValueError("Index does not match this catalog. Rebuild it with --build.")
+    lengths = index.get("lengths")
+    postings = index.get("postings")
+    malformed = "Index contains incomplete or invalid postings. Rebuild it with --build."
+    if not isinstance(lengths, dict) or lengths.keys() != by_id.keys() or not isinstance(postings, dict):
+        raise ValueError(malformed)
+    totals = dict.fromkeys(by_id, 0)
+    for matches in postings.values():
+        if not isinstance(matches, dict):
+            raise ValueError(malformed)
+        for name, frequency in matches.items():
+            if name not in totals or type(frequency) is not int or frequency <= 0:
+                raise ValueError(malformed)
+            totals[name] += frequency
+    if totals != lengths or any(type(length) is not int for length in lengths.values()):
+        raise ValueError(malformed)
+    return index
+
+
+def save_index(index, path):
+    stream = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False)
+    temp = Path(stream.name)
+    try:
+        with stream:
+            json.dump(index, stream, ensure_ascii=False, sort_keys=True)
+            stream.write("\n")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def verify(index, by_id):
@@ -97,26 +138,20 @@ def main():
         parser.error("--limit must be positive")
     if args.index:
         try:
-            index = json.loads(args.index.read_text(encoding="utf-8"))
+            index = load_index(args.index, digest, by_id)
         except (OSError, ValueError) as issue:
             parser.error(str(issue))
-        if index.get("version") != VERSION or index.get("catalog_sha256") != digest:
-            parser.error("Index does not match this catalog. Rebuild it with --build.")
     else:
         index = build(records, digest)
     if args.build:
-        with tempfile.NamedTemporaryFile("w", dir=args.build.parent, encoding="utf-8", delete=False) as stream:
-            temp = Path(stream.name)
-            try:
-                json.dump(index, stream, ensure_ascii=False, sort_keys=True)
-                stream.write("\n")
-            except BaseException:
-                temp.unlink(missing_ok=True)
-                raise
+        inputs = {Path(__file__).resolve(), ROOT / "catalog.json", ROOT / "queries.json"}
+        inputs.update(ROOT / "records" / (name + ".md") for name in by_id)
+        if args.build.resolve() in inputs:
+            parser.error("--build needs a cache path separate from the search script, catalog, queries and records.")
         try:
-            os.replace(temp, args.build)
-        finally:
-            temp.unlink(missing_ok=True)
+            save_index(index, args.build)
+        except OSError as issue:
+            parser.error(str(issue))
         print(f"Indexed {len(records)} cases in {args.build}")
     if args.check:
         return verify(index, by_id)
@@ -132,9 +167,14 @@ def main():
     else:
         parser.print_help()
         return 0
-    for name, score in hits:
+    try:
+        library = ROOT.relative_to(Path.cwd())
+    except ValueError:
+        library = ROOT
+    for name, _ in hits:
         r = by_id[name]
-        print(f'{name}  [{r["area"]}]  {r["title"]}\n  records/{name}.md')
+        record = library / "records" / (name + ".md")
+        print(f'{name}  [{r["area"]}]  {r["title"]}\n  {record}')
     return 0
 
 
