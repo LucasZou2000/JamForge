@@ -9,4 +9,11 @@ The owner wants code practices studied and full worked cases kept in the indepen
 | Boundaries · `codex/quality-boundaries` | `quality-boundaries` | Separate the four Skills from full case narratives, media and runnable study projects. Exercise relocated replays. |
 | Patterns · `codex/quality-patterns` | `quality-patterns` | Admit independently runnable implementation cases from the 228-item survey to BM25. Check English and Chinese retrieval. |
 | Tools · `codex/quality-tools` | `quality-tools` | Audit search and package creation using consumer-visible failure cases, verify fixes and frozen output. |
-| Coordinator · `codex/visual-quality` | `quality` | Study a technique from the separate 27-project Three.js corpus, prepare the [external review sheet](external-review.md), review each PR, verify the combined export and publish. |
+| Coordinator · `codex/visual-quality` | `quality` | Study transferable techniques from the separate 27-project Three.js corpus, prepare the [external review sheet](external-review.md), review each PR, verify the combined export and publish. |
+
+## Implementation evidence
+
+The separate local `Gamedevelop/ExampleThreeJS/INDEX.md` indexes 27 projects and 81 versions. The earlier modeling review used selected works. This round inspected two implementations of the same observatory brief and a commercial-airliner surface study. It supplies original code under the case library. The 228-candidate survey has its own manifest and denominator.
+
+- [Module camera framing](../../../Gamedevelop/visual-cases/records/camera-module-framing.md) projects three test points. Rotating a placed building moves a fixed shot by up to 287.67 pixels in the fixture. Transforming eye, focus and up keeps their screen positions within `1e-8` px even after the mount rolls.
+- [Faceted markings](../../../Gamedevelop/visual-cases/records/model-faceted-markings.md) checks 41 marking samples on each of two tapered meshes. The smooth profile leaves up to 31.09 mm of space above an eight-sided shell. Intersecting its triangles during authoring keeps the measured radial lift at 0.5 mm.
