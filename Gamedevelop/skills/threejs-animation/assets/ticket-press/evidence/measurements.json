@@ -1,0 +1,87 @@
+{
+  "caseId": "motion-press-contact",
+  "browser": "158.0.8127.108",
+  "viewport": {
+    "width": 456,
+    "height": 292
+  },
+  "deviceScaleFactor": 1,
+  "graphics": "ANGLE SwiftShader",
+  "eye": [
+    0.97,
+    1.62,
+    2.12
+  ],
+  "target": [
+    -0.18,
+    1.31,
+    0
+  ],
+  "verticalFov": 42,
+  "threeRevision": "185",
+  "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+  "interactiveButtonReturnedToReady": true,
+  "browserErrors": [],
+  "samples": [
+    {
+      "seconds": 0,
+      "gapM": 0.22,
+      "offsetM": 0,
+      "leverDeg": 109.434937,
+      "witnessGapM": 0.22,
+      "events": []
+    },
+    {
+      "seconds": 0.32,
+      "gapM": 0.071867,
+      "offsetM": 0,
+      "leverDeg": 45.136345,
+      "witnessGapM": 0.22,
+      "events": []
+    },
+    {
+      "seconds": 0.44,
+      "gapM": 0,
+      "offsetM": 0,
+      "leverDeg": 13.941973,
+      "witnessGapM": 0.22,
+      "events": [
+        "contact"
+      ]
+    },
+    {
+      "seconds": 0.5,
+      "gapM": 0,
+      "offsetM": 0,
+      "leverDeg": 13.941973,
+      "witnessGapM": 0.22,
+      "events": []
+    },
+    {
+      "seconds": 0.56,
+      "gapM": 0,
+      "offsetM": 0,
+      "leverDeg": 13.941973,
+      "witnessGapM": 0.22,
+      "events": []
+    },
+    {
+      "seconds": 0.82,
+      "gapM": 0.137867,
+      "offsetM": 0,
+      "leverDeg": 73.784235,
+      "witnessGapM": 0.22,
+      "events": []
+    },
+    {
+      "seconds": 1.08,
+      "gapM": 0.22,
+      "offsetM": 0,
+      "leverDeg": 109.434935,
+      "witnessGapM": 0.22,
+      "events": [
+        "ready"
+      ]
+    }
+  ]
+}

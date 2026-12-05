@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Pottery ticket press</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #ded6bf; color: #293e36; font: 16px/1.4 system-ui, sans-serif; }
+    canvas { display: block; width: 100vw; height: 100dvh; }
+    form {
+      position: fixed; left: 18px; bottom: 18px; display: flex; align-items: center; gap: 14px;
+      padding: 9px 14px 9px 9px; border-radius: 6px; background: #faf3df; box-shadow: 0 2px 9px #231b1c28;
+    }
+    button { padding: 8px 12px; color: white; background: #284b43; border: 0; border-radius: 3px; font: inherit; }
+    button:disabled { background: #576c66; }
+    output { min-width: 10ch; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./node_modules/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas aria-label="Two pottery presses on workshop benches"></canvas>
+  <form>
+    <button type="submit">Stamp clay tile</button>
+    <output aria-live="polite">Ready</output>
+  </form>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>
