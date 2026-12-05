@@ -8,6 +8,9 @@ const canvas = document.querySelector('#play');
 const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight, false);
+renderer.shadowMap.enabled = !new URLSearchParams(location.search).has('noShadows');
+renderer.shadowMap.type = T.PCFShadowMap;
+renderer.shadowMap.autoUpdate = false;
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.08;
@@ -18,7 +21,15 @@ scene.fog = new T.Fog(horizon, 46, 95);
 const camera = new T.PerspectiveCamera(57, innerWidth / innerHeight, 0.08, 95);
 const ambient = new T.HemisphereLight(0xfff2d6, 0x949b9c, 1.65);
 const sun = new T.DirectionalLight(0xffe3b3, 2.3);
-sun.position.set(-32, 48, 21);
+sun.position.set(-38, 60, 28);
+sun.target.position.set(0, 0, -14);
+sun.castShadow = true;
+sun.shadow.mapSize.set(1536, 1536);
+Object.assign(sun.shadow.camera, { left: -58, right: 58, top: 65, bottom: -65, near: 1, far: 165 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.bias = -0.00018;
+sun.shadow.normalBias = 0.055;
+scene.add(sun.target);
 scene.add(ambient, sun);
 const sky = new T.Mesh(
   new T.SphereGeometry(1, 28, 14),
@@ -56,6 +67,13 @@ const enemies = game.mobs.map(() => createActor('beast'));
 scene.add(player.root, warden.root, ...enemies.map((m) => m.root));
 warden.root.position.set(WARDEN.x, world.heightAt(WARDEN.x, WARDEN.z), WARDEN.z);
 warden.root.rotation.y = Math.PI * 0.78;
+// Static terrain and architecture cast the cached shadow. Mobile actors have independent contact shadows.
+for (const actor of [player, warden, ...enemies])
+  actor.root.traverse((node) => {
+    node.castShadow = false;
+  });
+let shadowX = Infinity,
+  shadowZ = Infinity;
 const flatMaterial = (color, opacity = 1) =>
   new T.MeshBasicMaterial({
     color,
@@ -145,11 +163,11 @@ function emit(effect) {
 }
 function save() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(game.save()));
+    localStorage.setItem(storageKey, JSON.stringify({ ...game.save(), cameraYaw: yaw }));
   } catch {}
 }
-let yaw = 0,
-  pitch = 0.23,
+let yaw = Number.isFinite(saved?.cameraYaw) ? saved.cameraYaw : 0,
+  pitch = 0.07,
   zoom = 5.9;
 let currentRange = null,
   followDistance = null;
@@ -164,6 +182,7 @@ function setRange(range) {
   scene.fog.far = range;
   sky.scale.setScalar(range * 0.9);
   world.setViewDistance(range);
+  renderer.shadowMap.needsUpdate = true;
 }
 function cameraFrame(dt) {
   const p = game.player;
@@ -189,6 +208,11 @@ function cameraFrame(dt) {
   camera.lookAt(focus);
   sky.position.copy(camera.position);
   world.updateView?.(p.x, p.z);
+  if (Math.hypot(p.x - shadowX, p.z - shadowZ) > 12) {
+    renderer.shadowMap.needsUpdate = true;
+    shadowX = p.x;
+    shadowZ = p.z;
+  }
 }
 function perform(id) {
   game.act(id);

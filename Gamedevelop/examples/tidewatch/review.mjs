@@ -108,11 +108,24 @@ try {
         held.add(k);
       }
   }
+  async function turnTo(angle) {
+    for (let i = 0; i < 40; i++) {
+      const delta = angle - (await probe()).yaw;
+      const signed = Math.atan2(Math.sin(delta), Math.cos(delta));
+      if (Math.abs(signed) < 0.05) {
+        await hold([]);
+        return;
+      }
+      await hold([signed > 0 ? 'ArrowLeft' : 'ArrowRight']);
+      await step(Math.max(20, Math.min(150, Math.abs(signed) * 500)));
+    }
+    throw new Error('camera turn timed out');
+  }
   async function walk(x, z, tolerance = 0.52) {
     let previous = null,
       stalled = 0;
     for (let i = 0; i < 350; i++) {
-      const { state } = await probe(),
+      const { state, yaw } = await probe(),
         dx = x - state.x,
         dz = z - state.z;
       if (Math.hypot(dx, dz) <= tolerance) {
@@ -121,8 +134,10 @@ try {
       }
       assert.ok(!state.dead, 'player died walking');
       const wanted = [];
-      if (Math.abs(dx) > 0.27) wanted.push(dx > 0 ? 'd' : 'a');
-      if (Math.abs(dz) > 0.27) wanted.push(dz > 0 ? 's' : 'w');
+      const side = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      const forward = -dx * Math.sin(yaw) - dz * Math.cos(yaw);
+      if (Math.abs(side) > 0.27) wanted.push(side > 0 ? 'd' : 'a');
+      if (Math.abs(forward) > 0.27) wanted.push(forward > 0 ? 'w' : 's');
       const coord = state.x.toFixed(2) + ',' + state.z.toFixed(2);
       stalled = coord === previous ? stalled + 1 : 0;
       previous = coord;
@@ -181,7 +196,9 @@ try {
   assert.equal(ready.state.level, 2);
   assert.ok(!ready.state.skills[2].locked);
   assert.equal(ready.scene, sceneID);
+  await turnTo(Math.PI);
   await walk(0, -21);
+  await page.screenshot({ path: join(out, 'gate-return.jpg'), type: 'jpeg', quality: 88 });
   await walk(0, 3);
   await walk(1.5, 11.4);
   await press('e');
@@ -191,10 +208,12 @@ try {
   assert.equal(complete.state.loot, 0);
   assert.equal(complete.scene, sceneID);
   await page.screenshot({ path: join(out, 'return.jpg'), type: 'jpeg', quality: 88 });
+  await page.clock.resume();
   await page.reload();
-  await step(150);
   await page.waitForSelector('#play[data-ready="true"]');
+  await page.clock.pauseAt(new Date(await page.evaluate(() => Date.now() + 400)));
   assert.equal((await record('restore after reload')).state.quest, 'complete');
+  await turnTo(0);
   // Revisit the field after completing the quest and exercise the unlocked ability and revival.
   await walk(0, 2);
   await walk(0, -25);
