@@ -38,4 +38,4 @@ The integrated catalog contains twenty case IDs. Three earlier field or producti
 
 The release export contains four Skill ZIPs totaling 21,525 bytes, the independent case library and the Ochre Fold scene. A fresh extraction passed all 72 retrieval regressions with both fresh and cached indexes. The archive check followed 165 relative documentation links and resolved 10 distinct revision-pinned repository targets. Every case record is indexed by ID and reachable from the Markdown index. Each Skill's relative links resolve within its own ZIP.
 
-The [return review](external-review.md) fixes eighteen check IDs across the four briefs and records verdict and evidence separately for each model. Results await the owner's returned archives.
+The [return review](external-review.md) fixes eighteen check IDs across the four briefs and records verdict and evidence separately for each model. The [DeepSeek return](deepseek-return.md) passed fourteen checks and partially met four. MiniMax is pending.

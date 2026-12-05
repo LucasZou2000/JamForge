@@ -2,6 +2,10 @@
 
 Durable cross-session memory for agents. English entries, newest first. Read this file at session start; append decisions, owner corrections and lessons that must survive across sessions. Stable rules belong in [AGENTS.md](../AGENTS.md), not here.
 
+## 2026-12-05 — Garden art direction and external returns
+
+The owner wants to develop a coherent family of fresh Japanese cartoon assets before expanding to other styles. The [garden trial](Work/hanashio/Index.md) and its [viewer](../Gamedevelop/examples/hanashio/Review.md) use one portable rendering Skill and a shared profile for two finishes. Keep full cases and their evidence in the searchable library. Attribute external trial defects to the returned artifact. A single model's execution errors can provide useful examples without establishing new restrictions for every author.
+
 ## 2026-12-05 — Tidewatch RPG reference
 
 The owner selected a small single-player RPG reference with one city and its surroundings to test character sculpting, skeletal skinning, combat, quests, loot, progression, view distance and interface reuse. The [work record](Work/tidewatch/Index.md) identifies this separate example and its [reference-game shortlist](Work/tidewatch/reference-games.md). The external Switchback Mail assignment stays at its issued revision.

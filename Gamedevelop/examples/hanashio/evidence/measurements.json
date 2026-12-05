@@ -1,0 +1,56 @@
+{
+  "htmlSha256": "1c97ca3c69e415240a38974ad81a507b9aa1708cd7ed2c23d62e75d3d179e5e0",
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1180,
+    740
+  ],
+  "renderer": "SwiftShader",
+  "fixedTimeSeconds": 4,
+  "measurements": {
+    "island": {
+      "clearVsRaw": 8.449,
+      "paperVsRaw": 10.296,
+      "styledDifference": 16.995,
+      "splitLeftMax": 0,
+      "splitRightMax": 0,
+      "clearSplitLeftMax": 0,
+      "clearSplitRightMax": 0
+    },
+    "porch": {
+      "clearVsRaw": 9.03,
+      "paperVsRaw": 14.941,
+      "styledDifference": 19.884,
+      "splitLeftMax": 0,
+      "splitRightMax": 0,
+      "clearSplitLeftMax": 0,
+      "clearSplitRightMax": 0
+    },
+    "bridge": {
+      "clearVsRaw": 8.734,
+      "paperVsRaw": 14.242,
+      "styledDifference": 19.042,
+      "splitLeftMax": 0,
+      "splitRightMax": 0,
+      "clearSplitLeftMax": 0,
+      "clearSplitRightMax": 0
+    },
+    "cart": {
+      "clearVsRaw": 8.626,
+      "paperVsRaw": 14.691,
+      "styledDifference": 20.466,
+      "splitLeftMax": 0,
+      "splitRightMax": 0,
+      "clearSplitLeftMax": 0,
+      "clearSplitRightMax": 0
+    }
+  },
+  "phoneViewport": [
+    390,
+    844
+  ],
+  "requestSchemes": [
+    "file:"
+  ],
+  "errors": []
+}
