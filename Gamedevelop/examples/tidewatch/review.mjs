@@ -257,13 +257,27 @@ try {
   assert.equal(revived.state.quest, 'complete');
   await ctx.close();
   // Two ordinary tabs share the slot. A stale tab closing must preserve the newer checkpoint.
-  const shared = await browser.newContext();
+  const shared = await browser.newContext({ viewport: { width: 640, height: 360 } });
   const activePage = await shared.newPage();
-  const stalePage = await shared.newPage();
+  const watchFailure = (tab) => {
+    tab.on('pageerror', (e) => errors.push(String(e)));
+    tab.on('requestfailed', (r) => errors.push(r.url() + ': ' + r.failure()?.errorText));
+  };
+  watchFailure(activePage);
+  await activePage.clock.install();
+  await activePage.bringToFront();
   await activePage.goto(url);
   await ensureReady(activePage);
+  await activePage.clock.pauseAt(new Date(await activePage.evaluate(() => Date.now() + 200)));
+  const stalePage = await shared.newPage();
+  watchFailure(stalePage);
+  await stalePage.bringToFront();
   await stalePage.goto(url);
+  // Playwright shares its clock between tabs. Advance the second page through its first frame.
+  await stalePage.locator('#hud > *').first().waitFor({ state: 'attached' });
+  await stalePage.clock.runFor(160);
   await ensureReady(stalePage);
+  await activePage.bringToFront();
   await activePage.keyboard.press('v');
   const savedRange = (tab) => tab.evaluate(() => JSON.parse(localStorage.getItem('jamforge.tidewatch.v1')).viewDistance);
   assert.equal(await savedRange(activePage), 145);
